@@ -12,6 +12,8 @@ export const links = {
   healthyLifeBackend: "https://github.com/HealthyLife-AI/Backend-Laravel",
   healthyLifeFrontend: "https://github.com/HealthyLife-AI/Frontend-Nextjs",
   brightGaza: "https://brightgaza.com/en/services/938",
+  mostaql: "https://mostaql.com/u/Abdalaziz_mufi",
+  khamsat: "https://khamsat.com/user/abdalaziz_almufti",
 };
 
 export const heroStack = [

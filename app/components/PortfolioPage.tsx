@@ -9,7 +9,8 @@ import AssistantWidget from "./AssistantWidget";
 import ApiChip from "./ApiChip";
 import WorkRibbon from "./WorkRibbon";
 import { BlurText, LightRays, StarBorder, CountUp } from "./react-bits";
-import { content, links, heroStack, EMAIL, CV_URL, SITE_URL, type Lang } from "../content";
+import { content, links, EMAIL, CV_URL, type Lang } from "../content";
+import { structuredData } from "../lib/seo";
 
 function Kicker({ index, label }: { index: string; label: string }) {
   return (
@@ -60,27 +61,13 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
   const hl = t.healthyLife;
   const scopeMail = `mailto:${EMAIL}?subject=${encodeURIComponent(t.hero.ctaSubject)}`;
 
-  const person = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: t.name,
-    alternateName: lang === "ar" ? content.en.name : content.ar.name,
-    jobTitle: "Backend Developer",
-    url: lang === "ar" ? `${SITE_URL}/ar` : SITE_URL,
-    image: `${SITE_URL}/images/abdalaziz-portrait.webp`,
-    email: `mailto:${EMAIL}`,
-    address: { "@type": "PostalAddress", addressLocality: "Gaza", addressCountry: "PS" },
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Islamic University of Gaza" },
-    worksFor: { "@type": "Organization", name: "HealthyLife AI", url: links.healthyLife },
-    knowsAbout: heroStack,
-    sameAs: [links.linkedin, links.github],
-  };
+  const jsonLd = structuredData(lang);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <SmoothScroll />
       <Interactions />
