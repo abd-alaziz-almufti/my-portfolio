@@ -46,7 +46,7 @@ function parseBody(body: unknown): { lang: Lang; messages: ChatMessage[] } | nul
 // so a failing setup can be diagnosed from the browser.
 let lastError = "";
 
-async function callGemini(apiKey: string, model: string, lang: Lang, messages: ChatMessage[]) {
+async function callGemini(apiKey: string, model: string, lang: Lang, messages: ChatMessage[], timeoutMs: number) {
   const res = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
     {
@@ -61,7 +61,7 @@ async function callGemini(apiKey: string, model: string, lang: Lang, messages: C
         // Room for the model's internal reasoning plus a short answer.
         generationConfig: { maxOutputTokens: 2048, temperature: 0.3 },
       }),
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(timeoutMs),
     },
   );
   if (!res.ok) {
@@ -90,11 +90,23 @@ async function callGemini(apiKey: string, model: string, lang: Lang, messages: C
 async function askGemini(lang: Lang, messages: ChatMessage[]): Promise<string | null> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
-  // Try the configured model, then a lighter one with its own free quota.
-  const models = [process.env.GEMINI_MODEL || "gemini-flash-latest", "gemini-flash-lite-latest"];
-  for (const model of [...new Set(models)]) {
-    const reply = await callGemini(apiKey, model, lang, messages);
-    if (reply) return reply;
+  // Try the configured model, then a lighter, faster one with its own free quota. A slow or
+  // failing first model must not stop the second from being tried.
+  const models: [string, number][] = [
+    [process.env.GEMINI_MODEL || "gemini-flash-latest", 12_000],
+    ["gemini-flash-lite-latest", 10_000],
+  ];
+  const tried = new Set<string>();
+  for (const [model, timeoutMs] of models) {
+    if (tried.has(model)) continue;
+    tried.add(model);
+    try {
+      const reply = await callGemini(apiKey, model, lang, messages, timeoutMs);
+      if (reply) return reply;
+    } catch (error) {
+      lastError = `gemini:${model}:${error instanceof Error ? error.name : "error"}`;
+      console.error("assistant:", lastError);
+    }
   }
   return null;
 }
@@ -130,12 +142,16 @@ async function askClaude(lang: Lang, messages: ChatMessage[]): Promise<string | 
 
 /** Uses whichever AI provider has a key set (Gemini first, then Claude). */
 async function askAi(lang: Lang, messages: ChatMessage[]): Promise<string | null> {
-  for (const ask of [askGemini, askClaude]) {
+  const providers = [
+    ["gemini", askGemini],
+    ["claude", askClaude],
+  ] as const;
+  for (const [provider, ask] of providers) {
     try {
       const reply = await ask(lang, messages);
       if (reply) return reply;
     } catch (error) {
-      lastError = `${ask.name}:${error instanceof Error ? error.name : "error"}`;
+      lastError = `${provider}:${error instanceof Error ? error.name : "error"}`;
       console.error("assistant: AI call failed", error);
     }
   }
