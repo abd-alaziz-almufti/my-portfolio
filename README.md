@@ -3,7 +3,7 @@
 Personal portfolio of Abdalaziz Almufti, a backend-focused full stack developer (Laravel, Next.js) based in Gaza.
 It presents HealthyLife AI, a production SaaS platform for nutrition specialists, along with other selected projects, experience, skills, and certifications.
 
-**Live site:** https://my-portfolio-zeta-three-9gki3si54m.vercel.app
+**Live site:** https://abdalaziz-almufti.is-a.dev
 
 ## Features
 
