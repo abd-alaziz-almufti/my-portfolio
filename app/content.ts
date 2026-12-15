@@ -1,7 +1,7 @@
 export type Lang = "en" | "ar";
 
 export const EMAIL = "abedalmufti@gmail.com";
-export const SITE_URL = "https://my-portfolio-zeta-three-9gki3si54m.vercel.app";
+export const SITE_URL = "https://abdalaziz-almufti.is-a.dev";
 export const CV_URL = "/Abdalaziz_Almufti_CV.pdf";
 
 export const links = {
