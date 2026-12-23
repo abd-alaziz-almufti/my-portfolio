@@ -20,7 +20,7 @@ function SectionHeading({ id, title, note }: { id: string; title: string; note?:
       <h2 id={id} className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
         {title}
       </h2>
-      {note && <p className="max-w-md text-muted">{note}</p>}
+      {note && <p className="max-w-md text-balance text-muted">{note}</p>}
     </div>
   );
 }
@@ -86,7 +86,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
             />
           </div>
           <div className="mx-auto max-w-6xl px-5 pb-10 pt-10 md:px-8 md:pb-12 md:pt-12">
-            <div className="grid items-center gap-14 md:grid-cols-[1fr_auto] md:gap-20">
+            <div className="grid items-center gap-14 md:grid-cols-[1fr_auto] lg:gap-20">
               <div className="max-w-3xl">
                 <p className="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-muted">
                   <span className="live-dot" aria-hidden="true" />
@@ -102,7 +102,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   blur={8}
                   distance={18}
                   stepDuration={0.45}
-                  className="hero-title font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl md:text-[4.25rem]"
+                  className="hero-title font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[4.25rem]"
                 />
                 <p
                   style={{ animationDelay: "180ms" }}
@@ -163,7 +163,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   })}
                 </ul>
               </div>
-              <div style={{ animationDelay: "200ms" }} className="reveal-photo relative mx-auto w-60 md:w-[21rem]">
+              <div style={{ animationDelay: "200ms" }} className="reveal-photo relative mx-auto w-60 lg:w-[21rem]">
                 <div className="relative aspect-[4/5]">
                   <div className="photo-ring absolute -inset-[3px] rounded-[2.2rem]" aria-hidden="true" />
                   <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-night">
@@ -171,7 +171,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                       src="/images/abdalaziz-portrait.webp"
                       alt={t.hero.photoAlt}
                       fill
-                      sizes="(min-width: 768px) 336px, 240px"
+                      sizes="(min-width: 1024px) 336px, 240px"
                       className="object-cover object-[50%_30%]"
                       loading="eager"
                       fetchPriority="high"
@@ -182,7 +182,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   href={links.healthyLife}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hero-chip absolute -bottom-5 -start-4 md:bottom-10 md:-start-14"
+                  className="hero-chip absolute -bottom-5 -start-4 lg:bottom-10 lg:-start-14"
                 >
                   <span className="live-dot" aria-hidden="true" />
                   <span>
@@ -190,8 +190,8 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                     <span className="block font-semibold text-ink">{t.hero.liveChip}</span>
                   </span>
                 </a>
-                {/* phones skip this one: it would sit on the face */}
-                <div className="api-chip absolute -end-16 top-8 hidden md:flex" dir="ltr" aria-hidden="true">
+                {/* small screens skip this one: it would sit on the face */}
+                <div className="api-chip absolute -end-6 top-8 hidden lg:block xl:-end-16" dir="ltr" aria-hidden="true">
                   <ApiChip request={t.hero.apiChip.request} status={t.hero.apiChip.status} time={t.hero.apiChip.time} />
                 </div>
               </div>
@@ -199,7 +199,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
           </div>
 
           <div className="mx-auto max-w-6xl px-5 pb-14 md:px-8 md:pb-20">
-            <ul className="work-peek-row -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0" aria-label={t.work.title}>
+            <ul className="work-peek-row -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0" aria-label={t.work.title}>
               {t.hero.peek.map((item) => (
                   <li key={item.href} className="w-[78%] shrink-0 snap-start sm:w-auto">
                     <a href={item.href} className="work-peek group block">
@@ -584,11 +584,13 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
               <h3 className="font-display text-xl font-bold text-ink">{t.skills.certsTitle}</h3>
               <ul className="divide-y divide-line border-y border-line">
                 {t.skills.certifications.map((c) => (
-                  <li key={c.title} className="flex flex-wrap items-center justify-between gap-3 py-4">
+                  <li key={c.title} className="flex items-center justify-between gap-4 py-4">
                     <span className="font-medium text-ink" dir="ltr">
                       {c.title}
                     </span>
-                    <TextLink href={c.url}>{t.skills.verify}</TextLink>
+                    <span className="shrink-0">
+                      <TextLink href={c.url}>{t.skills.verify}</TextLink>
+                    </span>
                   </li>
                 ))}
               </ul>

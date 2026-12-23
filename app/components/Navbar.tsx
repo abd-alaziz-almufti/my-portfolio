@@ -47,7 +47,7 @@ export default function Navbar({ name, nav }: { name: string; nav: Nav }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const wide = window.matchMedia("(min-width: 768px)");
+    const wide = window.matchMedia("(min-width: 1024px)");
     const onWide = () => wide.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     wide.addEventListener("change", onWide);
@@ -69,7 +69,7 @@ export default function Navbar({ name, nav }: { name: string; nav: Nav }) {
               key={item.name}
               href={item.href}
               aria-current={current === item.href ? "location" : undefined}
-              className="nav-link hidden rounded-md px-2 py-2 lg:px-3 text-sm font-medium text-muted transition-colors hover:text-ink md:block"
+              className="nav-link hidden rounded-md px-2 py-2 lg:px-3 text-sm font-medium text-muted transition-colors hover:text-ink lg:block"
             >
               {item.name}
             </a>
@@ -94,21 +94,21 @@ export default function Navbar({ name, nav }: { name: string; nav: Nav }) {
           >
             <span className="short-label-full">{nav.switchTo.label}</span>
           </Link>
-          <ThemeToggle label={nav.theme} className="ms-1 hidden md:grid" />
+          <ThemeToggle label={nav.theme} className="ms-1 hidden lg:grid" />
           <button
             type="button"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.closeMenu : nav.openMenu}
             onClick={() => setOpen((v) => !v)}
-            className="menu-toggle ms-1 grid h-10 w-10 place-items-center rounded-full border border-line bg-surface md:hidden"
+            className="menu-toggle ms-1 grid h-10 w-10 place-items-center rounded-full border border-line bg-surface lg:hidden"
           >
             <span aria-hidden="true" className="menu-icon" data-open={open || undefined} />
           </button>
         </nav>
       </div>
 
-      <div id="mobile-menu" className="mobile-menu absolute inset-x-0 top-full md:hidden" data-open={open || undefined} inert={!open}>
+      <div id="mobile-menu" className="mobile-menu absolute inset-x-0 top-full lg:hidden" data-open={open || undefined} inert={!open}>
         <ul className="w-full px-5">
           {navItems.map((item, i) => (
             <li key={item.name} style={{ transitionDelay: open ? `${60 + i * 45}ms` : "0ms" }}>

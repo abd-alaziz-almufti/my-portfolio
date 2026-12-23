@@ -51,7 +51,7 @@ export default function ProductShowcase({ text }: { text: Showcase }) {
         ))}
       </div>
 
-      <p className="mt-4 min-h-[3rem] max-w-2xl text-white/75" aria-live="polite">
+      <p className="mt-4 min-h-[3rem] max-w-2xl text-balance text-white/75" aria-live="polite">
         {views[active].caption}
       </p>
 
