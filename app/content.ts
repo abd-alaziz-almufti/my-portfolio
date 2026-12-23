@@ -74,7 +74,6 @@ const en = {
     ctaSubject: "Backend project",
     photoAlt: "Portrait of Abdalaziz Almufti",
     liveChip: "Live in production",
-    roleLabel: "Role",
     role: "Founder & Tech Lead",
     apiChip: { request: "GET /api/patients", status: "200 OK", time: "38 ms" },
     stats: [
@@ -97,6 +96,7 @@ const en = {
     caseLabels: { problem: "Problem", built: "What I built", outcome: "Result" },
     roleLabel: "My role",
     highlightLabel: "Key achievement",
+    caseToggle: { show: "Read the case study", hide: "Hide the case study" },
   },
   healthyLife: {
     eyebrow: "Current project",
@@ -153,6 +153,7 @@ const en = {
       ],
     },
     inside: "A look inside the product",
+    buildToggle: { show: "Show the architecture", hide: "Hide the architecture" },
     showcase: {
       label: "HealthyLife AI screens",
       frame: "HealthyLife AI · Specialist dashboard",
@@ -363,6 +364,9 @@ const en = {
   contact: {
     title: "Need a backend developer for your product?",
     text: "If you want a backend built for production from day one, with multi-tenant isolation, role-based permissions, automated tests and AI where it actually helps, I can own it end to end. I'm also open to full-time remote backend roles.",
+    copy: "Copy email",
+    copied: "Copied",
+    timeLabel: "Local time in Gaza",
   },
   assistant: {
     open: "Ask my assistant",
@@ -418,7 +422,6 @@ const ar: Content = {
     ctaSubject: "مشروع Backend",
     photoAlt: "صورة شخصية لعبدالعزيز المفتي",
     liveChip: "تعمل الآن في الإنتاج",
-    roleLabel: "الدور",
     role: "المؤسس والقائد التقني",
     apiChip: { request: "GET /api/patients", status: "200 OK", time: "38 ms" },
     stats: [
@@ -441,6 +444,7 @@ const ar: Content = {
     caseLabels: { problem: "المشكلة", built: "ما بنيته", outcome: "النتيجة" },
     roleLabel: "دوري",
     highlightLabel: "أبرز إنجاز",
+    caseToggle: { show: "اقرأ دراسة الحالة", hide: "إخفاء دراسة الحالة" },
   },
   healthyLife: {
     eyebrow: "المشروع الحالي",
@@ -497,6 +501,7 @@ const ar: Content = {
       ],
     },
     inside: "نظرة داخل المنتج",
+    buildToggle: { show: "اعرض البنية التقنية", hide: "إخفاء البنية التقنية" },
     showcase: {
       label: "شاشات HealthyLife AI",
       frame: "HealthyLife AI · لوحة الأخصائي",
@@ -707,6 +712,9 @@ const ar: Content = {
   contact: {
     title: "تحتاج مطوّر Backend لمنتجك؟",
     text: "إذا أردت Backend مبنيًا للإنتاج من اليوم الأول، بعزل بيانات بين العملاء وصلاحيات حسب الأدوار واختبارات آلية وذكاء اصطناعي حيث يفيد فعلًا، فأنا أتولاه من البداية إلى النهاية. ومتاح أيضًا لوظائف Backend بدوام كامل عن بُعد.",
+    copy: "انسخ الإيميل",
+    copied: "تم النسخ",
+    timeLabel: "الوقت الآن في غزة",
   },
   assistant: {
     open: "اسأل مساعدي",

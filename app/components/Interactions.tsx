@@ -6,7 +6,6 @@ import { useEffect } from "react";
  * Small, dependency-free interaction layer:
  * - [data-spotlight]: a soft light follows the pointer inside the card (CSS vars --mx / --my).
  * - [data-magnetic]: the element leans toward the pointer a little.
- * - .scroll-progress: a thin bar at the top that tracks page progress.
  * Everything is skipped for reduced motion and for touch-only pointers.
  */
 export default function Interactions() {
@@ -14,23 +13,7 @@ export default function Interactions() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    const bar = document.querySelector<HTMLElement>(".scroll-progress");
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking || !bar) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
-        ticking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    if (reduce || !finePointer) {
-      return () => window.removeEventListener("scroll", onScroll);
-    }
+    if (reduce || !finePointer) return;
 
     const onMove = (e: PointerEvent) => {
       const target = e.target as Element | null;
@@ -63,11 +46,10 @@ export default function Interactions() {
 
     document.addEventListener("pointermove", onMove, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointermove", onMove);
       cleanups.forEach((fn) => fn());
     };
   }, []);
 
-  return <div className="scroll-progress" aria-hidden="true" />;
+  return null;
 }

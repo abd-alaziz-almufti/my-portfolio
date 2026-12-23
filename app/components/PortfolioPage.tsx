@@ -7,27 +7,19 @@ import SmoothScroll from "./SmoothScroll";
 import Interactions from "./Interactions";
 import AssistantWidget from "./AssistantWidget";
 import ApiChip from "./ApiChip";
+import Disclosure from "./Disclosure";
+import CopyEmail from "./CopyEmail";
+import LocalTime from "./LocalTime";
 import { BlurText, LightRays, StarBorder, CountUp } from "./react-bits";
 import { content, links, EMAIL, CV_URL, type Lang } from "../content";
 import { structuredData } from "../lib/seo";
 
-function Kicker({ index, label }: { index: string; label: string }) {
-  return (
-    <p className="section-kicker" dir="ltr" aria-hidden="true">
-      <span className="text-sun">{index}</span> {"//"} {label}
-    </p>
-  );
-}
-
-function SectionHeading({ id, index, title, note }: { id: string; index: string; title: string; note?: string }) {
+function SectionHeading({ id, title, note }: { id: string; title: string; note?: string }) {
   return (
     <div data-reveal className="mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-      <div>
-        <Kicker index={index} label={id} />
-        <h2 id={id} className="mt-3 font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
-          {title}
-        </h2>
-      </div>
+      <h2 id={id} className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl">
+        {title}
+      </h2>
       {note && <p className="max-w-md text-muted">{note}</p>}
     </div>
   );
@@ -75,7 +67,6 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
         {/* Hero */}
         <section className="relative isolate overflow-hidden">
           <div className="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
-          <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
           <div className="hero-rays pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
             <LightRays
               raysOrigin="top-right"
@@ -145,18 +136,21 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                     {t.hero.seeWork}
                   </a>
                 </div>
-                <ul style={{ animationDelay: "360ms" }} className="reveal mt-8 grid max-w-xl grid-cols-3 gap-3">
+                <ul
+                  style={{ animationDelay: "360ms" }}
+                  className="reveal mt-10 flex max-w-xl divide-x divide-line border-t border-line pt-5"
+                >
                   {t.hero.stats.map((s) => {
                     const body = (
                       <>
-                        <span className="stat-value block font-display text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl" dir="ltr">
-                          {s.value}
+                        <span className="block font-display text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
+                          <span dir="ltr">{s.value}</span>
                         </span>
                         <span className="mt-1 block text-sm text-muted">{s.label}</span>
                       </>
                     );
                     return (
-                      <li key={s.label} data-spotlight className="stat-tile spotlight">
+                      <li key={s.label} className="flex-1 px-4 first:ps-0 last:pe-0">
                         {s.href ? (
                           <a href={s.href} className="stat-link group block">
                             {body}
@@ -170,7 +164,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                 </ul>
               </div>
               <div style={{ animationDelay: "200ms" }} className="reveal-photo relative mx-auto w-60 md:w-[21rem]">
-                <div data-parallax="-36" className="relative aspect-[4/5]">
+                <div className="relative aspect-[4/5]">
                   <div className="photo-ring absolute -inset-[3px] rounded-[2.2rem]" aria-hidden="true" />
                   <div className="relative h-full w-full overflow-hidden rounded-[2rem] bg-night">
                     <Image
@@ -179,7 +173,8 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                       fill
                       sizes="(min-width: 768px) 336px, 240px"
                       className="object-cover object-[50%_30%]"
-                      priority
+                      loading="eager"
+                      fetchPriority="high"
                     />
                   </div>
                 </div>
@@ -187,8 +182,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   href={links.healthyLife}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-parallax="-70"
-                  className="hero-chip float-a absolute -start-4 bottom-10 md:-start-14"
+                  className="hero-chip absolute -bottom-5 -start-4 md:bottom-10 md:-start-14"
                 >
                   <span className="live-dot" aria-hidden="true" />
                   <span>
@@ -196,14 +190,9 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                     <span className="block font-semibold text-ink">{t.hero.liveChip}</span>
                   </span>
                 </a>
-                <div data-parallax="-12" className="api-chip float-b absolute -end-3 top-8 md:-end-16" dir="ltr" aria-hidden="true">
+                {/* phones skip this one: it would sit on the face */}
+                <div className="api-chip absolute -end-16 top-8 hidden md:flex" dir="ltr" aria-hidden="true">
                   <ApiChip request={t.hero.apiChip.request} status={t.hero.apiChip.status} time={t.hero.apiChip.time} />
-                </div>
-                <div data-parallax="-24" className="hero-chip float-a absolute -end-6 bottom-[-1.25rem] md:-end-12" aria-hidden="true">
-                  <span>
-                    <span className="block text-xs text-muted">{t.hero.roleLabel}</span>
-                    <span className="block font-semibold text-ink">{t.hero.role}</span>
-                  </span>
                 </div>
               </div>
             </div>
@@ -234,33 +223,51 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
         {/* Featured: HealthyLife */}
         <section aria-labelledby="work" className="border-b border-line bg-surface">
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-            <SectionHeading id="work" index="01" title={t.work.title} note={t.work.note} />
+            <SectionHeading id="work" title={t.work.title} note={t.work.note} />
 
-            <article id="project-healthylife" data-reveal className="panel-dark rounded-3xl p-7 text-white md:p-12">
-              <div className="mb-12 grid items-center gap-10 md:grid-cols-[1fr_1.35fr]">
-                <div>
-                  <p className="text-sm font-semibold text-sun">{hl.eyebrow}</p>
-                  <h3 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-5xl">HealthyLife AI</h3>
+            <article id="project-healthylife" data-reveal className="panel-dark rounded-3xl p-6 text-white md:p-12">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <h3 className="font-display text-3xl font-bold tracking-tight md:text-5xl">HealthyLife AI</h3>
                   <p className="mt-4 text-lg leading-relaxed text-white/80">{hl.text}</p>
                 </div>
-                <BrowserFrame label={hl.showcase.frame} tone="dark">
-                  <div className="relative aspect-[2/1] overflow-hidden">
-                    <Image
-                      src="/images/hl-dashboard.webp"
-                      alt={t.work.shotAlt("HealthyLife AI")}
-                      fill
-                      sizes="(min-width: 1152px) 620px, (min-width: 768px) 55vw, 100vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                </BrowserFrame>
+                <div className="grid grid-cols-2 gap-2 text-center text-sm sm:flex sm:flex-wrap sm:gap-3 sm:text-base lg:shrink-0">
+                  <a
+                    href={links.healthyLife}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="col-span-2 rounded-full bg-white px-5 py-2.5 font-semibold text-night transition-colors hover:bg-mint"
+                  >
+                    {hl.visit}
+                  </a>
+                  <a
+                    href={links.healthyLifeBackend}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/25 px-3 py-2.5 sm:px-5 font-semibold text-white transition-colors hover:border-white"
+                  >
+                    {hl.backend}
+                  </a>
+                  <a
+                    href={links.healthyLifeFrontend}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/25 px-3 py-2.5 sm:px-5 font-semibold text-white transition-colors hover:border-white"
+                  >
+                    {hl.dashboard}
+                  </a>
+                </div>
               </div>
-              <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
+
+              <div className="mt-10">
+                <h4 className="sr-only">{hl.inside}</h4>
+                <ProductShowcase text={hl.showcase} />
+              </div>
+
+              <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-14">
                 <div>
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                    <p className="text-sm font-semibold text-sun">{hl.problemLabel}</p>
-                    <p className="mt-2 leading-relaxed text-white/85">{hl.problem}</p>
-                  </div>
+                  <h4 className="font-semibold text-sun">{hl.problemLabel}</h4>
+                  <p className="mt-2 leading-relaxed text-white/85">{hl.problem}</p>
                   <ul data-stagger className="mt-6 space-y-3">
                     {hl.built.map((item) => (
                       <li key={item} className="flex gap-3 leading-relaxed text-white/85">
@@ -269,43 +276,17 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-6 rounded-2xl border border-mint/25 bg-mint/[0.06] p-5">
-                    <p className="text-sm font-semibold text-mint">{hl.outcomeLabel}</p>
+                  <div className="mt-8 rounded-2xl border border-mint/25 bg-mint/[0.06] p-5">
+                    <h4 className="font-semibold text-mint">{hl.outcomeLabel}</h4>
                     <p className="mt-2 leading-relaxed text-white/85">{hl.outcome}</p>
                   </div>
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    <a
-                      href={links.healthyLife}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full bg-white px-5 py-2.5 font-semibold text-night transition-colors hover:bg-mint"
-                    >
-                      {hl.visit}
-                    </a>
-                    <a
-                      href={links.healthyLifeBackend}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-white/25 px-5 py-2.5 font-semibold text-white transition-colors hover:border-white"
-                    >
-                      {hl.backend}
-                    </a>
-                    <a
-                      href={links.healthyLifeFrontend}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-white/25 px-5 py-2.5 font-semibold text-white transition-colors hover:border-white"
-                    >
-                      {hl.dashboard}
-                    </a>
-                  </div>
                 </div>
-                <div className="space-y-4 self-start">
-                  <dl className="grid gap-px overflow-hidden rounded-2xl bg-white/10">
+                <div className="self-start">
+                  <dl className="divide-y divide-white/10 border-y border-white/10">
                     {hl.facts.map((fact) => (
-                      <div key={fact.label} className="bg-night/90 px-6 py-5">
-                        <dt className="text-sm text-white/60">{fact.label}</dt>
-                        <dd className="mt-1 font-display text-xl font-bold">
+                      <div key={fact.label} className="flex items-baseline justify-between gap-6 py-3.5">
+                        <dt className="shrink-0 text-sm text-white/60">{fact.label}</dt>
+                        <dd className="text-end font-semibold">
                           {fact.value}
                           {fact.year && (
                             <>
@@ -317,76 +298,74 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                       </div>
                     ))}
                   </dl>
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-5">
-                    <p className="text-sm font-semibold text-sun">{hl.ownershipLabel}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-white/80">{hl.ownership}</p>
-                  </div>
+                  <h4 className="mt-6 text-sm font-semibold text-sun">{hl.ownershipLabel}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-white/80">{hl.ownership}</p>
                 </div>
               </div>
+
               <div className="mt-12 border-t border-white/10 pt-10">
-                <h4 className="font-display text-xl font-bold">{hl.architecture.title}</h4>
-                <div className="mt-6">
+                <h4 className="mb-6 font-display text-xl font-bold">{hl.architecture.title}</h4>
+                <Disclosure tone="dark" show={hl.buildToggle.show} hide={hl.buildToggle.hide}>
                   <Architecture text={hl.architecture} />
-                </div>
-              </div>
-              <div className="mt-12 border-t border-white/10 pt-10">
-                <h4 className="font-display text-xl font-bold">{hl.inside}</h4>
-                <div className="mt-5">
-                  <ProductShowcase text={hl.showcase} />
-                </div>
+                </Disclosure>
               </div>
             </article>
 
-            <div className="mt-20 space-y-20 md:mt-28 md:space-y-32">
+            <div className="mt-20 space-y-20 md:mt-28 md:space-y-28">
               {t.projects.map((project, i) => (
                 <article
                   id={project.id}
                   key={project.id}
-                  className="grid items-center gap-8 md:grid-cols-[1.25fr_1fr] md:gap-14"
+                  className="grid gap-8 md:grid-cols-[1.25fr_1fr] md:gap-14"
                 >
-                  <div data-shot className={i % 2 ? "md:order-2" : ""}>
-                    <BrowserFrame label={project.frame}>
-                      <div className="project-shot relative aspect-[16/9] overflow-hidden bg-paper">
-                        <Image
-                          src={project.image}
-                          alt={t.work.shotAlt(project.title)}
-                          fill
-                          sizes="(min-width: 1152px) 600px, (min-width: 768px) 55vw, 100vw"
-                          className="object-cover object-top"
-                        />
+                  <div className={i % 2 ? "md:order-2" : ""}>
+                    {/* the screenshot stays in view while the story beside it scrolls */}
+                    <div className="md:sticky md:top-28">
+                      <div data-shot>
+                        <BrowserFrame label={project.frame}>
+                          <div className="project-shot relative aspect-[16/9] overflow-hidden bg-paper">
+                            <Image
+                              src={project.image}
+                              alt={t.work.shotAlt(project.title)}
+                              fill
+                              sizes="(min-width: 1152px) 600px, (min-width: 768px) 55vw, 100vw"
+                              className="object-cover object-top"
+                            />
+                          </div>
+                        </BrowserFrame>
                       </div>
-                    </BrowserFrame>
+                    </div>
                   </div>
                   <div data-stagger>
-                    <p className="text-sm font-medium tabular-nums text-muted" dir="ltr">
-                      <span className="text-accent">0{i + 2}</span> <span className="mx-1 text-line">/</span> 0
-                      {t.projects.length + 1}
-                    </p>
-                    <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
+                    <h3 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
                       {project.title}
                     </h3>
-                    <p className="mt-4 leading-relaxed text-ink/85">{project.summary}</p>
-                    <dl className="mt-5 grid gap-x-6 gap-y-3 rounded-xl border border-line bg-paper/60 p-4 sm:grid-cols-[auto_1fr]">
+                    <p className="mt-3 leading-relaxed text-ink/85">{project.summary}</p>
+                    <dl className="mt-5 grid gap-4 border-y border-line py-4 sm:grid-cols-[auto_1fr] sm:gap-8">
                       <div>
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{t.work.roleLabel}</dt>
+                        <dt className="text-sm text-muted">{t.work.roleLabel}</dt>
                         <dd className="mt-1 font-semibold text-ink">{project.role}</dd>
                       </div>
                       <div>
-                        <dt className="text-xs font-semibold uppercase tracking-wider text-muted">{t.work.highlightLabel}</dt>
+                        <dt className="text-sm text-muted">{t.work.highlightLabel}</dt>
                         <dd className="mt-1 font-semibold text-ink">{project.highlight}</dd>
                       </div>
                     </dl>
-                    <dl className="mt-5 space-y-3 border-s-2 border-accent/30 ps-4">
-                      {(["problem", "built", "outcome"] as const).map((key) => (
-                        <div key={key}>
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-accent">
-                            {t.work.caseLabels[key]}
-                            <span className="sr-only">: </span>
-                          </dt>
-                          <dd className="mt-1 leading-relaxed text-muted">{project[key]}</dd>
-                        </div>
-                      ))}
-                    </dl>
+                    <div className="mt-5">
+                      <Disclosure show={t.work.caseToggle.show} hide={t.work.caseToggle.hide}>
+                        <dl className="space-y-4">
+                          {(["problem", "built", "outcome"] as const).map((key) => (
+                            <div key={key}>
+                              <dt className="text-sm font-semibold text-accent">
+                                {t.work.caseLabels[key]}
+                                <span className="sr-only">: </span>
+                              </dt>
+                              <dd className="mt-1 leading-relaxed text-muted">{project[key]}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </Disclosure>
+                    </div>
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.work.techLabel}>
                       {project.tech.map((tech) => (
                         <li key={tech} className="rounded-md bg-accent-soft px-2.5 py-1 text-sm font-medium text-accent">
@@ -426,7 +405,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
         {/* Services, for freelance clients */}
         <section aria-labelledby="services" className="border-b border-line">
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-            <SectionHeading id="services" index="02" title={t.services.title} note={t.services.note} />
+            <SectionHeading id="services" title={t.services.title} note={t.services.note} />
             <div data-stagger className="grid gap-4 md:grid-cols-3">
               {t.services.items.map((item, i) => (
                 <a
@@ -434,13 +413,8 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   href={item.href}
                   data-spotlight className="service-card spotlight lift group flex flex-col rounded-3xl border border-line bg-surface p-7"
                 >
-                  <span className="flex items-center justify-between">
-                    <span className="service-icon" aria-hidden="true">
-                      {SERVICE_ICONS[i]}
-                    </span>
-                    <span className="font-mono text-sm text-muted" dir="ltr">
-                      0{i + 1}
-                    </span>
+                  <span className="service-icon" aria-hidden="true">
+                    {SERVICE_ICONS[i]}
                   </span>
                   <h3 className="mt-6 font-display text-2xl font-bold text-ink">{item.title}</h3>
                   <p className="mt-2 flex-1 leading-relaxed text-muted">{item.text}</p>
@@ -477,12 +451,12 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   </li>
                 ))}
               </ol>
-              <div className="mt-10 grid gap-4 border-t border-white/10 pt-8 md:grid-cols-2">
+              <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 md:grid-cols-2">
                 {[
                   { title: t.services.firstWeekTitle, items: t.services.firstWeek },
                   { title: t.services.needTitle, items: t.services.need },
                 ].map((block) => (
-                  <div key={block.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+                  <div key={block.title}>
                     <h4 className="font-display text-lg font-bold">{block.title}</h4>
                     <ul className="mt-4 space-y-2.5">
                       {block.items.map((item) => (
@@ -520,13 +494,10 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
         <section aria-labelledby="experience" className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
           <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
             <div className="self-start md:sticky md:top-28">
-              <div data-reveal>
-                <Kicker index="03" label="experience" />
-              </div>
               <h2
                 data-reveal
                 id="experience"
-                className="mt-3 font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
+                className="font-display text-4xl font-bold tracking-tight text-ink md:text-5xl"
               >
                 {t.experience.title}
               </h2>
@@ -553,21 +524,19 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                 aria-hidden="true"
               />
               {t.experience.items.map((item) => (
-                <li data-reveal key={item.role + item.org} className="relative pb-6 last:pb-0">
+                <li data-reveal key={item.role + item.org} className="relative pb-10 last:pb-0">
                   <span
-                    className="absolute -start-[39px] top-7 h-4 w-4 rounded-full border-4 border-paper bg-accent"
+                    className="absolute -start-[39px] top-0.5 h-4 w-4 rounded-full border-4 border-paper bg-accent"
                     aria-hidden="true"
                   />
-                  <div className="lift rounded-2xl border border-line bg-surface p-6">
-                    <p className="text-sm font-medium text-muted">{item.period}</p>
-                    <h3 className="mt-1 font-display text-xl font-bold text-ink">
-                      {item.role}{" "}
-                      <span className="font-medium text-muted">
-                        {t.experience.at} {item.org}
-                      </span>
-                    </h3>
-                    <p className="mt-2 leading-relaxed text-ink/80">{item.text}</p>
-                  </div>
+                  <p className="text-sm font-medium text-muted">{item.period}</p>
+                  <h3 className="mt-1 font-display text-xl font-bold text-ink">
+                    {item.role}{" "}
+                    <span className="font-medium text-muted">
+                      {t.experience.at} {item.org}
+                    </span>
+                  </h3>
+                  <p className="mt-2 max-w-xl leading-relaxed text-ink/80">{item.text}</p>
                 </li>
               ))}
             </ol>
@@ -577,53 +546,43 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
         {/* Skills & certifications */}
         <section aria-labelledby="skills" className="border-t border-line">
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-            <SectionHeading id="skills" index="04" title={t.skills.title} />
-            <div data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            <SectionHeading id="skills" title={t.skills.title} />
+            <ul data-stagger className="border-t border-line">
               {t.skills.groups.map((s, i) => {
                 const core = i < 2;
                 return (
-                  <div
+                  <li
                     key={s.group}
-                    data-spotlight
-                    className={`skill-card spotlight rounded-2xl border bg-surface ${
-                      core
-                        ? "skill-core border-accent/40 p-7 sm:col-span-2 md:p-8 lg:col-span-3"
-                        : "border-line p-6 lg:col-span-2"
-                    }`}
+                    className="grid gap-3 border-b border-line py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-10"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-medium tabular-nums text-accent">0{i + 1}</p>
-                        <h3 className={`mt-1 font-display font-bold text-ink ${core ? "text-2xl md:text-3xl" : "text-xl"}`}>
-                          {s.group}
-                        </h3>
-                      </div>
-                      {i === 0 && (
-                        <span className="rounded-full bg-accent-soft px-3 py-1 text-sm font-semibold text-accent">
-                          {t.skills.coreNote}
-                        </span>
-                      )}
+                    <div>
+                      <h3 className={`font-display font-bold text-ink ${core ? "text-2xl" : "text-xl"}`}>{s.group}</h3>
+                      {i === 0 && <p className="mt-1 text-sm font-semibold text-accent">{t.skills.coreNote}</p>}
                     </div>
-                    <ul className="mt-4 flex flex-wrap gap-2">
+                    <ul className="flex flex-wrap content-center gap-2">
                       {s.items.map((item) => (
                         <li
                           key={item}
-                          className={`rounded-md bg-accent-soft font-medium text-accent ${
-                            core ? "px-3 py-1.5 text-base" : "px-2.5 py-1 text-sm"
+                          className={`rounded-full px-3.5 py-1.5 text-sm ${
+                            core ? "bg-accent-soft font-semibold text-accent" : "border border-line text-ink/80"
                           }`}
                         >
                           {item}
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
 
-            <div id="certifications" data-reveal data-spotlight className="spotlight mt-16 rounded-3xl border border-line bg-surface p-7 md:p-10">
-              <h3 className="font-display text-2xl font-bold text-ink">{t.skills.certsTitle}</h3>
-              <ul className="mt-6 divide-y divide-line">
+            <div
+              id="certifications"
+              data-reveal
+              className="mt-16 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-10"
+            >
+              <h3 className="font-display text-xl font-bold text-ink">{t.skills.certsTitle}</h3>
+              <ul className="divide-y divide-line border-y border-line">
                 {t.skills.certifications.map((c) => (
                   <li key={c.title} className="flex flex-wrap items-center justify-between gap-3 py-4">
                     <span className="font-medium text-ink" dir="ltr">
@@ -640,14 +599,11 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
         {/* Beyond the code */}
         <section aria-labelledby="beyond" className="border-t border-line bg-surface">
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-            <SectionHeading id="beyond" index="05" title={t.beyond.title} note={t.beyond.text} />
-            <ul data-stagger className="grid gap-4 md:grid-cols-3">
-              {t.beyond.principles.map((p, i) => (
-                <li key={p.title} data-spotlight className="spotlight rounded-2xl border border-line bg-paper p-6 md:p-7">
-                  <p className="text-sm font-medium tabular-nums text-accent">
-                    0{i + 1}
-                  </p>
-                  <h3 className="mt-2 font-display text-xl font-bold text-ink">{p.title}</h3>
+            <SectionHeading id="beyond" title={t.beyond.title} note={t.beyond.text} />
+            <ul data-stagger className="grid gap-8 md:grid-cols-3">
+              {t.beyond.principles.map((p) => (
+                <li key={p.title} className="border-t-2 border-accent/60 pt-5">
+                  <h3 className="font-display text-xl font-bold text-ink">{p.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted">{p.text}</p>
                 </li>
               ))}
@@ -658,9 +614,6 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
         {/* Contact */}
         <section aria-labelledby="contact" className="contact-panel text-white">
           <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-            <div data-reveal className="text-white/70">
-              <Kicker index="06" label="contact" />
-            </div>
             <h2
               data-reveal
               id="contact"
@@ -671,13 +624,16 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
             <p data-reveal className="mt-5 max-w-2xl text-lg text-white/75">
               {t.contact.text}
             </p>
-            <a
-              href={`mailto:${EMAIL}`}
-              dir="ltr"
-              className="mt-8 inline-block break-all font-display text-2xl font-bold text-mint underline decoration-mint/40 underline-offset-8 hover:decoration-mint md:text-4xl"
-            >
-              {EMAIL}
-            </a>
+            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <a
+                href={`mailto:${EMAIL}`}
+                dir="ltr"
+                className="break-all font-display text-2xl font-bold text-mint underline decoration-mint/40 underline-offset-8 hover:decoration-mint md:text-4xl"
+              >
+                {EMAIL}
+              </a>
+              <CopyEmail email={EMAIL} label={t.contact.copy} done={t.contact.copied} />
+            </div>
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
               {[
                 { label: "LinkedIn", url: links.linkedin },
@@ -702,6 +658,9 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
               >
                 {t.nav.cv}
               </a>
+            </div>
+            <div className="mt-10">
+              <LocalTime label={t.contact.timeLabel} lang={lang} />
             </div>
           </div>
         </section>

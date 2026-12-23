@@ -7,9 +7,42 @@ import ThemeToggle from "./ThemeToggle";
 
 type Nav = Content["nav"];
 
+/** The href of the nav item whose section is on screen, or "" above the first one. */
+function useCurrentSection(items: Nav["items"]) {
+  const [current, setCurrent] = useState("");
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const match = items.find((item) => {
+        const box = document.getElementById(item.href.slice(1))?.closest("section")?.getBoundingClientRect();
+        return box && box.top <= line && box.bottom > line;
+      });
+      setCurrent(atEnd ? items[items.length - 1].href : (match?.href ?? ""));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [items]);
+
+  return current;
+}
+
 export default function Navbar({ name, nav }: { name: string; nav: Nav }) {
   const navItems = nav.items;
   const [open, setOpen] = useState(false);
+  const current = useCurrentSection(navItems);
 
   useEffect(() => {
     if (!open) return;
@@ -35,6 +68,7 @@ export default function Navbar({ name, nav }: { name: string; nav: Nav }) {
             <a
               key={item.name}
               href={item.href}
+              aria-current={current === item.href ? "location" : undefined}
               className="nav-link hidden rounded-md px-2 py-2 lg:px-3 text-sm font-medium text-muted transition-colors hover:text-ink md:block"
             >
               {item.name}
