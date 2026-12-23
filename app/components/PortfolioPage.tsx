@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "./Navbar";
 import BrowserFrame from "./BrowserFrame";
 import ProductShowcase from "./ProductShowcase";
@@ -11,7 +12,8 @@ import Disclosure from "./Disclosure";
 import CopyEmail from "./CopyEmail";
 import LocalTime from "./LocalTime";
 import { BlurText, LightRays, StarBorder, CountUp } from "./react-bits";
-import { content, links, EMAIL, CV_URL, type Lang } from "../content";
+import { casePath } from "../case-studies";
+import { content, healthyLifeUrl, links, EMAIL, CV_URL, type Lang } from "../content";
 import { structuredData } from "../lib/seo";
 
 function SectionHeading({ id, title, note }: { id: string; title: string; note?: string }) {
@@ -109,7 +111,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   className="reveal mt-6 max-w-2xl text-lg leading-relaxed text-muted md:text-xl"
                 >
                   {t.hero.introBefore}
-                  <TextLink href={links.healthyLife}>HealthyLife AI</TextLink>
+                  <TextLink href={healthyLifeUrl(lang)}>HealthyLife AI</TextLink>
                   {t.hero.introAfter}
                 </p>
                 <div style={{ animationDelay: "270ms" }} className="reveal mt-9 flex flex-wrap gap-3">
@@ -179,7 +181,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   </div>
                 </div>
                 <a
-                  href={links.healthyLife}
+                  href={healthyLifeUrl(lang)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hero-chip absolute -bottom-5 -start-4 lg:bottom-10 lg:-start-14"
@@ -230,10 +232,16 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                 <div className="max-w-2xl">
                   <h3 className="font-display text-3xl font-bold tracking-tight md:text-5xl">HealthyLife AI</h3>
                   <p className="mt-4 text-lg leading-relaxed text-white/80">{hl.text}</p>
+                  <Link
+                    href={casePath(lang, "healthylife-ai")}
+                    className="mt-4 inline-block font-semibold text-mint underline decoration-mint/40 underline-offset-4 transition-colors hover:decoration-mint"
+                  >
+                    {t.work.readCase}
+                  </Link>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-center text-sm sm:flex sm:flex-wrap sm:gap-3 sm:text-base lg:shrink-0">
                   <a
-                    href={links.healthyLife}
+                    href={healthyLifeUrl(lang)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="col-span-2 rounded-full bg-white px-5 py-2.5 font-semibold text-night transition-colors hover:bg-mint"
@@ -338,7 +346,9 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                   </div>
                   <div data-stagger>
                     <h3 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
-                      {project.title}
+                      <Link href={casePath(lang, project.slug)} className="transition-colors hover:text-accent">
+                        {project.title}
+                      </Link>
                     </h3>
                     <p className="mt-3 leading-relaxed text-ink/85">{project.summary}</p>
                     <dl className="mt-5 grid gap-4 border-y border-line py-4 sm:grid-cols-[auto_1fr] sm:gap-8">
@@ -351,21 +361,24 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                         <dd className="mt-1 font-semibold text-ink">{project.highlight}</dd>
                       </div>
                     </dl>
-                    <div className="mt-5">
-                      <Disclosure show={t.work.caseToggle.show} hide={t.work.caseToggle.hide}>
-                        <dl className="space-y-4">
-                          {(["problem", "built", "outcome"] as const).map((key) => (
-                            <div key={key}>
-                              <dt className="text-sm font-semibold text-accent">
-                                {t.work.caseLabels[key]}
-                                <span className="sr-only">: </span>
-                              </dt>
-                              <dd className="mt-1 leading-relaxed text-muted">{project[key]}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </Disclosure>
-                    </div>
+                    {/* phones go straight to the case study page, which has all of this and more */}
+                    <dl className="mt-5 hidden space-y-4 md:block">
+                      {(["problem", "built", "outcome"] as const).map((key) => (
+                        <div key={key}>
+                          <dt className="text-sm font-semibold text-accent">
+                            {t.work.caseLabels[key]}
+                            <span className="sr-only">: </span>
+                          </dt>
+                          <dd className="mt-1 leading-relaxed text-muted">{project[key]}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <Link
+                      href={casePath(lang, project.slug)}
+                      className="mt-5 block rounded-full border border-ink/20 px-5 py-2.5 text-center font-semibold text-ink transition-colors hover:border-ink md:inline-block"
+                    >
+                      {t.work.readCase}
+                    </Link>
                     <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.work.techLabel}>
                       {project.tech.map((tech) => (
                         <li key={tech} className="rounded-md bg-accent-soft px-2.5 py-1 text-sm font-medium text-accent">

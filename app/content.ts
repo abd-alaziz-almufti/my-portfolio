@@ -8,7 +8,6 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/abdalaziz-almufti-a6a9a53a9/",
   github: "https://github.com/abd-alaziz-almufti",
   whatsapp: "https://wa.me/972567048866",
-  healthyLife: "https://frontend-nextjs-phi-ten.vercel.app/ar",
   healthyLifeBackend: "https://github.com/HealthyLife-AI/Backend-Laravel",
   healthyLifeFrontend: "https://github.com/HealthyLife-AI/Frontend-Nextjs",
   brightGaza: "https://brightgaza.com/en/services/938",
@@ -21,13 +20,16 @@ export const heroStack = [
   "Claude API", "OpenAI API", "Tailwind CSS", "Docker", "RabbitMQ", "PHPUnit", "REST APIs",
 ];
 
+/** HealthyLife AI has its own domain, with a page per language. */
+export const healthyLifeUrl = (lang: Lang) => `https://healthylifecoach.app/${lang}`;
+
 const certifications = [
   { title: "Building with the Claude API", url: "https://verify.skilljar.com/c/7nz2rcvvsxtz" },
   { title: "AI Fluency: Framework & Foundations", url: "https://verify.skilljar.com/c/a2uyixvqek63" },
   { title: "Claude Code 101", url: "https://verify.skilljar.com/c/h9unvpzxc9mu" },
 ];
 
-const projectLinks = {
+export const projectLinks = {
   realEstate: {
     demo: "https://real-state-frontend-with-nextjs-meo.vercel.app/",
     backend: "https://github.com/abd-alaziz-almufti/real-estate-system",
@@ -78,13 +80,13 @@ const en = {
     apiChip: { request: "GET /api/patients", status: "200 OK", time: "38 ms" },
     stats: [
       { value: "4", label: "Live products" },
-      { value: "200+", label: "Automated tests" },
+      { value: "1,500+", label: "Automated tests" },
       { value: "3", label: "Anthropic certifications", href: "#certifications" },
     ],
     peek: [
       { title: "HealthyLife AI · Clinic dashboard", image: "/images/hl-dashboard.webp", href: "#project-healthylife" },
-      { title: "Real estate SaaS", image: "/images/Project1.png", href: "#project-real-estate" },
-      { title: "Smart expense manager", image: "/images/project2.png", href: "#project-expense-manager" },
+      { title: "Real estate SaaS", image: "/images/real-estate-saas.png", href: "#project-real-estate" },
+      { title: "Smart expense manager", image: "/images/ai-expense-manager.png", href: "#project-expense-manager" },
     ],
     stackLabel: "Technologies I work with",
   },
@@ -96,7 +98,7 @@ const en = {
     caseLabels: { problem: "Problem", built: "What I built", outcome: "Result" },
     roleLabel: "My role",
     highlightLabel: "Key achievement",
-    caseToggle: { show: "Read the case study", hide: "Hide the case study" },
+    readCase: "Read the case study",
   },
   healthyLife: {
     eyebrow: "Current project",
@@ -135,13 +137,13 @@ const en = {
       api: {
         name: "REST API",
         tech: "Laravel",
-        points: ["Role-based permissions (Spatie)", "Global scope isolates each practice", "200+ automated tests"],
+        points: ["Role-based permissions (Spatie)", "Global scope isolates each practice", "1,500+ automated tests"],
       },
       servicesLabel: "Data & services",
       services: [
         { name: "Relational database", tech: "MySQL" },
         { name: "Background jobs", tech: "Laravel queues" },
-        { name: "AI layer", tech: "Claude · OpenAI" },
+        { name: "AI layer", tech: "LLM + checks in code" },
       ],
       deploy: "Merge to main → production",
       decisionsTitle: "Key decisions",
@@ -149,7 +151,7 @@ const en = {
         "Pivoted from a consumer app to B2B2C, validated by the interviews: nutritionists pay, and patients follow their plans.",
         "One users table for every role, with a global scope that enforces each practice's isolation in one place.",
         "Patients propose, specialists approve: changes to goals, medications and allergies wait for the nutritionist.",
-        "Kept the scope shippable: dropped the desktop app when the team shrank, and deferred AI plan suggestions until after launch.",
+        "Kept the scope shippable: dropped the desktop app when the team shrank, and deferred AI suggestions with scientific citations until after launch.",
       ],
     },
     inside: "A look inside the product",
@@ -185,15 +187,16 @@ const en = {
   projects: [
     {
       id: "project-real-estate",
+      slug: "real-estate-saas",
       title: "Real estate management, multi-tenant SaaS",
       summary: "A multi-tenant SaaS for real estate companies, built with a partner.",
       problem: "Each company needs one place for properties, units, leases, payments, expenses and maintenance, and on a shared platform no company may ever see another's data.",
-      built: "A Laravel + Filament backend with REST APIs for a Next.js frontend. A custom CompanyScope filters every query by company, Spatie Permission and Filament Shield cover five roles, and queued jobs, events and scheduled notifications run in the background.",
-      outcome: "A live demo, with PHPUnit tests covering the business logic and tenant isolation.",
-      image: "/images/Project1.png",
+      built: "A Laravel + Filament backend with REST APIs for a Next.js frontend. A custom CompanyScope filters every query by company, Spatie Permission and Filament Shield cover five roles, and renters get a Next.js portal with Stripe checkout and queued notifications.",
+      outcome: "A live demo, with PHPUnit tests for lease balances and unit availability.",
+      image: "/images/real-estate-saas.png",
       frame: "Real estate SaaS · public site",
       role: "Backend developer",
-      highlight: "Tenant isolation enforced in one place and covered by tests",
+      highlight: "Company isolation written once and applied to twelve models",
       tech: ["Laravel", "Filament", "Next.js", "MySQL"],
       links: [
         { label: "Live demo", url: projectLinks.realEstate.demo },
@@ -203,15 +206,16 @@ const en = {
     },
     {
       id: "project-expense-manager",
+      slug: "ai-expense-manager",
       title: "Smart expense manager with AI analysis",
       summary: "A personal-finance app with an AI advisor built on the OpenAI API.",
       problem: "AI advice is easy to demo and hard to trust: answers can come back malformed, and the API can fail or hit its rate limits.",
-      built: "An AiExpenseAdvisor service sends each user's aggregated data to OpenAI under a strict JSON contract, then sanitises, validates and parses the answer defensively. All financial data is scoped to the signed-in user.",
-      outcome: "A live demo, with tests that use OpenAI fakes for both normal answers and failure paths.",
-      image: "/images/project2.png",
+      built: "An AiExpenseAdvisor service sends each user's totals to OpenAI and asks for strict JSON, then cleans and parses the answer before the app uses it. Rate limits and API errors end in a clear message, not a broken page. All financial data is scoped to the signed-in user.",
+      outcome: "A live demo with a monthly analysis in Arabic and an AI budget plan you can compare with your own.",
+      image: "/images/ai-expense-manager.png",
       frame: "Expense manager · dashboard",
       role: "Backend developer",
-      highlight: "AI answers validated against a strict JSON contract, with tested failure paths",
+      highlight: "AI answers requested as strict JSON and checked before use",
       tech: ["Laravel", "Livewire", "Filament", "OpenAI API"],
       links: [
         { label: "Live demo", url: projectLinks.expense.demo },
@@ -220,12 +224,13 @@ const en = {
     },
     {
       id: "project-university",
+      slug: "university-platform",
       title: "Unified University Platform",
       summary: "My graduation project at the Islamic University of Gaza, defended with distinction.",
       problem: "Student services and enquiries at the university needed one place, with every request routed to the right staff.",
       built: "A relational database, a Filament admin portal for users, roles, colleges, courses and tickets, and a Blade + Livewire 3 student interface. Tickets are routed with chat-style replies and notifications, and profile changes go through a maker–checker approval flow.",
       outcome: "A live demo on Render, with eager loading and caching for speed, and feature tests for authentication and access control.",
-      image: "/images/project3.png",
+      image: "/images/university-platform.png",
       frame: "Unified University Platform · home",
       role: "Developer, graduation project",
       highlight: "Maker–checker approval flow and ticket routing between staff",
@@ -388,6 +393,14 @@ const en = {
     contactCta: "Contact Abdalaziz",
     note: "AI answers can be imperfect. For anything important, contact me directly.",
   },
+  casePage: {
+    home: "Home",
+    breadcrumb: "Breadcrumb",
+    onThisPage: "On this page",
+    more: "More projects",
+    ctaTitle: "Building something similar?",
+    ctaText: "Tell me what it has to do, and we can scope it together.",
+  },
   footer: "© 2026 Abdalaziz Almufti. Gaza, Palestine.",
 };
 
@@ -426,13 +439,13 @@ const ar: Content = {
     apiChip: { request: "GET /api/patients", status: "200 OK", time: "38 ms" },
     stats: [
       { value: "4", label: "منتجات تعمل الآن" },
-      { value: "200+", label: "اختبار آلي" },
+      { value: "1,500+", label: "اختبار آلي" },
       { value: "3", label: "شهادات من Anthropic", href: "#certifications" },
     ],
     peek: [
       { title: "HealthyLife AI · لوحة العيادة", image: "/images/hl-dashboard.webp", href: "#project-healthylife" },
-      { title: "نظام إدارة العقارات", image: "/images/Project1.png", href: "#project-real-estate" },
-      { title: "مدير المصاريف الذكي", image: "/images/project2.png", href: "#project-expense-manager" },
+      { title: "نظام إدارة العقارات", image: "/images/real-estate-saas.png", href: "#project-real-estate" },
+      { title: "مدير المصاريف الذكي", image: "/images/ai-expense-manager.png", href: "#project-expense-manager" },
     ],
     stackLabel: "التقنيات التي أعمل بها",
   },
@@ -444,7 +457,7 @@ const ar: Content = {
     caseLabels: { problem: "المشكلة", built: "ما بنيته", outcome: "النتيجة" },
     roleLabel: "دوري",
     highlightLabel: "أبرز إنجاز",
-    caseToggle: { show: "اقرأ دراسة الحالة", hide: "إخفاء دراسة الحالة" },
+    readCase: "اقرأ دراسة الحالة",
   },
   healthyLife: {
     eyebrow: "المشروع الحالي",
@@ -483,13 +496,13 @@ const ar: Content = {
       api: {
         name: "REST API",
         tech: "Laravel",
-        points: ["صلاحيات حسب الأدوار (Spatie)", "Global scope يعزل بيانات كل عيادة", "أكثر من 200 اختبار آلي"],
+        points: ["صلاحيات حسب الأدوار (Spatie)", "Global scope يعزل بيانات كل عيادة", "أكثر من 1500 اختبار آلي"],
       },
       servicesLabel: "البيانات والخدمات",
       services: [
         { name: "قاعدة بيانات علائقية", tech: "MySQL" },
         { name: "مهام في الخلفية", tech: "Laravel queues" },
-        { name: "طبقة الذكاء الاصطناعي", tech: "Claude · OpenAI" },
+        { name: "طبقة الذكاء الاصطناعي", tech: "LLM + checks in code" },
       ],
       deploy: "الدمج في main ← بيئة الإنتاج",
       decisionsTitle: "قرارات أساسية",
@@ -497,7 +510,7 @@ const ar: Content = {
         "تحوّلت من تطبيق للأفراد إلى نموذج B2B2C أكّدته المقابلات: يدفع الأخصائي، ويتابع المريض خطته.",
         "جدول مستخدمين واحد لكل الأدوار، مع global scope يفرض عزل بيانات كل عيادة في مكان واحد.",
         "المريض يقترح والأخصائي يعتمد: تنتظر تعديلات الأهداف والأدوية والحساسية موافقة الأخصائي.",
-        "إبقاء النطاق قابلًا للإطلاق: أوقفت تطبيق سطح المكتب حين تقلّص الفريق، وأجّلت اقتراحات الخطط بالذكاء الاصطناعي إلى ما بعد الإطلاق.",
+        "إبقاء النطاق قابلًا للإطلاق: أوقفت تطبيق سطح المكتب حين تقلّص الفريق، وأجّلت اقتراحات الذكاء الاصطناعي المدعومة بمراجع علمية إلى ما بعد الإطلاق.",
       ],
     },
     inside: "نظرة داخل المنتج",
@@ -533,15 +546,16 @@ const ar: Content = {
   projects: [
     {
       id: "project-real-estate",
+      slug: "real-estate-saas",
       title: "إدارة العقارات، نظام SaaS متعدد المستأجرين",
       summary: "نظام SaaS متعدد المستأجرين لشركات العقارات، بنيته مع شريك.",
       problem: "تحتاج كل شركة مكانًا واحدًا للعقارات والوحدات والعقود والدفعات والمصاريف والصيانة، وعلى منصة مشتركة يجب ألا ترى أي شركة بيانات غيرها أبدًا.",
-      built: "Backend بـ Laravel و Filament مع REST APIs لواجهة Next.js. يفلتر CompanyScope مخصص كل استعلام حسب الشركة، وتغطي Spatie Permission و Filament Shield خمسة أدوار، وتعمل queued jobs والأحداث والإشعارات المجدولة في الخلفية.",
-      outcome: "عرض حي، واختبارات PHPUnit تغطي منطق العمل وعزل بيانات الشركات.",
-      image: "/images/Project1.png",
+      built: "Backend بـ Laravel و Filament مع REST APIs لواجهة Next.js. يفلتر CompanyScope مخصص كل استعلام حسب الشركة، وتغطي Spatie Permission و Filament Shield خمسة أدوار، وللمستأجرين بوابة Next.js فيها دفع عبر Stripe وإشعارات تعمل في الخلفية.",
+      outcome: "عرض حي، واختبارات PHPUnit لأرصدة العقود وتوفّر الوحدات.",
+      image: "/images/real-estate-saas.png",
       frame: "نظام العقارات · الموقع العام",
       role: "مطوّر Backend",
-      highlight: "عزل بيانات الشركات في مكان واحد، وتغطيه الاختبارات",
+      highlight: "عزل بيانات الشركات مكتوب مرة واحدة ومطبّق على اثني عشر model",
       tech: ["Laravel", "Filament", "Next.js", "MySQL"],
       links: [
         { label: "عرض حي", url: projectLinks.realEstate.demo },
@@ -551,15 +565,16 @@ const ar: Content = {
     },
     {
       id: "project-expense-manager",
+      slug: "ai-expense-manager",
       title: "مدير مصاريف ذكي بتحليل الذكاء الاصطناعي",
       summary: "تطبيق للمالية الشخصية فيه مستشار ذكي مبني على OpenAI API.",
       problem: "نصائح الذكاء الاصطناعي سهلة العرض وصعبة الثقة: قد تصل الإجابة بصيغة خاطئة، وقد يفشل الـ API أو يصل إلى حد الطلبات.",
-      built: "خدمة AiExpenseAdvisor ترسل بيانات كل مستخدم المجمّعة إلى OpenAI بعقد JSON صارم، ثم تنظّف الإجابة وتتحقق منها وتحلّلها بحذر. وكل البيانات المالية محصورة بالمستخدم المسجّل.",
-      outcome: "عرض حي، واختبارات تستخدم OpenAI fakes للإجابات العادية ولحالات الفشل.",
-      image: "/images/project2.png",
+      built: "خدمة AiExpenseAdvisor ترسل مجاميع كل مستخدم إلى OpenAI وتطلب JSON صارمًا، ثم تنظّف الإجابة وتحلّلها قبل أن يستخدمها التطبيق. وتنتهي أخطاء الـ API وحد الطلبات برسالة واضحة لا بصفحة معطّلة. وكل البيانات المالية محصورة بالمستخدم المسجّل.",
+      outcome: "عرض حي فيه تحليل شهري بالعربية وخطة ميزانية بالذكاء الاصطناعي تقارنها بميزانيتك.",
+      image: "/images/ai-expense-manager.png",
       frame: "مدير المصاريف · لوحة التحكم",
       role: "مطوّر Backend",
-      highlight: "إجابات الذكاء الاصطناعي تُتحقَّق منها بعقد JSON صارم، مع اختبار حالات الفشل",
+      highlight: "إجابات الذكاء الاصطناعي تُطلب بصيغة JSON صارمة وتُفحص قبل استخدامها",
       tech: ["Laravel", "Livewire", "Filament", "OpenAI API"],
       links: [
         { label: "عرض حي", url: projectLinks.expense.demo },
@@ -568,12 +583,13 @@ const ar: Content = {
     },
     {
       id: "project-university",
+      slug: "university-platform",
       title: "المنصة الجامعية الموحدة",
       summary: "مشروع تخرجي في الجامعة الإسلامية بغزة، ناقشته بامتياز.",
       problem: "احتاجت خدمات الطلبة واستفساراتهم في الجامعة مكانًا واحدًا، مع توجيه كل طلب إلى الموظف المناسب.",
       built: "قاعدة بيانات علائقية، وبوابة إدارة بـ Filament للمستخدمين والأدوار والكليات والمساقات والتذاكر، وواجهة طلاب بـ Blade و Livewire 3. تُوجَّه التذاكر مع ردود بأسلوب المحادثة وإشعارات، وتمر تعديلات الملف الشخصي بمسار موافقة maker–checker.",
       outcome: "عرض حي على Render، مع eager loading و caching للسرعة، واختبارات feature للمصادقة والتحكم بالوصول.",
-      image: "/images/project3.png",
+      image: "/images/university-platform.png",
       frame: "المنصة الجامعية الموحدة · الرئيسية",
       role: "مطوّر، مشروع التخرج",
       highlight: "مسار موافقة maker–checker وتوجيه التذاكر بين الموظفين",
@@ -735,6 +751,14 @@ const ar: Content = {
     limit: "وصلت إلى الحد المسموح من الأسئلة حاليًا. حاول لاحقًا، أو تواصل معي مباشرة.",
     contactCta: "تواصل مع عبدالعزيز",
     note: "قد لا تكون إجابات الذكاء الاصطناعي دقيقة دائمًا. للأمور المهمة تواصل معي مباشرة.",
+  },
+  casePage: {
+    home: "الرئيسية",
+    breadcrumb: "مسار الصفحة",
+    onThisPage: "في هذه الصفحة",
+    more: "مشاريع أخرى",
+    ctaTitle: "تبني شيئًا مشابهًا؟",
+    ctaText: "احكِ لي ما المطلوب منه، ونحدّد نطاقه معًا.",
   },
   footer: "© 2026 عبدالعزيز المفتي. غزة، فلسطين.",
 };

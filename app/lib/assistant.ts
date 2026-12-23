@@ -1,4 +1,5 @@
-import { content, EMAIL, links, heroStack, type Lang } from "../content";
+import { content, EMAIL, links, healthyLifeUrl, heroStack, type Lang } from "../content";
+import { caseStudies } from "../case-studies";
 
 /**
  * Everything the site assistant is allowed to know comes from content.ts, so its answers
@@ -9,7 +10,7 @@ import { content, EMAIL, links, heroStack, type Lang } from "../content";
 const SKIP_KEYS = new Set([
   "nav", "switchTo", "assistant", "image", "images", "frame", "href", "shotAlt", "photoAlt",
   "ctaSubject", "titleAccent", "apiChip", "visit", "verify", "seeWork", "peek",
-  "caseToggle", "buildToggle", "copy", "copied",
+  "readCase", "buildToggle", "copy", "copied", "casePage", "slug",
 ]);
 
 function flatten(value: unknown, path: string, out: string[]) {
@@ -42,10 +43,17 @@ export function knowledgeFor(lang: Lang): string {
 
   const lines: string[] = [];
   flatten(content[lang], "", lines);
+  for (const study of caseStudies[lang]) {
+    for (const section of study.sections) {
+      const points = section.points?.map((point) => `${point.lead}: ${point.text}`) ?? [];
+      const text = [...(section.body ?? []), ...points, ...(section.after ?? [])].join(" ");
+      lines.push(`caseStudy.${study.shortTitle}.${section.heading}: ${text}`);
+    }
+  }
   lines.push(`contact.email: ${EMAIL}`);
   lines.push(`links.linkedin: ${links.linkedin}`);
   lines.push(`links.github: ${links.github}`);
-  lines.push(`links.healthyLifePlatform: ${links.healthyLife}`);
+  lines.push(`links.healthyLifePlatform: ${healthyLifeUrl(lang)}`);
   lines.push(`stack: ${heroStack.join(", ")}`);
 
   const text = lines.join("\n");
