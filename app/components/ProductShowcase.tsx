@@ -51,12 +51,13 @@ export default function ProductShowcase({ text }: { text: Showcase }) {
         ))}
       </div>
 
-      <p className="mt-4 min-h-[3rem] max-w-2xl text-white/75" aria-live="polite">
+      <p className="mt-4 min-h-[3rem] max-w-2xl text-balance text-white/75" aria-live="polite">
         {views[active].caption}
       </p>
 
       <BrowserFrame label={text.frame} tone="dark" className="mt-4">
-        <div className="relative aspect-[1350/555] w-full bg-[#eef6f4]">
+        {/* phones crop to a taller window so the screen is big enough to read */}
+        <div className="relative aspect-[4/3] w-full bg-[#eef6f4] sm:aspect-[1350/555]">
           {views.map((view, i) => (
             <div
               key={view.id}
@@ -70,9 +71,8 @@ export default function ProductShowcase({ text }: { text: Showcase }) {
                 src={view.image}
                 alt={view.alt}
                 fill
-                sizes="(min-width: 1152px) 1088px, 100vw"
-                className="object-cover object-top"
-                priority={i === 0}
+                sizes="(min-width: 1152px) 1088px, (min-width: 640px) 100vw, 200vw"
+                className="object-cover object-[60%_0] sm:object-top"
               />
             </div>
           ))}

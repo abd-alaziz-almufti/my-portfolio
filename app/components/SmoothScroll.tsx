@@ -64,15 +64,6 @@ export default function SmoothScroll() {
         });
       });
 
-      // Elements that drift at their own speed while the page scrolls.
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        gsap.to(el, {
-          y: Number(el.dataset.parallax),
-          ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.4 },
-        });
-      });
-
       // The timeline line fills in as it is read.
       gsap.utils.toArray<HTMLElement>("[data-timeline]").forEach((list) => {
         const fill = list.querySelector("[data-timeline-fill]");
@@ -115,9 +106,12 @@ export default function SmoothScroll() {
 
       const refresh = () => ScrollTrigger.refresh();
       window.addEventListener("load", refresh);
+      // Sent when something opens or closes and changes the page height.
+      window.addEventListener("layout-change", refresh);
 
       return () => {
         window.removeEventListener("load", refresh);
+        window.removeEventListener("layout-change", refresh);
         document.removeEventListener("click", onClick);
         gsap.ticker.remove(tick);
         lenis.destroy();

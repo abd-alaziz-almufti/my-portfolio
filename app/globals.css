@@ -79,6 +79,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* no single word left alone on the last line */
+@layer base {
+  p {
+    text-wrap: pretty;
+  }
+}
+
 ::selection {
   background: var(--accent);
   color: var(--paper);
@@ -159,86 +166,6 @@ article:hover .project-shot img {
   transform: scale(1.035);
 }
 
-/* ---------- Work ribbon (scroll scene) ---------- */
-.ribbon-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  font-weight: 700;
-  font-size: clamp(40px, 6.7vw, 130px);
-  line-height: 1;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  text-align: center;
-  will-change: transform;
-}
-
-.ribbon-label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: clamp(11px, 0.85vw, 13px);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: color-mix(in srgb, var(--snow) 80%, transparent);
-  opacity: 0;
-  transition: color 200ms ease;
-}
-
-.ribbon-label-arrow {
-  color: var(--mint);
-  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.ribbon-label:hover,
-.ribbon-label[data-hover] {
-  color: var(--mint);
-}
-
-.ribbon-label:hover .ribbon-label-arrow,
-.ribbon-label[data-hover] .ribbon-label-arrow {
-  transform: translateY(3px);
-}
-
-.ribbon-scroll-line {
-  position: relative;
-  display: block;
-  width: 1px;
-  height: 28px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--snow) 20%, transparent);
-}
-
-.ribbon-scroll-line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--mint);
-  animation: scroll-line 1.8s cubic-bezier(0.6, 0, 0.2, 1) infinite;
-}
-
-@keyframes scroll-line {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(100%);
-  }
-}
-
-/* No WebGL: show the plain grid instead of the scene */
-.ribbon-track[data-fallback] {
-  display: none;
-}
-
-.ribbon-track[data-fallback] + .ribbon-static {
-  display: block;
-}
-
 /* ---------- Small interactions ---------- */
 .nav-link {
   position: relative;
@@ -257,28 +184,26 @@ article:hover .project-shot img {
   transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link[aria-current]::after {
   transform: scaleX(1);
 }
 
-.lift,
-.skill-card {
+.nav-link[aria-current] {
+  color: var(--ink);
+}
+
+.lift {
   transition:
     transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1),
     border-color 300ms ease,
     box-shadow 400ms ease;
 }
 
-.lift:hover,
-.skill-card:hover {
+.lift:hover {
   transform: translateY(-4px);
   border-color: var(--accent);
   box-shadow: 0 22px 44px -28px rgba(18, 33, 29, 0.45);
-}
-
-/* sits just under the two headline lines, whatever their size */
-.ribbon-caption {
-  top: calc(50% + 1.35 * clamp(40px, 6.7vw, 130px));
 }
 
 /* ---------- Hero details ---------- */
@@ -321,78 +246,6 @@ article:hover .project-shot img {
   font-size: 0.875rem;
   line-height: 1.25;
   white-space: nowrap;
-}
-
-/* the float lives on the inner content so it never fights the scroll parallax */
-.float-a > *,
-.float-b > * {
-  animation: chip-float 6s ease-in-out infinite;
-}
-
-.float-b > * {
-  animation-delay: -3s;
-}
-
-@keyframes chip-float {
-  0%,
-  100% {
-    transform: translateY(-2px);
-  }
-  50% {
-    transform: translateY(3px);
-  }
-}
-
-.marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.marquee-row {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-
-.marquee-row li {
-  display: flex;
-  align-items: center;
-  padding: 1.1rem 0;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: color-mix(in srgb, var(--ink) 60%, transparent);
-  white-space: nowrap;
-}
-
-.marquee-row li::after {
-  content: "\2726";
-  margin: 0 1.6rem;
-  font-size: 0.9rem;
-  color: var(--sun);
-}
-
-.marquee:hover .marquee-row {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-row {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
-  }
-  .marquee-row li[aria-hidden] {
-    display: none;
-  }
 }
 
 /* ---------- Mobile menu ---------- */
@@ -486,31 +339,6 @@ html[dir="rtl"] .panel-dark {
     var(--night);
 }
 
-/* ---------- Ribbon headline spacing ---------- */
-.ribbon-line-1 {
-  top: calc(50% - 0.98em);
-}
-
-.ribbon-line-2 {
-  top: calc(50% + 0.03em);
-}
-
-html[lang="ar"] .ribbon-line {
-  font-size: clamp(38px, 6vw, 116px);
-}
-
-html[lang="ar"] .ribbon-line-1 {
-  top: calc(50% - 1.3em);
-}
-
-html[lang="ar"] .ribbon-line-2 {
-  top: calc(50% + 0.1em);
-}
-
-html[lang="ar"] .ribbon-caption {
-  top: calc(50% + 1.75 * clamp(38px, 6vw, 116px));
-}
-
 html[dir="rtl"] .nav-link::after {
   transform-origin: right;
 }
@@ -556,58 +384,24 @@ html[data-theme="dark"] .hero-chip {
 }
 
 html[data-theme="dark"] .panel-dark,
-html[data-theme="dark"] .ribbon,
 html[data-theme="dark"] .contact-panel {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mint) 9%, transparent);
 }
 
 /* ---------- Hero refresh ---------- */
-/* gradient on the headline's key word; applied per animated piece so blur/transform never breaks the clip */
+/* the headline's key word, in the accent colour (BlurText puts this class on it) */
 .text-gradient > span {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--mint) 55%, var(--sun) 110%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
 }
 
-.stat-value {
-  background: linear-gradient(180deg, var(--ink) 35%, color-mix(in srgb, var(--ink) 55%, transparent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* faint engineering grid behind the hero, fading out toward the edges */
-.hero-grid {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 70% 60% at 70% 35%, #000 20%, transparent 75%);
-}
-
-/* animated gradient ring around the portrait */
-@property --ring-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
+/* accent ring around the portrait */
 .photo-ring {
-  background: conic-gradient(from var(--ring-angle), var(--accent), var(--mint), var(--sun), var(--accent));
-  animation: ring-spin 9s linear infinite;
+  background: conic-gradient(from 200deg, var(--accent), var(--mint), var(--sun), var(--accent));
   box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--accent) 70%, transparent);
-}
-
-@keyframes ring-spin {
-  to {
-    --ring-angle: 360deg;
-  }
 }
 
 /* a terminal-style response card: the backend, made visible */
 .api-chip {
-  display: flex;
   padding: 0.75rem 1rem;
   border-radius: 0.9rem;
   background: color-mix(in srgb, var(--night) 92%, transparent);
@@ -616,12 +410,6 @@ html[data-theme="dark"] .contact-panel {
   backdrop-filter: blur(10px);
   box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.7);
   white-space: nowrap;
-}
-
-html[data-theme="dark"] .hero-grid {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--mint) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--mint) 7%, transparent) 1px, transparent 1px);
 }
 
 /* ---------- Architecture diagram (HealthyLife AI) ---------- */
@@ -646,10 +434,8 @@ html[data-theme="dark"] .hero-grid {
 }
 
 .arch-label {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--sun);
 }
 
@@ -658,14 +444,6 @@ html[data-theme="dark"] .hero-grid {
   border: 1px solid rgb(255 255 255 / 0.12);
   background: rgb(255 255 255 / 0.04);
   padding: 0.9rem 1.1rem;
-  transition:
-    border-color 300ms ease,
-    transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.arch-node:hover {
-  border-color: color-mix(in srgb, var(--mint) 55%, transparent);
-  transform: translateY(-2px);
 }
 
 .arch-core {
@@ -809,19 +587,6 @@ html[dir="rtl"] .service-card::before {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--mint) 20%, transparent);
 }
 
-/* ---------- Skills: the core group stands out ---------- */
-.skill-core {
-  background:
-    radial-gradient(70% 120% at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
-    var(--surface);
-}
-
-html[dir="rtl"] .skill-core {
-  background:
-    radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
-    var(--surface);
-}
-
 /* ---------- One text node per control ----------
    Short labels and menu numbers are drawn by CSS, so crawlers and text tools read
    "Download CV" and "Work" once, instead of "CVDownload CV" or "Work01". */
@@ -863,25 +628,8 @@ html[dir="rtl"] .skill-core {
 
 /* Key decisions under the HealthyLife architecture diagram */
 .decision {
-  display: flex;
-  gap: 0.9rem;
-  border-radius: 1rem;
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(255 255 255 / 0.035);
-  padding: 1rem 1.1rem;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
-}
-.decision:hover {
-  border-color: color-mix(in srgb, var(--color-mint) 45%, transparent);
-  background: rgb(255 255 255 / 0.06);
-}
-.decision-num {
-  flex-shrink: 0;
-  font-family: var(--font-mono, ui-monospace), ui-monospace, monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.6rem;
-  color: var(--color-mint);
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  padding-block: 1rem;
 }
 
 /* Hero stat that links somewhere (certifications) */
@@ -901,19 +649,6 @@ html[dir="rtl"] .skill-core {
 }
 
 /* ---------- Design refresh: interaction layer ---------- */
-.scroll-progress {
-  position: fixed;
-  inset-inline: 0;
-  top: 0;
-  z-index: 60;
-  height: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: linear-gradient(90deg, var(--accent), var(--mint), var(--sun));
-  pointer-events: none;
-}
-html[dir="rtl"] .scroll-progress { transform-origin: right; }
-
 /* Pointer spotlight on cards */
 .spotlight { position: relative; isolation: isolate; }
 .spotlight::after {
@@ -961,30 +696,6 @@ html[data-theme="dark"] body::after { opacity: 0.07; }
   .spotlight::after, [data-magnetic], .magnetic > * { transition: none; }
 }
 
-/* Section kicker: "01 // work" */
-.section-kicker {
-  font-family: var(--font-mono, ui-monospace), ui-monospace, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Hero stats as glass tiles */
-.stat-tile {
-  border-radius: 1.1rem;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  padding: 1rem 1.1rem;
-  backdrop-filter: blur(8px);
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-.stat-tile:hover {
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  transform: translateY(-2px);
-}
-
 /* Service card icon and tech pills */
 .service-icon {
   display: grid;
@@ -1011,11 +722,8 @@ html[data-theme="dark"] body::after { opacity: 0.07; }
 @keyframes caret-blink { 50% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .stat-tile, .service-icon { transition: none; }
+  .service-icon { transition: none; }
   .caret { animation: none; }
-}
-@media (max-width: 639.98px) {
-  .stat-tile { padding: 0.8rem 0.85rem; }
 }
 
 /* Site assistant */

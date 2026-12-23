@@ -78,16 +78,13 @@ export default function Architecture({ text }: { text: Arch }) {
 
       <div className="mt-10">
         <p className="arch-label">{text.decisionsTitle}</p>
-        <ol className="mt-4 grid gap-3 md:grid-cols-2">
-          {text.decisions.map((decision, i) => (
-            <li key={decision} data-spotlight className="decision spotlight">
-              <span className="decision-num" dir="ltr" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-sm leading-relaxed text-white/85">{decision}</span>
+        <ul className="mt-3 grid gap-x-10 md:grid-cols-2">
+          {text.decisions.map((decision) => (
+            <li key={decision} className="decision text-sm leading-relaxed text-white/85">
+              {decision}
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </figure>
   );

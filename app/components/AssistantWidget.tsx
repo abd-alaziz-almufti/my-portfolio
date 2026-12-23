@@ -1,10 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MessageCircle, SendHorizontal, X } from "lucide-react";
 import type { Content, Lang } from "../content";
 
 type Message = { role: "user" | "assistant"; content: string };
+
+function onScroll(callback: () => void) {
+  window.addEventListener("scroll", callback, { passive: true });
+  window.addEventListener("resize", callback);
+  return () => {
+    window.removeEventListener("scroll", callback);
+    window.removeEventListener("resize", callback);
+  };
+}
 
 /**
  * Floating assistant that answers visitors' questions from the site content.
@@ -19,6 +28,12 @@ export default function AssistantWidget({ lang, t }: { lang: Lang; t: Content["a
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  // The button waits until the hero is behind, so it never covers the first screen.
+  const pastHero = useSyncExternalStore(
+    onScroll,
+    () => window.scrollY > window.innerHeight * 0.5,
+    () => false,
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -193,7 +208,9 @@ export default function AssistantWidget({ lang, t }: { lang: Lang; t: Content["a
         aria-expanded={open}
         aria-controls="site-assistant"
         aria-label={open ? t.close : t.open}
-        className="assistant-toggle fixed bottom-5 end-4 z-50 flex h-14 items-center gap-2 rounded-full bg-night px-5 font-semibold text-snow shadow-xl ring-1 ring-mint/35 transition-transform hover:-translate-y-0.5 sm:end-6"
+        className={`assistant-toggle fixed bottom-5 end-4 z-50 flex h-14 items-center gap-2 rounded-full bg-night px-5 font-semibold text-snow shadow-xl ring-1 ring-mint/35 transition-[opacity,visibility,translate] duration-300 hover:-translate-y-0.5 sm:end-6 ${
+          open || pastHero ? "visible opacity-100" : "invisible translate-y-3 opacity-0"
+        }`}
       >
         {open ? (
           <X aria-hidden="true" size={20} className="text-mint" />

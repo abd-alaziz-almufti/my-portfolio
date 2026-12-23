@@ -15,7 +15,7 @@ It presents HealthyLife AI, a production SaaS platform for nutrition specialists
 
 ## Tech stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, GSAP, Lenis (smooth scroll), Three.js / OGL (hero effects).
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, GSAP, Lenis (smooth scroll), OGL (hero light rays).
 
 ## Project structure
 

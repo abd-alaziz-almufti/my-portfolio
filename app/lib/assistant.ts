@@ -8,7 +8,8 @@ import { content, EMAIL, links, heroStack, type Lang } from "../content";
 // UI strings and asset paths that say nothing about Abdalaziz's work.
 const SKIP_KEYS = new Set([
   "nav", "switchTo", "assistant", "image", "images", "frame", "href", "shotAlt", "photoAlt",
-  "ctaSubject", "titleAccent", "apiChip", "visit", "verify", "seeWork",
+  "ctaSubject", "titleAccent", "apiChip", "visit", "verify", "seeWork", "peek",
+  "caseToggle", "buildToggle", "copy", "copied",
 ]);
 
 function flatten(value: unknown, path: string, out: string[]) {
