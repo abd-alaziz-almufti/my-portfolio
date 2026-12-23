@@ -7,7 +7,6 @@ import SmoothScroll from "./SmoothScroll";
 import Interactions from "./Interactions";
 import AssistantWidget from "./AssistantWidget";
 import ApiChip from "./ApiChip";
-import WorkRibbon from "./WorkRibbon";
 import { BlurText, LightRays, StarBorder, CountUp } from "./react-bits";
 import { content, links, EMAIL, CV_URL, type Lang } from "../content";
 import { structuredData } from "../lib/seo";
@@ -212,10 +211,8 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
 
           <div className="mx-auto max-w-6xl px-5 pb-14 md:px-8 md:pb-20">
             <ul className="work-peek-row -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0" aria-label={t.work.title}>
-              {[0, 1, 3].map((n) => {
-                const item = t.ribbon.items[n];
-                return (
-                  <li key={item.href + n} className="w-[78%] shrink-0 snap-start sm:w-auto">
+              {t.hero.peek.map((item) => (
+                  <li key={item.href} className="w-[78%] shrink-0 snap-start sm:w-auto">
                     <a href={item.href} className="work-peek group block">
                       <span className="relative block aspect-[2/1] overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-24px_rgba(18,33,29,0.5)]">
                         <Image
@@ -229,13 +226,10 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
                       <span className="mt-3 block text-sm font-semibold text-ink group-hover:text-accent">{item.title}</span>
                     </a>
                   </li>
-                );
-              })}
+              ))}
             </ul>
           </div>
         </section>
-
-        <WorkRibbon text={t.ribbon} />
 
         {/* Featured: HealthyLife */}
         <section aria-labelledby="work" className="border-b border-line bg-surface">

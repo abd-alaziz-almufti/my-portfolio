@@ -82,24 +82,12 @@ const en = {
       { value: "200+", label: "Automated tests" },
       { value: "3", label: "Anthropic certifications", href: "#certifications" },
     ],
-    stackLabel: "Technologies I work with",
-  },
-  ribbon: {
-    label: "A look at the work",
-    line1: "BUILT AND",
-    line2: "SHIPPED",
-    staticBefore: "Built and ",
-    staticAccent: "shipped",
-    caption: "Screens from products I designed, built and put in production.",
-    hint: "Keep scrolling",
-    items: [
+    peek: [
       { title: "HealthyLife AI · Clinic dashboard", image: "/images/hl-dashboard.webp", href: "#project-healthylife" },
       { title: "Real estate SaaS", image: "/images/Project1.png", href: "#project-real-estate" },
-      { title: "HealthyLife AI · Meal plan builder", image: "/images/hl-meal-plan.webp", href: "#project-healthylife" },
       { title: "Smart expense manager", image: "/images/project2.png", href: "#project-expense-manager" },
-      { title: "HealthyLife AI · Adherence alerts", image: "/images/hl-alerts.webp", href: "#project-healthylife" },
-      { title: "Unified University Platform", image: "/images/project3.png", href: "#project-university" },
     ],
+    stackLabel: "Technologies I work with",
   },
   work: {
     title: "Selected work",
@@ -438,24 +426,12 @@ const ar: Content = {
       { value: "200+", label: "اختبار آلي" },
       { value: "3", label: "شهادات من Anthropic", href: "#certifications" },
     ],
-    stackLabel: "التقنيات التي أعمل بها",
-  },
-  ribbon: {
-    label: "نظرة على الأعمال",
-    line1: "من الفكرة",
-    line2: "إلى الإنتاج",
-    staticBefore: "من الفكرة ",
-    staticAccent: "إلى الإنتاج",
-    caption: "لقطات من منتجات صمّمتها وبنيتها وأطلقتها.",
-    hint: "واصل التمرير",
-    items: [
+    peek: [
       { title: "HealthyLife AI · لوحة العيادة", image: "/images/hl-dashboard.webp", href: "#project-healthylife" },
       { title: "نظام إدارة العقارات", image: "/images/Project1.png", href: "#project-real-estate" },
-      { title: "HealthyLife AI · منشئ الخطط الغذائية", image: "/images/hl-meal-plan.webp", href: "#project-healthylife" },
       { title: "مدير المصاريف الذكي", image: "/images/project2.png", href: "#project-expense-manager" },
-      { title: "HealthyLife AI · تنبيهات الالتزام", image: "/images/hl-alerts.webp", href: "#project-healthylife" },
-      { title: "المنصة الجامعية الموحدة", image: "/images/project3.png", href: "#project-university" },
     ],
+    stackLabel: "التقنيات التي أعمل بها",
   },
   work: {
     title: "أعمال مختارة",

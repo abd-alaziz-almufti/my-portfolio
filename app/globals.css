@@ -159,86 +159,6 @@ article:hover .project-shot img {
   transform: scale(1.035);
 }
 
-/* ---------- Work ribbon (scroll scene) ---------- */
-.ribbon-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  font-weight: 700;
-  font-size: clamp(40px, 6.7vw, 130px);
-  line-height: 1;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  text-align: center;
-  will-change: transform;
-}
-
-.ribbon-label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  font-size: clamp(11px, 0.85vw, 13px);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: color-mix(in srgb, var(--snow) 80%, transparent);
-  opacity: 0;
-  transition: color 200ms ease;
-}
-
-.ribbon-label-arrow {
-  color: var(--mint);
-  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.ribbon-label:hover,
-.ribbon-label[data-hover] {
-  color: var(--mint);
-}
-
-.ribbon-label:hover .ribbon-label-arrow,
-.ribbon-label[data-hover] .ribbon-label-arrow {
-  transform: translateY(3px);
-}
-
-.ribbon-scroll-line {
-  position: relative;
-  display: block;
-  width: 1px;
-  height: 28px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--snow) 20%, transparent);
-}
-
-.ribbon-scroll-line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--mint);
-  animation: scroll-line 1.8s cubic-bezier(0.6, 0, 0.2, 1) infinite;
-}
-
-@keyframes scroll-line {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(100%);
-  }
-}
-
-/* No WebGL: show the plain grid instead of the scene */
-.ribbon-track[data-fallback] {
-  display: none;
-}
-
-.ribbon-track[data-fallback] + .ribbon-static {
-  display: block;
-}
-
 /* ---------- Small interactions ---------- */
 .nav-link {
   position: relative;
@@ -274,11 +194,6 @@ article:hover .project-shot img {
   transform: translateY(-4px);
   border-color: var(--accent);
   box-shadow: 0 22px 44px -28px rgba(18, 33, 29, 0.45);
-}
-
-/* sits just under the two headline lines, whatever their size */
-.ribbon-caption {
-  top: calc(50% + 1.35 * clamp(40px, 6.7vw, 130px));
 }
 
 /* ---------- Hero details ---------- */
@@ -340,58 +255,6 @@ article:hover .project-shot img {
   }
   50% {
     transform: translateY(3px);
-  }
-}
-
-.marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-
-.marquee-row {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-
-.marquee-row li {
-  display: flex;
-  align-items: center;
-  padding: 1.1rem 0;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: color-mix(in srgb, var(--ink) 60%, transparent);
-  white-space: nowrap;
-}
-
-.marquee-row li::after {
-  content: "\2726";
-  margin: 0 1.6rem;
-  font-size: 0.9rem;
-  color: var(--sun);
-}
-
-.marquee:hover .marquee-row {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-row {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
-  }
-  .marquee-row li[aria-hidden] {
-    display: none;
   }
 }
 
@@ -486,31 +349,6 @@ html[dir="rtl"] .panel-dark {
     var(--night);
 }
 
-/* ---------- Ribbon headline spacing ---------- */
-.ribbon-line-1 {
-  top: calc(50% - 0.98em);
-}
-
-.ribbon-line-2 {
-  top: calc(50% + 0.03em);
-}
-
-html[lang="ar"] .ribbon-line {
-  font-size: clamp(38px, 6vw, 116px);
-}
-
-html[lang="ar"] .ribbon-line-1 {
-  top: calc(50% - 1.3em);
-}
-
-html[lang="ar"] .ribbon-line-2 {
-  top: calc(50% + 0.1em);
-}
-
-html[lang="ar"] .ribbon-caption {
-  top: calc(50% + 1.75 * clamp(38px, 6vw, 116px));
-}
-
 html[dir="rtl"] .nav-link::after {
   transform-origin: right;
 }
@@ -556,7 +394,6 @@ html[data-theme="dark"] .hero-chip {
 }
 
 html[data-theme="dark"] .panel-dark,
-html[data-theme="dark"] .ribbon,
 html[data-theme="dark"] .contact-panel {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mint) 9%, transparent);
 }
