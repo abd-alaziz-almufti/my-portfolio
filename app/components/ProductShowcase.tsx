@@ -2,20 +2,20 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import BrowserFrame from "./BrowserFrame";
 import type { Content } from "../content";
 
 type Showcase = Content["healthyLife"]["showcase"];
 
+/** HealthyLife AI's screens, one at a time, standing in front of the stroke. */
 export default function ProductShowcase({ text }: { text: Showcase }) {
   const views = text.views;
   const [active, setActive] = useState(0);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const select = (index: number) => {
     const next = (index + views.length) % views.length;
     setActive(next);
-    tabRefs.current[next]?.focus();
+    tabs.current[next]?.focus();
   };
 
   return (
@@ -23,7 +23,7 @@ export default function ProductShowcase({ text }: { text: Showcase }) {
       <div
         role="tablist"
         aria-label={text.label}
-        className="flex flex-wrap gap-2"
+        className="relative mb-8 flex flex-wrap gap-x-8 gap-y-2 px-[var(--m)]"
         onKeyDown={(e) => {
           const step = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
           if (e.key === "ArrowRight") select(active + step);
@@ -34,30 +34,24 @@ export default function ProductShowcase({ text }: { text: Showcase }) {
           <button
             key={view.id}
             ref={(el) => {
-              tabRefs.current[i] = el;
+              tabs.current[i] = el;
             }}
+            type="button"
             role="tab"
             id={`tab-${view.id}`}
             aria-selected={active === i}
             aria-controls={`panel-${view.id}`}
             tabIndex={active === i ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-              active === i ? "bg-white text-night" : "bg-white/10 text-white/75 hover:bg-white/15 hover:text-white"
-            }`}
+            className="bar-link min-h-11 cursor-pointer font-medium"
           >
             {view.tab}
           </button>
         ))}
       </div>
 
-      <p className="mt-4 min-h-[3rem] max-w-2xl text-balance text-white/75" aria-live="polite">
-        {views[active].caption}
-      </p>
-
-      <BrowserFrame label={text.frame} tone="dark" className="mt-4">
-        {/* phones crop to a taller window so the screen is big enough to read */}
-        <div className="relative aspect-[4/3] w-full bg-[#eef6f4] sm:aspect-[1350/555]">
+      <div className="case-screen">
+        <div className="case-shot">
           {views.map((view, i) => (
             <div
               key={view.id}
@@ -65,19 +59,24 @@ export default function ProductShowcase({ text }: { text: Showcase }) {
               id={`panel-${view.id}`}
               aria-labelledby={`tab-${view.id}`}
               hidden={active !== i}
-              className="showcase-panel absolute inset-0"
+              className="showcase-panel"
             >
               <Image
                 src={view.image}
                 alt={view.alt}
-                fill
-                sizes="(min-width: 1152px) 1088px, (min-width: 640px) 100vw, 200vw"
-                className="object-cover object-[60%_0] sm:object-top"
+                width={1350}
+                height={555}
+                sizes="(min-width: 56rem) 80vw, 90vw"
+                loading={i === 0 ? "eager" : "lazy"}
               />
             </div>
           ))}
         </div>
-      </BrowserFrame>
+      </div>
+
+      <p className="case-caption" aria-live="polite">
+        {views[active].caption}
+      </p>
     </div>
   );
 }

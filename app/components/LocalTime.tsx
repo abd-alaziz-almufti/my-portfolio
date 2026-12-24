@@ -31,13 +31,10 @@ export default function LocalTime({ label, lang }: { label: string; lang: "en" |
   const [time, offset] = value.split("|");
 
   return (
-    <p className="flex min-h-6 items-center gap-2.5 text-sm text-white/65">
+    <p className="min-h-6">
       {time && (
         <>
-          <span className="live-dot" aria-hidden="true" />
-          <span>
-            {label}: <span className="font-semibold text-white">{time}</span> <span dir="ltr">({offset})</span>
-          </span>
+          {label}: {time} <span dir="ltr">({offset})</span>
         </>
       )}
     </p>

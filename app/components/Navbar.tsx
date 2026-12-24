@@ -1,27 +1,60 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import type { Content } from "../content";
-import ThemeToggle from "./ThemeToggle";
+import { useEffect, useRef, useState, type ElementType } from "react";
+import { CV_URL, type Content } from "../content";
+import { Mark } from "./Lettering";
 
 type Nav = Content["nav"];
 
-/** The href of the nav item whose section is on screen, or "" above the first one. */
-function useCurrentSection(items: Nav["items"]) {
+/**
+ * `base` is the home page this bar links back to. Leave it out on the home page itself,
+ * where the links are plain in-page anchors that Motion can take over.
+ */
+export default function Navbar({
+  name,
+  nav,
+  base,
+  skipTo = "work",
+  switchHref = nav.switchTo.href,
+}: {
+  name: string;
+  nav: Nav;
+  base?: string;
+  /** id of the first thing to read, for keyboard users who skip the bar */
+  skipTo?: string;
+  switchHref?: string;
+}) {
+  const bar = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState("");
+  const to = (href: string) => (base ? `${base}${href}` : href);
+  const NavAnchor: ElementType = base ? Link : "a";
 
+  // The bar steps aside while the page is read downwards, and takes the tone of what is under it.
   useEffect(() => {
+    const header = bar.current;
+    if (!header) return;
+    let last = window.scrollY;
     let frame = 0;
     const update = () => {
       frame = 0;
+      const y = window.scrollY;
+      const under = document.elementsFromPoint(window.innerWidth / 2, 28).find((el) => !header.contains(el));
+      header.dataset.tone = under?.closest<HTMLElement>("[data-tone]")?.dataset.tone ?? "light";
+      header.toggleAttribute("data-solid", y > 24 && !under?.closest(".hero"));
+      if (Math.abs(y - last) > 6) {
+        header.toggleAttribute("data-away", y > last && y > window.innerHeight * 0.5);
+        last = y;
+      }
+      if (base) return;
       const line = window.innerHeight * 0.4;
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      const match = items.find((item) => {
+      const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const match = nav.items.find((item) => {
         const box = document.getElementById(item.href.slice(1))?.closest("section")?.getBoundingClientRect();
         return box && box.top <= line && box.bottom > line;
       });
-      setCurrent(atEnd ? items[items.length - 1].href : (match?.href ?? ""));
+      setCurrent(atEnd ? "#contact" : (match?.href ?? ""));
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -34,108 +67,94 @@ function useCurrentSection(items: Nav["items"]) {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [items]);
+  }, [base, nav.items]);
 
-  return current;
-}
-
-export default function Navbar({ name, nav }: { name: string; nav: Nav }) {
-  const navItems = nav.items;
-  const [open, setOpen] = useState(false);
-  const current = useCurrentSection(navItems);
-
+  // The menu is for small screens; close it when the window grows past them.
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    const wide = window.matchMedia("(min-width: 1024px)");
-    const onWide = () => wide.matches && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    wide.addEventListener("change", onWide);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      wide.removeEventListener("change", onWide);
-    };
-  }, [open]);
+    const wide = window.matchMedia("(min-width: 56rem)");
+    const close = () => menu.current?.close();
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
-        <a href="#top" className="font-display text-lg font-bold tracking-tight text-ink" onClick={() => setOpen(false)}>
-          {name}
+    <header ref={bar} className="bar" data-tone="dark">
+      <a href={`#${skipTo}`} className="skip">
+        {nav.skip}
+      </a>
+      <NavAnchor
+        href={base ?? "#top"}
+        className="flex items-center gap-3 justify-self-start whitespace-nowrap font-medium"
+        aria-label={name}
+      >
+        <Mark />
+        {base && <span className="hidden sm:inline">{name}</span>}
+      </NavAnchor>
+
+      <nav aria-label={nav.main} className="col-start-2 hidden gap-8 min-[56rem]:flex">
+        {nav.items.map((item) => (
+          <NavAnchor
+            key={item.name}
+            href={to(item.href)}
+            aria-current={current === item.href ? "location" : undefined}
+            className="bar-link"
+          >
+            {item.name}
+          </NavAnchor>
+        ))}
+      </nav>
+
+      <div className="col-start-3 flex items-center gap-6 justify-self-end min-[56rem]:gap-8">
+        <Link
+          href={switchHref}
+          lang={nav.switchTo.lang}
+          hrefLang={nav.switchTo.lang}
+          title={nav.switchTo.title}
+          className="bar-link"
+        >
+          {nav.switchTo.label}
+        </Link>
+        <a href={CV_URL} download className="bar-link hidden min-[56rem]:block">
+          {nav.cv}
         </a>
-        <nav aria-label={nav.main} className="flex items-center gap-1 md:gap-2">
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              aria-current={current === item.href ? "location" : undefined}
-              className="nav-link hidden rounded-md px-2 py-2 lg:px-3 text-sm font-medium text-muted transition-colors hover:text-ink lg:block"
-            >
-              {item.name}
-            </a>
-          ))}
-          <a
-            href="/Abdalaziz_Almufti_CV.pdf"
-            download
-            aria-label={nav.cv}
-            data-short={nav.cvShort}
-            className="short-label-sm ms-2 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-accent"
-          >
-            <span className="short-label-full">{nav.cv}</span>
-          </a>
-          <Link
-            href={nav.switchTo.href}
-            lang={nav.switchTo.lang}
-            hrefLang={nav.switchTo.lang}
-            title={nav.switchTo.title}
-            aria-label={nav.switchTo.title}
-            data-short={nav.switchTo.short}
-            className="short-label-md lang-switch ms-1 grid h-10 min-w-10 place-items-center rounded-full border border-line bg-surface px-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-          >
-            <span className="short-label-full">{nav.switchTo.label}</span>
-          </Link>
-          <ThemeToggle label={nav.theme} className="ms-1 hidden lg:grid" />
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? nav.closeMenu : nav.openMenu}
-            onClick={() => setOpen((v) => !v)}
-            className="menu-toggle ms-1 grid h-10 w-10 place-items-center rounded-full border border-line bg-surface lg:hidden"
-          >
-            <span aria-hidden="true" className="menu-icon" data-open={open || undefined} />
-          </button>
-        </nav>
+        <button
+          type="button"
+          className="bar-link min-[56rem]:hidden"
+          aria-haspopup="dialog"
+          onClick={() => menu.current?.showModal()}
+        >
+          {nav.menu}
+        </button>
       </div>
 
-      <div id="mobile-menu" className="mobile-menu absolute inset-x-0 top-full lg:hidden" data-open={open || undefined} inert={!open}>
-        <ul className="w-full px-5">
-          {navItems.map((item, i) => (
-            <li key={item.name} style={{ transitionDelay: open ? `${60 + i * 45}ms` : "0ms" }}>
-              <a
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="menu-link flex items-baseline justify-between border-t border-line py-4 font-display text-2xl font-bold tracking-tight text-ink"
-              >
+      <dialog
+        ref={menu}
+        aria-label={nav.main}
+        data-lenis-prevent
+        className="menu room"
+        onClick={(e) => (e.target as Element).closest("a") && menu.current?.close()}
+      >
+        <div className="flex items-center justify-between">
+          <Mark />
+          <button type="button" className="bar-link" onClick={() => menu.current?.close()}>
+            {nav.closeMenu}
+          </button>
+        </div>
+        <ul className="my-auto space-y-3">
+          {nav.items.map((item) => (
+            <li key={item.name}>
+              <NavAnchor href={to(item.href)} className="menu-link more">
                 {item.name}
-              </a>
+              </NavAnchor>
             </li>
           ))}
-          <li
-            className="flex items-center justify-between border-t border-line py-3 text-sm font-medium text-muted"
-            style={{ transitionDelay: open ? `${60 + navItems.length * 45}ms` : "0ms" }}
-          >
-            {nav.theme}
-            <ThemeToggle label={nav.theme} className="grid" />
-          </li>
         </ul>
-      </div>
-
-      <span
-        data-scroll-progress
-        aria-hidden="true"
-        className="absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-accent rtl:origin-right"
-      />
+        <div className="flex gap-7">
+          <a href={CV_URL} download className="bar-link">
+            {nav.cv}
+          </a>
+        </div>
+      </dialog>
     </header>
   );
 }

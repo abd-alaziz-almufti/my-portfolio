@@ -2,90 +2,65 @@ import type { Content } from "../content";
 
 type Arch = Content["healthyLife"]["architecture"];
 
-/**
- * A system diagram of HealthyLife AI, drawn in HTML so it stays sharp, follows the theme
- * and reads right to left on the Arabic page. Apps on one side, the Laravel API in the
- * middle, data and services on the other, with animated links showing the request flow.
- */
-
-function Node({ name, tech }: { name: string; tech: string }) {
+function Part({ name, tech }: { name: string; tech: string }) {
   return (
-    <div className="arch-node">
-      <span className="block text-sm text-white/60">{name}</span>
-      <span className="mt-0.5 block font-mono text-sm font-semibold text-white" dir="ltr">
-        {tech}
+    <li>
+      <span className="block font-medium">
+        <bdi dir="ltr">{tech}</bdi>
       </span>
-    </div>
+      <span className="muted block text-[0.9375rem]">{name}</span>
+    </li>
   );
 }
 
-function FlowLink() {
-  return (
-    <div className="arch-link" aria-hidden="true">
-      <span />
-    </div>
-  );
-}
-
+/** How HealthyLife AI fits together (the apps, the one API behind them, what it relies on) and why. */
 export default function Architecture({ text }: { text: Arch }) {
   return (
-    <figure>
-      <div className="arch-grid">
-        <div className="arch-col">
-          <p className="arch-label">{text.clientsLabel}</p>
-          {text.clients.map((c) => (
-            <Node key={c.name} {...c} />
-          ))}
-        </div>
-
-        <FlowLink />
-
-        <div className="arch-col">
-          <p className="arch-label">{text.apiLabel}</p>
-          <div className="arch-node arch-core">
-            <span className="block text-sm text-white/65">{text.api.name}</span>
-            <span className="mt-0.5 block font-display text-2xl font-bold text-white" dir="ltr">
-              {text.api.tech}
-            </span>
-            <ul className="mt-3 space-y-1.5">
+    <>
+      <figure className="mt-12 max-w-[60rem]">
+        <div className="arch">
+          <div>
+            <p className="arch-label muted">{text.clientsLabel}</p>
+            <ul className="space-y-4">
+              {text.clients.map((c) => (
+                <Part key={c.name} {...c} />
+              ))}
+            </ul>
+          </div>
+          <span className="arch-stroke" aria-hidden="true" />
+          <div>
+            <p className="arch-label muted">{text.apiLabel}</p>
+            <p className="h3">
+              <bdi dir="ltr">
+                {text.api.tech} {text.api.name}
+              </bdi>
+            </p>
+            <ul className="muted mt-2 text-[0.9375rem]">
               {text.api.points.map((point) => (
-                <li key={point} className="flex gap-2.5 text-sm leading-relaxed text-white/85">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mint" aria-hidden="true" />
-                  {point}
-                </li>
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+          <span className="arch-stroke" aria-hidden="true" />
+          <div>
+            <p className="arch-label muted">{text.servicesLabel}</p>
+            <ul className="space-y-4">
+              {text.services.map((s) => (
+                <Part key={s.name} {...s} />
               ))}
             </ul>
           </div>
         </div>
-
-        <FlowLink />
-
-        <div className="arch-col">
-          <p className="arch-label">{text.servicesLabel}</p>
-          {text.services.map((s) => (
-            <Node key={s.name} {...s} />
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <figcaption className="max-w-2xl leading-relaxed text-white/75">{text.caption}</figcaption>
-        <span className="arch-deploy">
-          <span className="live-dot" aria-hidden="true" />
-          {text.deploy}
-        </span>
-      </div>
-
-      <div className="mt-10">
-        <p className="arch-label">{text.decisionsTitle}</p>
-        <ul className="mt-3 grid gap-x-10 md:grid-cols-2">
-          {text.decisions.map((decision) => (
-            <li key={decision} className="decision text-sm leading-relaxed text-white/85">
-              {decision}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </figure>
+        <figcaption className="muted mt-6">{text.caption}</figcaption>
+      </figure>
+      <h3 className="h3 mt-14">{text.decisionsTitle}</h3>
+      <ul className="mt-5 grid max-w-[60rem] gap-x-[clamp(2rem,5vw,5rem)] md:grid-cols-2">
+        {text.decisions.map((decision) => (
+          <li key={decision} className="border-t border-line py-4">
+            {decision}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
