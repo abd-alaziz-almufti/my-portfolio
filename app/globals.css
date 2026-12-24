@@ -1119,13 +1119,12 @@ html[lang="ar"] .case-h2 {
     width: 45%;
     background: linear-gradient(90deg, transparent, var(--glint), transparent);
     transform: translateX(-101%);
-    animation: 8s linear 2.6s infinite backwards;
   }
   .name-row-1 .glint::before {
-    animation-name: glint-1;
+    animation: glint-1 8s linear 2.6s infinite backwards;
   }
   .name-row-2 .glint::before {
-    animation-name: glint-2;
+    animation: glint-2 8s linear 2.6s infinite backwards;
   }
   @keyframes glint-1 {
     0% {
