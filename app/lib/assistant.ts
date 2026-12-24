@@ -8,9 +8,8 @@ import { caseStudies } from "../case-studies";
 
 // UI strings and asset paths that say nothing about Abdalaziz's work.
 const SKIP_KEYS = new Set([
-  "nav", "switchTo", "assistant", "image", "images", "frame", "href", "shotAlt", "photoAlt",
-  "ctaSubject", "titleAccent", "apiChip", "visit", "verify", "seeWork", "peek",
-  "readCase", "buildToggle", "copy", "copied", "casePage", "slug",
+  "nav", "switchTo", "assistant", "image", "href", "shotAlt", "photoAlt", "ctaSubject",
+  "ctaPrimary", "seeWork", "heading", "verify", "copy", "copied", "casePage", "slug",
 ]);
 
 function flatten(value: unknown, path: string, out: string[]) {

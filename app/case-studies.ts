@@ -27,7 +27,7 @@ export type CaseStudy = {
   lead: string;
   facts: { label: string; value: string }[];
   links: { label: string; url: string }[];
-  image: { src: string; alt: string; frame: string };
+  image: { src: string; alt: string };
   sections: CaseSection[];
 };
 
@@ -120,7 +120,6 @@ const en: CaseStudy[] = [
     image: {
       src: "/images/hl-dashboard.webp",
       alt: "HealthyLife AI clinic dashboard in Arabic, showing patient counts and patients who stopped logging meals",
-      frame: "HealthyLife AI · Specialist dashboard",
     },
     sections: [
       {
@@ -211,9 +210,8 @@ const en: CaseStudy[] = [
       { label: "Frontend code", url: projectLinks.realEstate.frontend },
     ],
     image: {
-      src: "/images/real-estate-saas.png",
+      src: "/images/real-estate-saas.webp",
       alt: "Home page of the real estate platform, with a search by location, price and bedrooms",
-      frame: "Real estate SaaS · public site",
     },
     sections: [
       {
@@ -277,9 +275,8 @@ const en: CaseStudy[] = [
       { label: "Code", url: projectLinks.expense.code },
     ],
     image: {
-      src: "/images/ai-expense-manager.png",
+      src: "/images/ai-expense-manager.webp",
       alt: "Expense manager dashboard with monthly income, spending and a chart of expenses by category",
-      frame: "Expense manager · dashboard",
     },
     sections: [
       {
@@ -347,9 +344,8 @@ const en: CaseStudy[] = [
       { label: "Code", url: projectLinks.university.code },
     ],
     image: {
-      src: "/images/university-platform.png",
+      src: "/images/university-platform.webp",
       alt: "Home page of the Unified University Platform in Arabic, with entry points for students and staff",
-      frame: "Unified University Platform · home",
     },
     sections: [
       {
@@ -403,9 +399,9 @@ const en: CaseStudy[] = [
 const ar: CaseStudy[] = [
   {
     ...en[0],
-    metaTitle: "HealthyLife AI: منصة SaaS لعيادات التغذية بـ Laravel",
+    metaTitle: "HealthyLife AI: منصة SaaS لعيادات التغذية بـ Laravel",
     metaDescription:
-      "كيف بنيت HealthyLife AI، منصة عربية لأخصائيي التغذية بـ Laravel و Next.js: عزل بيانات المرضى بين العيادات، وفحص مخرجات الذكاء الاصطناعي، واختبارات مع كل تعديل.",
+      "كيف بنيت HealthyLife AI، منصة عربية لأخصائيي التغذية بـ Laravel و Next.js: عزل بيانات المرضى بين العيادات، وفحص مخرجات الذكاء الاصطناعي، واختبارات مع كل تعديل.",
     title: "HealthyLife AI، منصة عربية لعيادات التغذية",
     lead: "يستخدمها أخصائيو التغذية لإدارة المرضى، وتصميم الخطط من أطباق عربية، ومعرفة من يحتاج متابعة بين الزيارات. أسّستها وأقود فريقها، وأتولى المعمارية وقاعدة البيانات و Laravel API ولوحة التحكم على الويب.",
     facts: [
@@ -416,13 +412,12 @@ const ar: CaseStudy[] = [
     ],
     links: [
       { label: "زيارة المنصة", url: healthyLifeUrl("ar") },
-      { label: "كود الـ Backend", url: links.healthyLifeBackend },
+      { label: "كود الـ Backend", url: links.healthyLifeBackend },
       { label: "كود لوحة التحكم", url: links.healthyLifeFrontend },
     ],
     image: {
       src: "/images/hl-dashboard.webp",
       alt: "لوحة العيادة في HealthyLife AI تعرض أعداد المرضى ومن توقفوا عن تسجيل وجباتهم",
-      frame: "HealthyLife AI · لوحة الأخصائي",
     },
     sections: [
       {
@@ -436,11 +431,11 @@ const ar: CaseStudy[] = [
         id: "data-isolation",
         heading: "مرضى كل عيادة معزولون عن غيرها",
         body: [
-          "يعمل كل الأخصائيين على قاعدة بيانات واحدة، فنسيان فلتر واحد قد يُظهر ملف مريض لعيادة أخرى. لذلك وضعت القاعدة في مكان واحد: global scope على الـ model يضيف رقم الأخصائي إلى كل استعلام، وكل سجل جديد يأخذ هذا الرقم تلقائيًا.",
+          "يعمل كل الأخصائيين على قاعدة بيانات واحدة، فنسيان فلتر واحد قد يُظهر ملف مريض لعيادة أخرى. لذلك وضعت القاعدة في مكان واحد: global scope على الـ model يضيف رقم الأخصائي إلى كل استعلام، وكل سجل جديد يأخذ هذا الرقم تلقائيًا.",
         ],
         code: { file: "app/Models/Scopes/NutritionistScope.php", text: nutritionistScope },
         after: [
-          "لهذا الأسلوب ثغرة واحدة: يحمّل Laravel المريض المذكور في الرابط قبل أن يعرف فحص الـ token من صاحب الطلب. لذلك تُجري هذه المسارات فحص ملكية ثانيًا وترد بـ 404. وتوجد مجموعة اختبارات مستقلة تدخل بحساب أخصائي وتحاول فتح مرضى أخصائي آخر وخططه وملخصاته وتنبيهاته.",
+          "لهذا الأسلوب ثغرة واحدة: يحمّل Laravel المريض المذكور في الرابط قبل أن يعرف فحص الـ token من صاحب الطلب. لذلك تُجري هذه المسارات فحص ملكية ثانيًا وترد بـ 404. وتوجد مجموعة اختبارات مستقلة تدخل بحساب أخصائي وتحاول فتح مرضى أخصائي آخر وخططه وملخصاته وتنبيهاته.",
         ],
       },
       {
@@ -464,9 +459,9 @@ const ar: CaseStudy[] = [
       },
       {
         id: "sign-in",
-        heading: "تسجيل دخول ينتبه إلى سرقة الـ token",
+        heading: "تسجيل دخول ينتبه إلى سرقة الـ token",
         body: [
-          "يعيش الـ access token خمس عشرة دقيقة. أما الـ refresh token فيُستخدم مرة واحدة، ولا يُخزَّن منه إلا hash، ويتبدّل مع كل استخدام. وإذا ظهر واحد قديم مرة أخرى تُغلق كل جلسات الحساب. وفي لوحة التحكم يُحفظ في HttpOnly cookie لا تصل إليه سكربتات الصفحة.",
+          "يعيش الـ access token خمس عشرة دقيقة. أما الـ refresh token فيُستخدم مرة واحدة، ولا يُخزَّن منه إلا hash، ويتبدّل مع كل استخدام. وإذا ظهر واحد قديم مرة أخرى تُغلق كل جلسات الحساب. وفي لوحة التحكم يُحفظ في HttpOnly cookie لا تصل إليه سكربتات الصفحة.",
         ],
       },
       {
@@ -478,9 +473,9 @@ const ar: CaseStudy[] = [
       },
       {
         id: "releases",
-        heading: "من الـ pull request إلى الإنتاج",
+        heading: "من الـ pull request إلى الإنتاج",
         body: [
-          "في الـ Backend أكثر من 1500 اختبار آلي. مع كل pull request تعمل الاختبارات كلها على MySQL 8، وهو المحرك المستخدم في الإنتاج، ثم مرة أخرى على SQLite. والدمج في main ينشر النسخة الجديدة.",
+          "في الـ Backend أكثر من 1500 اختبار آلي. مع كل pull request تعمل الاختبارات كلها على MySQL 8، وهو المحرك المستخدم في الإنتاج، ثم مرة أخرى على SQLite. والدمج في main ينشر النسخة الجديدة.",
         ],
       },
       {
@@ -488,16 +483,16 @@ const ar: CaseStudy[] = [
         heading: "أين وصلت",
         body: [
           "اكتملت التجربة مع أخصائيي تغذية في غزة واليمن، وما طلبوه (BMI، وهدف سعرات قابل للتعديل، وملاحظات خاصة على الخطة) موجود في المنتج. واختارت طاقات HealthyLife AI ضمن قصص نجاحها.",
-          "أقود فريقًا من ثلاثة مطورين. تطبيق Flutter للمرضى وجزء من المساندة في الـ Backend من عملهم.",
+          "أقود فريقًا من ثلاثة مطورين. تطبيق Flutter للمرضى وجزء من المساندة في الـ Backend من عملهم.",
         ],
       },
     ],
   },
   {
     ...en[1],
-    metaTitle: "نظام عقارات SaaS متعدد المستأجرين بـ Laravel",
+    metaTitle: "نظام عقارات SaaS متعدد المستأجرين بـ Laravel",
     metaDescription:
-      "كيف بنيت مع شريكي نظام SaaS لشركات العقارات بـ Laravel و Filament و Next.js: عزل بيانات الشركات، وبوابة للمستأجرين، ودفع عبر Stripe، وتقارير مالية بـ SQL.",
+      "كيف بنيت مع شريكي نظام SaaS لشركات العقارات بـ Laravel و Filament و Next.js: عزل بيانات الشركات، وبوابة للمستأجرين، ودفع عبر Stripe، وتقارير مالية بـ SQL.",
     title: "نظام SaaS متعدد المستأجرين لشركات العقارات",
     shortTitle: "نظام إدارة العقارات",
     lead: "تدير شركات العقارات وحداتها وعقودها ودفعاتها وصيانتها على منصة مشتركة، وللمستأجرين بوابة خاصة بهم. بنيته مع شريك.",
@@ -508,13 +503,12 @@ const ar: CaseStudy[] = [
     ],
     links: [
       { label: "عرض حي", url: projectLinks.realEstate.demo },
-      { label: "كود الـ Backend", url: projectLinks.realEstate.backend },
+      { label: "كود الـ Backend", url: projectLinks.realEstate.backend },
       { label: "كود الواجهة", url: projectLinks.realEstate.frontend },
     ],
     image: {
-      src: "/images/real-estate-saas.png",
+      src: "/images/real-estate-saas.webp",
       alt: "الصفحة الرئيسية لمنصة العقارات وفيها بحث حسب الموقع والسعر وعدد الغرف",
-      frame: "نظام العقارات · الموقع العام",
     },
     sections: [
       {
@@ -528,7 +522,7 @@ const ar: CaseStudy[] = [
         id: "data-isolation",
         heading: "عزل لا يعتمد على ذاكرة المبرمج",
         body: [
-          "كتبت لهذه المهمة global scope و trait صغيرًا. أي model يستخدم الـ trait تُفلتر بياناته حسب شركة المستخدم المسجّل، وكل سجل جديد يأخذ رقم الشركة تلقائيًا. يستخدمه اليوم اثنا عشر model، من العقارات والعقود إلى المصاريف.",
+          "كتبت لهذه المهمة global scope و trait صغيرًا. أي model يستخدم الـ trait تُفلتر بياناته حسب شركة المستخدم المسجّل، وكل سجل جديد يأخذ رقم الشركة تلقائيًا. يستخدمه اليوم اثنا عشر model، من العقارات والعقود إلى المصاريف.",
         ],
         code: { file: "app/Models/Scopes/CompanyScope.php (مختصر)", text: companyScope },
         after: [
@@ -546,14 +540,14 @@ const ar: CaseStudy[] = [
         id: "reports",
         heading: "تقارير تُحسب داخل قاعدة البيانات",
         body: [
-          "يعرض التقرير المالي الإيرادات والمصاريف والربح والدفعات المعلّقة، مع فلترة حسب العقار والتاريخ، وإلى جانبها نسبة الإشغال. تُحسب المجاميع بـ SQL بدل تحميل كل السجلات في PHP، ويمكن تصدير التقرير PDF.",
+          "يعرض التقرير المالي الإيرادات والمصاريف والربح والدفعات المعلّقة، مع فلترة حسب العقار والتاريخ، وإلى جانبها نسبة الإشغال. تُحسب المجاميع بـ SQL بدل تحميل كل السجلات في PHP، ويمكن تصدير التقرير PDF.",
         ],
       },
       {
         id: "roles",
         heading: "من بنى ماذا",
         body: [
-          "عملي: عزل بيانات الشركات، والـ API وبوابة المستأجرين، ودفع العقد عبر Stripe، والتقرير المالي، ودليل الشركات العقارية. ومن عمل شريكي: اشتراكات الباقات، وجدولة الدفعات، ووصف الوحدات بالذكاء الاصطناعي.",
+          "عملي: عزل بيانات الشركات، والـ API وبوابة المستأجرين، ودفع العقد عبر Stripe، والتقرير المالي، ودليل الشركات العقارية. ومن عمل شريكي: اشتراكات الباقات، وجدولة الدفعات، ووصف الوحدات بالذكاء الاصطناعي.",
           "تغطي اختبارات PHPUnit أرصدة العقود، وتوفّر الوحدات، ووصف الذكاء الاصطناعي، مع مزوّد وهمي حتى تعمل دون مفتاح أو اتصال.",
         ],
       },
@@ -563,10 +557,10 @@ const ar: CaseStudy[] = [
     ...en[2],
     metaTitle: "مدير مصاريف بالذكاء الاصطناعي: Laravel و OpenAI",
     metaDescription:
-      "كيف ربطت مدير مصاريف مبنيًا بـ Laravel و Filament مع OpenAI API: تحليل شهري بالعربية، وخطة ميزانية بصيغة JSON، ومعالجة آمنة للأخطاء.",
+      "كيف ربطت مدير مصاريف مبنيًا بـ Laravel و Filament مع OpenAI API: تحليل شهري بالعربية، وخطة ميزانية بصيغة JSON، ومعالجة آمنة للأخطاء.",
     title: "مدير مصاريف فيه مستشار ذكي",
     shortTitle: "مدير المصاريف الذكي",
-    lead: "تسجّل دخلك ومصاريفك، وتحدّد ميزانية لكل فئة، ثم تطلب تحليلًا لشهرك بالعربية. بنيته وحدي بـ Laravel و Filament و OpenAI API.",
+    lead: "تسجّل دخلك ومصاريفك، وتحدّد ميزانية لكل فئة، ثم تطلب تحليلًا لشهرك بالعربية. بنيته وحدي بـ Laravel و Filament و OpenAI API.",
     facts: [
       { label: "الدور", value: "مطوّر Backend، مشروع فردي" },
       { label: "الحالة", value: "عرض حي" },
@@ -577,9 +571,8 @@ const ar: CaseStudy[] = [
       { label: "الكود", url: projectLinks.expense.code },
     ],
     image: {
-      src: "/images/ai-expense-manager.png",
+      src: "/images/ai-expense-manager.webp",
       alt: "لوحة مدير المصاريف تعرض الدخل والمصروف الشهري ورسمًا للمصاريف حسب الفئة",
-      frame: "مدير المصاريف · لوحة التحكم",
     },
     sections: [
       {
@@ -628,9 +621,9 @@ const ar: CaseStudy[] = [
   },
   {
     ...en[3],
-    metaTitle: "منصة تذاكر جامعية بـ Laravel: مشروع تخرج",
+    metaTitle: "منصة تذاكر جامعية بـ Laravel: مشروع تخرج",
     metaDescription:
-      "مشروع تخرجي في الجامعة الإسلامية بغزة: منصة بـ Laravel و Livewire و Filament توجّه طلب كل طالب إلى الموظف المناسب، مع صلاحيات وموافقات على التعديلات.",
+      "مشروع تخرجي في الجامعة الإسلامية بغزة: منصة بـ Laravel و Livewire و Filament توجّه طلب كل طالب إلى الموظف المناسب، مع صلاحيات وموافقات على التعديلات.",
     title: "مكان واحد لطلبات الطلبة في الجامعة",
     shortTitle: "المنصة الجامعية الموحدة",
     lead: "مشروع تخرجي في الجامعة الإسلامية بغزة، ناقشته بامتياز. يرسل الطالب طلبه مرة واحدة، فيصل إلى الموظف القادر على الرد عليه.",
@@ -644,9 +637,8 @@ const ar: CaseStudy[] = [
       { label: "الكود", url: projectLinks.university.code },
     ],
     image: {
-      src: "/images/university-platform.png",
+      src: "/images/university-platform.webp",
       alt: "الصفحة الرئيسية للمنصة الجامعية الموحدة وفيها مداخل للطلبة والموظفين",
-      frame: "المنصة الجامعية الموحدة · الرئيسية",
     },
     sections: [
       {
@@ -672,14 +664,14 @@ const ar: CaseStudy[] = [
         id: "access",
         heading: "سبعة أدوار للموظفين في لوحة واحدة",
         body: [
-          "المدير وموظف الدعم ومدير المحتوى والمشرف الأكاديمي والعميد والمدرّس وموظف القبول يستخدمون لوحة Filament واحدة، وتحدّد الـ policies ما يفتحه كل منهم. وللطلبة واجهة خاصة مبنية بـ Livewire.",
+          "المدير وموظف الدعم ومدير المحتوى والمشرف الأكاديمي والعميد والمدرّس وموظف القبول يستخدمون لوحة Filament واحدة، وتحدّد الـ policies ما يفتحه كل منهم. وللطلبة واجهة خاصة مبنية بـ Livewire.",
         ],
       },
       {
         id: "speed",
         heading: "صفحات سريعة",
         body: [
-          "تحمّل الجداول السجلات المرتبطة دفعة واحدة بدل استعلام لكل صف. وتُحفظ الأسئلة الشائعة وبيانات تواصل الأقسام في الـ cache، وتُمسح منه فور أن يعدّلها المحرّر.",
+          "تحمّل الجداول السجلات المرتبطة دفعة واحدة بدل استعلام لكل صف. وتُحفظ الأسئلة الشائعة وبيانات تواصل الأقسام في الـ cache، وتُمسح منه فور أن يعدّلها المحرّر.",
         ],
       },
       {
