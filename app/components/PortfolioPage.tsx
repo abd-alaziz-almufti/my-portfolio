@@ -64,7 +64,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
               alt={t.hero.photoAlt}
               width={1032}
               height={1290}
-              sizes="(max-aspect-ratio: 1/1) 110vw, 52vw"
+              sizes="(max-aspect-ratio: 5/4) 110vw, 52vw"
               loading="eager"
               fetchPriority="high"
             />

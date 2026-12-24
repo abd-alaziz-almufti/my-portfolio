@@ -269,7 +269,7 @@ html[lang="ar"] .hero h1 {
 }
 
 .hero-side {
-  width: min(25rem, 30vw);
+  width: min(25rem, 32vw);
   flex: none;
 }
 
@@ -279,7 +279,7 @@ html[lang="ar"] .hero h1 {
   color: #d3d4da;
 }
 
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 5/4) {
   .hero {
     --ph: min(calc(var(--h) * 0.7), 150vw);
     --fs: min(29vw, calc(var(--h) * 0.145));
@@ -317,12 +317,30 @@ html[lang="ar"] .hero h1 {
   }
 }
 
-/* phones held sideways */
-@media (max-height: 34rem) {
+/* short windows: the name moves up a little, clear of the text below it */
+@media (max-height: 44rem) and (min-aspect-ratio: 5/4) {
+  .name-row {
+    bottom: calc(var(--ph) * 0.445 - 0.26em);
+  }
+}
+
+/* windows with no room for the introduction under the name */
+@media (max-width: 59.99rem), (max-height: 36rem), (max-width: 75rem) and (max-height: 42rem) {
   .hero-side {
     width: auto;
   }
   .hero-intro {
+    display: none;
+  }
+}
+
+/* phones held sideways */
+@media (max-height: 28rem) {
+  .hero h1,
+  html[lang="ar"] .hero h1 {
+    font-size: 1.25rem;
+  }
+  .hero-sub {
     display: none;
   }
 }
@@ -1081,7 +1099,7 @@ html[lang="ar"] .case-h2 {
     }
   }
 
-  @media (max-aspect-ratio: 1/1) {
+  @media (max-aspect-ratio: 5/4) {
     .name-first {
       animation: none;
     }
