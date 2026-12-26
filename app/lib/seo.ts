@@ -231,7 +231,7 @@ export function caseStructuredData(lang: Lang, study: CaseStudy) {
         "@id": `${url}#article`,
         headline: study.title,
         description: study.metaDescription,
-        image: [`${SITE_URL}${caseImage(lang, study.slug)}`, `${SITE_URL}${study.image.src}`],
+        image: [caseImage(lang, study.slug), study.cover.src, study.image.src].map((src) => SITE_URL + src),
         datePublished: PUBLISHED,
         dateModified: study.updated,
         inLanguage: lang,

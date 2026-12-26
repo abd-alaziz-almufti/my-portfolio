@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Check, Copy } from "lucide-react";
 
 /** Copies the address, for visitors whose browser has no mail app behind mailto links. */
 export default function CopyEmail({ email, label, done }: { email: string; label: string; done: string }) {
@@ -20,8 +21,10 @@ export default function CopyEmail({ email, label, done }: { email: string; label
     timer.current = setTimeout(() => setCopied(false), 2000);
   };
 
+  const Icon = copied ? Check : Copy;
   return (
-    <button type="button" onClick={copy} className="inline-link min-h-11 cursor-pointer">
+    <button type="button" onClick={copy} className="btn btn-line cursor-pointer">
+      <Icon aria-hidden="true" size={17} strokeWidth={2.4} />
       <span aria-live="polite">{copied ? done : label}</span>
     </button>
   );

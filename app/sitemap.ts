@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absolute(paths[lang]),
       lastModified: study.updated,
       alternates: alternates(paths),
-      images: [absolute(study.image.src)],
+      images: [absolute(study.cover.src), absolute(study.image.src)],
     }));
   });
 

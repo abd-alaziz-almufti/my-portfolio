@@ -1,8 +1,8 @@
 /** A short excerpt from a real repository. Always left to right, also on the Arabic pages. */
 export default function CodeBlock({ file, text }: { file: string; text: string }) {
   return (
-    <figure dir="ltr" className="overflow-hidden bg-room text-left text-shirt">
-      <figcaption className="px-5 pt-4 text-sm text-[#a9abb4]">
+    <figure dir="ltr" className="code">
+      <figcaption className="wrap-anywhere border-b border-edge px-5 py-3 text-sm text-muted-deep">
         <bdi>{file}</bdi>
       </figcaption>
       {/* focusable, so it can also be scrolled sideways with the keyboard */}
@@ -14,7 +14,7 @@ export default function CodeBlock({ file, text }: { file: string; text: string }
       >
         <code>
           {text.split("\n").map((line, i) => (
-            <span key={i} className={line.trimStart().startsWith("//") ? "text-[#a9abb4]" : undefined}>
+            <span key={i} className={line.trimStart().startsWith("//") ? "text-muted-deep" : undefined}>
               {line}
               {"\n"}
             </span>

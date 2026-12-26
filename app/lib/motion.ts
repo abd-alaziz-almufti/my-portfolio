@@ -6,8 +6,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const all = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector));
 
-/** Room left above a section when a link scrolls to it. */
-const HEADROOM = 72;
+/** Room left above a section when a link scrolls to it, for the header that floats there. */
+const HEADROOM = 104;
 
 /** Lenis smooths the scroll, GSAP's ticker drives Lenis, and ScrollTrigger follows it. */
 function smoothScroll() {
@@ -40,120 +40,103 @@ function smoothScroll() {
   };
 }
 
-/** Leaving the hero, the two halves of the name drift apart as the page slides over him. */
-function leaveHero() {
-  const hero = document.querySelector<HTMLElement>(".hero");
-  if (!hero) return;
-  const scrollTrigger = { trigger: hero, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true };
-  const drift = () => hero.offsetHeight * 0.06;
-  gsap.to(".name-row-1", { x: drift, ease: "none", scrollTrigger });
-  gsap.to(".name-row-2", { x: () => -drift(), ease: "none", scrollTrigger });
-  gsap.to(".portrait", { yPercent: 5, ease: "none", scrollTrigger });
-}
+/**
+ * The doorway is deep: he hangs back while the page scrolls past, and the layers shift against
+ * each other as the pointer moves. The CSS decides how far each layer goes; this only sets
+ * --leave (0 to 1) and --px, --py (-0.5 to 0.5).
+ */
+function doorway() {
+  const door = document.querySelector<HTMLElement>("[data-door]");
+  const hero = door?.closest<HTMLElement>(".hero");
+  if (!door || !hero) return () => {};
 
-/** Section headings stretch open when they are reached. */
-function stretchHeadings() {
-  const direction = document.documentElement.dir === "rtl" ? 1 : -1;
-  all("[data-stretch]").forEach((heading) => {
-    const line = heading.querySelector<HTMLElement>(".stretch-bar");
-    const end = heading.querySelector("[data-stretch-end]");
-    if (!line) return;
-    const timeline = gsap.timeline({
-      defaults: { duration: 1.5, ease: "expo.out" },
-      scrollTrigger: { trigger: heading, start: "top 86%", once: true },
-    });
-    timeline.from(line, { scaleX: 0 }, 0);
-    // in Arabic the last letters travel with the end of the stroke
-    if (end) timeline.from(end, { x: line.offsetWidth * direction }, 0);
+  gsap.to(door, {
+    "--leave": 1,
+    ease: "none",
+    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
   });
-}
 
-/** Each product's light comes on, and its screen steps forward. */
-function lightStages() {
-  all(".stage").forEach((stage) => {
-    const scrollTrigger = { trigger: stage, start: "top 78%", once: true };
-    gsap.from(stage.querySelector(".lamp"), { opacity: 0, duration: 1.6, ease: "power2.out", scrollTrigger });
-    gsap.from(stage.querySelector(".stage-shot"), {
-      y: 36,
-      duration: 1.3,
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return () => {};
+  const lean = { x: 0, y: 0 };
+  const move = (axis: "x" | "y") =>
+    gsap.quickTo(lean, axis, {
+      duration: 1.2,
       ease: "power3.out",
-      clearProps: "transform",
-      scrollTrigger,
+      onUpdate: () => door.style.setProperty(`--p${axis}`, lean[axis].toFixed(3)),
+    });
+  const toX = move("x");
+  const toY = move("y");
+  const onMove = (event: PointerEvent) => {
+    const box = hero.getBoundingClientRect();
+    toX((event.clientX - box.left) / box.width - 0.5);
+    toY((event.clientY - box.top) / box.height - 0.5);
+  };
+  const onLeave = () => [toX, toY].forEach((to) => to(0));
+  hero.addEventListener("pointermove", onMove);
+  hero.addEventListener("pointerleave", onLeave);
+  return () => {
+    hero.removeEventListener("pointermove", onMove);
+    hero.removeEventListener("pointerleave", onLeave);
+  };
+}
+
+/** Cards arrive one after the other. Those already on the screen stay as they are. */
+function dealCards() {
+  all("[data-reveal]").forEach((group) => {
+    if (group.getBoundingClientRect().top < window.innerHeight) return;
+    gsap.from(group.children, {
+      y: 56,
+      opacity: 0,
+      duration: 1.1,
+      ease: "power3.out",
+      stagger: 0.09,
+      clearProps: "transform,opacity",
+      scrollTrigger: { trigger: group, start: "top 86%", once: true },
     });
   });
 }
 
-/** Numbers count up once. */
-function countUp() {
-  all("[data-count]").forEach((el) => {
-    const text = el.textContent ?? "";
-    const suffix = text.replace(/[\d,]/g, "");
-    const counter = { value: 0 };
-    gsap.to(counter, {
-      value: Number(text.replace(/\D/g, "")),
-      duration: 1.4,
-      ease: "power2.out",
-      scrollTrigger: { trigger: el, start: "top 90%", once: true },
-      onUpdate: () => {
-        el.textContent = Math.round(counter.value).toLocaleString("en-US") + suffix;
-      },
-    });
+/** The line beside the jobs fills as they are read. */
+function fillTimeline() {
+  const list = document.querySelector<HTMLElement>("[data-timeline]");
+  if (!list) return;
+  gsap.to(list, {
+    "--read": 1,
+    ease: "none",
+    scrollTrigger: { trigger: list, start: "top 65%", end: "bottom 65%", scrub: true },
   });
 }
 
-/** The light follows the pointer. In the hero, the photo and the name also shift against each other. */
-function followPointer() {
-  const cleanups = all("[data-studio]").map((room) => {
-    const mover = (selector: string, property: "x" | "y") => {
-      const target = room.querySelector(selector);
-      return target ? gsap.quickTo(target, property, { duration: 1.4, ease: "power3.out" }) : () => {};
-    };
-    const lampX = mover("[data-lamp]", "x");
-    const lampY = mover("[data-lamp]", "y");
-    const nameX = mover(".name", "x");
-    const photoX = mover(".portrait img", "x");
-    const onMove = (event: PointerEvent) => {
-      const box = room.getBoundingClientRect();
-      const x = (event.clientX - box.left) / box.width - 0.5;
-      const y = (event.clientY - box.top) / box.height - 0.5;
-      lampX(x * box.width * 0.42);
-      lampY(y * box.height * 0.3);
-      nameX(x * -18);
-      photoX(x * 12);
-    };
-    const onLeave = () => [lampX, lampY, nameX, photoX].forEach((set) => set(0));
-    room.addEventListener("pointermove", onMove);
-    room.addEventListener("pointerleave", onLeave);
-    return () => {
-      room.removeEventListener("pointermove", onMove);
-      room.removeEventListener("pointerleave", onLeave);
-    };
+/**
+ * The pictures beside the habits act out their story once when they come into view, and again
+ * under the pointer. Then they rest, so nothing keeps moving beside what is being read.
+ */
+function playHabits() {
+  const cards = all(".habit");
+  const play = async (card: HTMLElement) => {
+    if (card.hasAttribute("data-plays")) return;
+    card.setAttribute("data-plays", "");
+    await Promise.allSettled(card.getAnimations({ subtree: true }).map((animation) => animation.finished));
+    card.removeAttribute("data-plays");
+  };
+  const onPointer = (event: PointerEvent) => play(event.currentTarget as HTMLElement);
+  cards.forEach((card) => {
+    const enter = () => play(card);
+    ScrollTrigger.create({ trigger: card, start: "top 75%", onEnter: enter, onEnterBack: enter });
+    card.addEventListener("pointerenter", onPointer);
   });
-  return () => cleanups.forEach((stop) => stop());
+  return () => cards.forEach((card) => card.removeEventListener("pointerenter", onPointer));
 }
 
 /** Starts everything that moves after the first paint, and returns a function that undoes it. */
 export function startMotion() {
   const media = gsap.matchMedia();
-
   media.add("(prefers-reduced-motion: no-preference)", () => {
     ScrollTrigger.config({ ignoreMobileResize: true });
-    const stopScroll = smoothScroll();
-    leaveHero();
-    stretchHeadings();
-    lightStages();
-    countUp();
-
-    const refresh = () => ScrollTrigger.refresh();
-    const folds = all("details");
-    folds.forEach((fold) => fold.addEventListener("toggle", refresh));
-    return () => {
-      folds.forEach((fold) => fold.removeEventListener("toggle", refresh));
-      stopScroll();
-    };
+    const stops = [smoothScroll(), doorway(), playHabits()];
+    dealCards();
+    fillTimeline();
+    return () => stops.forEach((stop) => stop());
   });
-
-  media.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", followPointer);
-
   return () => media.revert();
 }

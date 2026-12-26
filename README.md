@@ -8,8 +8,9 @@ It presents HealthyLife AI, a production SaaS platform for nutrition specialists
 ## Features
 
 - Bilingual: English (`/`) and Arabic (`/ar`)
-- One visual idea: the kashida, the stroke that joins Arabic letters, runs behind the portrait, behind every project and out of each heading
-- Motion that starts after the page is usable, and stays off for visitors who prefer reduced motion
+- One visual idea: the layer behind. The page is a set of light sheets over one dark layer, and the apricot piece is always the backend: in the logo, behind the headline and in every project cover
+- An illustrated cover for each project (`public/images/covers`) that shows what the project does; real screens are on its case study page
+- Motion that starts after the page is usable, and stays off for visitors who prefer reduced motion. Project covers glide from the card to their page where the browser supports view transitions
 - A case study page per featured project (`/work/<slug>` and `/ar/work/<slug>`), with real screenshots and code excerpts
 - SEO: sitemap with language alternates, a share image per page, structured data, and a redirect from the site's first address
 - Search engines that support IndexNow are told about every production deployment (`.github/workflows/indexnow.yml`)
@@ -17,7 +18,7 @@ It presents HealthyLife AI, a production SaaS platform for nutrition specialists
 
 ## Tech stack
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP and Lenis (smooth scroll). Typeface: Readex Pro, self-hosted in `app/fonts`.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP and Lenis (smooth scroll). Typefaces: Almufti Sans (Mona Sans, cut down to what the site uses) for Latin and Alexandria for Arabic, both self-hosted in `app/fonts`.
 
 ## Project structure
 
@@ -25,11 +26,10 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, GSAP and Lenis (s
 app/
   (en)/            English pages
   (ar)/ar/         Arabic pages
-  components/      UI components (PortfolioPage, CaseStudyPage, Stage, Navbar, ...)
+  components/      One file per section (Hero, About, Work, ...), put together in PortfolioPage and CaseStudyPage
   content.ts       Home page copy, links, and project data (English and Arabic)
   case-studies.ts  Copy of the project pages (English and Arabic)
-  lettering.ts     The name and the mark as outlines
-  globals.css      Colours, type and layout
+  globals.css      Colours, type and layout; the colours are at the top
   lib/motion.ts    Scroll and pointer effects
   lib/seo.ts       Titles, descriptions, share previews and structured data
 public/            Images, share images, CV
