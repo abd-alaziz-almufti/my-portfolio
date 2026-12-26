@@ -20,7 +20,8 @@ export default function Hero({ lang }: { lang: Lang }) {
             {t.badge}
           </p>
           <h1 id="hero-title" className="h1">
-            {before}
+            {/* room for the plate, on this side so that a word that starts a line stays in line */}
+            <span className="ltr:me-[0.09em]">{before}</span>
             <span className="plate">{t.titleAccent}</span>
             {after}
           </h1>
