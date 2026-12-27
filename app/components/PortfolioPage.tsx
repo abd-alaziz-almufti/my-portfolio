@@ -10,16 +10,13 @@ import Services from "./Services";
 import Skills from "./Skills";
 import Work from "./Work";
 import { content, type Lang } from "../content";
-import { structuredData } from "../lib/seo";
+import { jsonLd, structuredData } from "../lib/seo";
 
 export default function PortfolioPage({ lang }: { lang: Lang }) {
   const t = content[lang];
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(lang)).replace(/</g, "\\u003c") }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData(lang)) }} />
       <Motion />
       <Navbar name={t.name} nav={t.nav} />
       <ViewTransition enter="page" exit="page" default="none">

@@ -1,6 +1,6 @@
+import Facts from "./Facts";
 import HabitFigure from "./HabitFigure";
-import LocalTime from "./LocalTime";
-import { content, unbroken, type Lang } from "../content";
+import { content, type Lang } from "../content";
 
 /** The first section on the layer behind: how he works, and the facts a client looks for. */
 export default function About({ lang }: { lang: Lang }) {
@@ -15,17 +15,7 @@ export default function About({ lang }: { lang: Lang }) {
             </h2>
             <p className="lead mt-6 max-w-[33em]">{t.text}</p>
           </div>
-          <dl className="card card-deep facts px-6 py-2 md:px-8">
-            {t.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt>{fact.label}</dt>
-                <dd>
-                  {unbroken(fact.value)}
-                  {fact.clock && <LocalTime lang={lang} />}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <Facts lang={lang} />
         </div>
 
         <ul className="cards cards-3 mt-[clamp(2.5rem,4.5vw,4rem)]" data-reveal>

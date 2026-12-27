@@ -2,6 +2,8 @@ export type Lang = "en" | "ar";
 
 export const EMAIL = "abedalmufti@gmail.com";
 export const SITE_URL = "https://abdalaziz-almufti.is-a.dev";
+/** Date the home page's words last changed (YYYY-MM-DD). Feeds the sitemap and structured data. */
+export const HOME_UPDATED = "2026-12-27";
 export const CV_URL = "/Abdalaziz_Almufti_CV.pdf";
 
 export const links = {
@@ -11,6 +13,7 @@ export const links = {
   healthyLifeBackend: "https://github.com/HealthyLife-AI/Backend-Laravel",
   healthyLifeFrontend: "https://github.com/HealthyLife-AI/Frontend-Nextjs",
   brightGaza: "https://brightgaza.com/en/services/938",
+  brightGazaProfile: "https://brightgaza.com/en/talents/2940",
   mostaql: "https://mostaql.com/u/Abdalaziz_mufi",
   khamsat: "https://khamsat.com/user/abdalaziz_almufti",
 };
@@ -24,7 +27,8 @@ export const heroStack = [
 export const unbroken = (text: string) => text.replace("HealthyLife AI", "HealthyLife\u00a0AI");
 
 /** HealthyLife AI has its own domain, with a page per language. */
-export const healthyLifeUrl = (lang: Lang) => `https://healthylifecoach.app/${lang}`;
+export const HEALTHYLIFE_URL = "https://healthylifecoach.app";
+export const healthyLifeUrl = (lang: Lang) => `${HEALTHYLIFE_URL}/${lang}`;
 
 const certifications = [
   { title: "Building with the Claude API", url: "https://verify.skilljar.com/c/7nz2rcvvsxtz" },
@@ -262,21 +266,21 @@ const en = {
         text: "The server, database and API behind your mobile or web app, built to stay secure and fast as you grow.",
         tech: "Laravel REST API · auth and roles · automated tests · API docs",
         proof: "As in HealthyLife AI",
-        slug: "healthylife-ai",
+        slug: "laravel-backend",
       },
       {
         title: "A SaaS foundation, done right",
         text: "Serve many customers from one platform while keeping each one's data private, with the admin dashboard to run it.",
         tech: "Multi-tenancy · role-based access · Next.js or Filament dashboard",
         proof: "As in the real estate SaaS",
-        slug: "real-estate-saas",
+        slug: "saas-mvp",
       },
       {
         title: "AI features that don't break",
         text: "AI where it actually helps your users, with safeguards so a bad answer or an API outage never takes your app down.",
         tech: "Claude or OpenAI · JSON contracts · failure handling and tests",
         proof: "As in the expense manager",
-        slug: "ai-expense-manager",
+        slug: "ai-integration",
       },
     ],
     processTitle: "How we work",
@@ -300,6 +304,9 @@ const en = {
     ],
     timeline: "Typical timeline: a focused backend of 8 to 12 endpoints takes about 4 days. Larger builds get a quote once we've scoped them together.",
     cta: "Hire me on BrightGaza",
+    details: "What you get and how long it takes",
+    moreTitle: "I'm also hired for",
+    all: "See all services",
   },
   experience: {
     title: "Experience and education",
@@ -364,6 +371,7 @@ const en = {
     copy: "Copy email",
     copied: "Copied",
     top: "Back to top",
+    profiles: "Find me on",
   },
   assistant: {
     open: "Ask my assistant",
@@ -393,7 +401,25 @@ const en = {
     ctaTitle: "Building something similar?",
     ctaText: "Tell me what it has to do, and we can scope it together.",
   },
+  servicePage: {
+    crumb: "Services",
+    includes: "What you get",
+    steps: "How it goes",
+    extras: "What you can add",
+    extrasNote: "Each one is priced separately, and only if you want it.",
+    faq: "Questions and answers",
+    proof: "Related projects",
+    others: "Other services",
+    email: "Email me about this",
+    whatsapp: "Ask on WhatsApp",
+    ctaTitle: "Need this done?",
+    ctaText: "Tell me what you have and what you want it to do. I reply with a plan, a timeline and a quote, in writing, before any work starts.",
+  },
   footer: "© 2026 Abdalaziz Almufti. Gaza, Palestine.",
+  notFound: {
+    title: "This page doesn't exist",
+    text: "The address may have changed. These are the places people usually look for.",
+  },
 };
 
 export type Content = typeof en;
@@ -420,7 +446,7 @@ const ar: Content = {
     badge: "متاح لوظائف Backend ولمشاريع Backend المستقلة",
     title: "أبني الـ Backend الذي يقوم عليه منتجك.",
     titleAccent: "Backend",
-    introBefore: "أنا عبدالعزيز المفتي، مطوّر Backend بـ Laravel من غزة ولديّ خبرة عملية في الواجهات الأمامية بـ Next.js. أصمّم واجهات API آمنة وأنظمة SaaS متعددة المستأجرين وميزات ذكاء اصطناعي، وأسّست وأقود ",
+    introBefore: "أنا عبدالعزيز المفتي، مبرمج من غزة متخصّص في الـ Backend بـ Laravel، ولديّ خبرة عملية في الواجهات الأمامية بـ Next.js. أصمّم واجهات API آمنة وأنظمة SaaS متعددة المستأجرين وميزات ذكاء اصطناعي، وأسّست وأقود ",
     introAfter: "، منصة عربية لأخصائيي التغذية وهي تعمل اليوم لدى مستخدميها.",
     ctaPrimary: "راسلني لنحدّد نطاق مشروعك",
     ctaSubject: "مشروع Backend",
@@ -609,21 +635,21 @@ const ar: Content = {
         text: "الخادم وقاعدة البيانات والـ API خلف تطبيقك على الموبايل أو الويب، مبنية لتبقى آمنة وسريعة مع نموك.",
         tech: "Laravel REST API · مصادقة وصلاحيات · اختبارات آلية · توثيق الـ API",
         proof: "كما في HealthyLife AI",
-        slug: "healthylife-ai",
+        slug: "laravel-backend",
       },
       {
         title: "أساس SaaS مبني بشكل صحيح",
         text: "خدمة عملاء كثيرين من منصة واحدة مع إبقاء بيانات كل عميل خاصة به، ومعها لوحة التحكم التي تدير منها كل شيء.",
         tech: "Multi-tenancy · صلاحيات حسب الأدوار · لوحة Next.js أو Filament",
         proof: "كما في نظام العقارات",
-        slug: "real-estate-saas",
+        slug: "saas-mvp",
       },
       {
         title: "ميزات ذكاء اصطناعي لا تنكسر",
         text: "ذكاء اصطناعي حيث يفيد مستخدميك فعلًا، مع حماية تضمن ألا تُسقط إجابة خاطئة أو عطل في الـ API تطبيقك.",
         tech: "Claude أو OpenAI · عقود JSON · معالجة الأعطال واختبارات",
         proof: "كما في مدير المصاريف",
-        slug: "ai-expense-manager",
+        slug: "ai-integration",
       },
     ],
     processTitle: "طريقة العمل",
@@ -647,6 +673,9 @@ const ar: Content = {
     ],
     timeline: "المدة المعتادة: Backend مركّز من 8 إلى 12 endpoint يستغرق نحو 4 أيام، والمشاريع الأكبر أقدّم لها عرض سعر بعد أن نحدّد نطاقها معًا.",
     cta: "اطلب الخدمة عبر BrightGaza",
+    details: "ما تستلمه وكم يستغرق",
+    moreTitle: "وأعمل أيضًا على",
+    all: "كل الخدمات",
   },
   experience: {
     title: "الخبرات والتعليم",
@@ -711,6 +740,7 @@ const ar: Content = {
     copy: "انسخ الإيميل",
     copied: "تم النسخ",
     top: "إلى الأعلى",
+    profiles: "تجدني على",
   },
   assistant: {
     open: "اسأل مساعدي",
@@ -740,7 +770,25 @@ const ar: Content = {
     ctaTitle: "تبني شيئًا مشابهًا؟",
     ctaText: "احكِ لي ما المطلوب منه، ونحدّد نطاقه معًا.",
   },
+  servicePage: {
+    crumb: "الخدمات",
+    includes: "ما تستلمه",
+    steps: "كيف يسير العمل",
+    extras: "ما يمكنك إضافته",
+    extrasNote: "لكل إضافة سعرها، وتطلبها فقط إن احتجتها.",
+    faq: "أسئلة وأجوبة",
+    proof: "مشاريع مرتبطة بهذه الخدمة",
+    others: "خدمات أخرى",
+    email: "راسلني بخصوص هذه الخدمة",
+    whatsapp: "اسألني على واتساب",
+    ctaTitle: "تحتاج هذه الخدمة؟",
+    ctaText: "احكِ لي ماذا لديك وماذا تريد منه. أرد عليك بخطة ومدة وعرض سعر مكتوب قبل أن يبدأ أي عمل.",
+  },
   footer: "© 2026 عبدالعزيز المفتي. غزة، فلسطين.",
+  notFound: {
+    title: "هذه الصفحة غير موجودة",
+    text: "ربما تغيّر رابطها. هذه أكثر الأماكن التي يبحث عنها الزوار.",
+  },
 };
 
 export const content: Record<Lang, Content> = { en, ar };

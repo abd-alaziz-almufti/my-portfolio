@@ -8,6 +8,9 @@ const latin = localFont({
   src: "./fonts/almufti-sans-latin.woff2",
   weight: "400 800",
   variable: "--font-latin",
+  // The stand-in Next.js adds is Arial for every letter, and Arial also has the Arabic ones:
+  // on Windows and Mac it drew them before Alexandria was asked. Ours is in globals.css.
+  adjustFontFallback: false,
   declarations: [
     { prop: "font-stretch", value: "100% 115%" },
     {
@@ -22,7 +25,7 @@ const arabic = localFont({
   src: "./fonts/alexandria-arabic.woff2",
   weight: "300 700",
   variable: "--font-arabic",
-  // no Arial fallback here: it would answer for the Latin letters too
+  // nor here: it would answer for the Latin letters too
   adjustFontFallback: false,
   declarations: [
     { prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC" },
