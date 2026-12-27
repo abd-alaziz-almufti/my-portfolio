@@ -48,7 +48,7 @@ Open http://localhost:3000. Other scripts: `npm run build`, `npm run start`, `np
 
 ## Deployment
 
-Deployed on Vercel. A `netlify.toml` is also included for Netlify builds.
+Deployed on Vercel.
 
 Keep `public/google*.html` and `public/89ef7a130dcd8201298bdf7a9449dce1.txt`: they prove ownership of the site to Google Search Console and IndexNow.
 
