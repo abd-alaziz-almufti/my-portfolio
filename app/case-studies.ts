@@ -27,11 +27,38 @@ export type CaseStudy = {
   lead: string;
   facts: { label: string; value: string }[];
   links: { label: string; url: string }[];
+  /** The illustration that stands for the project. */
+  cover: { src: string; color: string; blur: string; alt: string };
+  /** A real screen of the product. */
   image: { src: string; alt: string };
   sections: CaseSection[];
 };
 
 export const PUBLISHED = "2026-12-23";
+
+/** Pictures in /public/images/covers. The colour and the tiny copy stand in while one loads. */
+const covers = {
+  healthyLife: {
+    src: "/images/covers/healthylife-ai.webp",
+    color: "#83c397",
+    blur: "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoSAAwAPslSoksnpKMhsAgA8BkJbACdMoADYVhQdzjcSMgKGgAA/fy2m33G/DzsJU2R21k7qmkrKGNmw1Zv68M2clc5usi1AKrsIlsrUQy19mAdDxP3JnfnKdZPdeIlrC4vds+Gf/4WfA6rUtsQb74/jgAAAA==",
+  },
+  realEstate: {
+    src: "/images/covers/real-estate-saas.webp",
+    color: "#c25f41",
+    blur: "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoSAAwAPslUo0unpKMhsAgA8BkJagCdAA8Dpq7BmWgAAPuVE4MbN4zNqoN/HhcBhsWO9JHE8XY41xc3k9UevHdH6JyJvqB0E5kHKFBoKlGxb7EeKWLCXofOawYKcwAA",
+  },
+  expense: {
+    src: "/images/covers/ai-expense-manager.webp",
+    color: "#8b79cc",
+    blur: "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoSAAwAPslSoksnpKMhsAgA8BkJbACdMoR3AA+Rwj1lSwgAzcOs4TTvpsnVyl4K59hgJ9rNHnHQhY9nKJnlU1cpvVS+tL2JA7bkeN849F6LBJNhvz4But99Xjsjynj4I0M8GIrwAAA=",
+  },
+  university: {
+    src: "/images/covers/university-platform.webp",
+    color: "#6899cc",
+    blur: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoSAAwAPslSoksnpKMhsAgA8BkJbACdMoRwACaujwmpF2vPyQAA4fR9CEtub3r1fwuCq5lQaAyhRcjl5xKMo/zMs/A91chTAK/wAL5y7yT3QtuKzKgFFudrA9mf4EqSAJBxfXp6PWe9SEaugAA=",
+  },
+};
 
 /* ---------- Code excerpts, shared by both languages ---------- */
 
@@ -99,7 +126,7 @@ return collect($plan)
 const en: CaseStudy[] = [
   {
     slug: "healthylife-ai",
-    updated: PUBLISHED,
+    updated: "2026-12-26",
     metaTitle: "HealthyLife AI case study: a multi-tenant Laravel SaaS",
     metaDescription:
       "How I built HealthyLife AI, an Arabic platform for nutrition clinics: patient data isolation in Laravel, AI output checked by code, and tests on every change.",
@@ -117,6 +144,10 @@ const en: CaseStudy[] = [
       { label: "Backend code", url: links.healthyLifeBackend },
       { label: "Dashboard code", url: links.healthyLifeFrontend },
     ],
+    cover: {
+      ...covers.healthyLife,
+      alt: "A breakfast tray laid out like a dashboard: the plate sits inside its calorie ring, next to three nutrient gauges and an alert bell",
+    },
     image: {
       src: "/images/hl-dashboard.webp",
       alt: "HealthyLife AI clinic dashboard in Arabic, showing patient counts and patients who stopped logging meals",
@@ -192,7 +223,7 @@ const en: CaseStudy[] = [
   },
   {
     slug: "real-estate-saas",
-    updated: PUBLISHED,
+    updated: "2026-12-26",
     metaTitle: "Multi-tenant real estate SaaS in Laravel: case study",
     metaDescription:
       "How a partner and I built a real estate SaaS with Laravel, Filament and Next.js: company data isolation, a renter portal, Stripe checkout and SQL reports.",
@@ -209,6 +240,10 @@ const en: CaseStudy[] = [
       { label: "Backend code", url: projectLinks.realEstate.backend },
       { label: "Frontend code", url: projectLinks.realEstate.frontend },
     ],
+    cover: {
+      ...covers.realEstate,
+      alt: "Three buildings, each inside its own locked glass case, all standing on one shared base",
+    },
     image: {
       src: "/images/real-estate-saas.webp",
       alt: "Home page of the real estate platform, with a search by location, price and bedrooms",
@@ -258,7 +293,7 @@ const en: CaseStudy[] = [
   },
   {
     slug: "ai-expense-manager",
-    updated: PUBLISHED,
+    updated: "2026-12-26",
     metaTitle: "AI expense manager with Laravel and OpenAI: case study",
     metaDescription:
       "How I connected a Laravel and Filament expense manager to the OpenAI API: a monthly analysis in Arabic, a budget plan returned as JSON, and errors handled safely.",
@@ -274,6 +309,10 @@ const en: CaseStudy[] = [
       { label: "Live demo", url: projectLinks.expense.demo },
       { label: "Code", url: projectLinks.expense.code },
     ],
+    cover: {
+      ...covers.expense,
+      alt: "Stacks of coins on a receipt, held between two curly braces, with an AI sparkle above them",
+    },
     image: {
       src: "/images/ai-expense-manager.webp",
       alt: "Expense manager dashboard with monthly income, spending and a chart of expenses by category",
@@ -327,7 +366,7 @@ const en: CaseStudy[] = [
   },
   {
     slug: "university-platform",
-    updated: PUBLISHED,
+    updated: "2026-12-26",
     metaTitle: "University ticketing platform in Laravel: case study",
     metaDescription:
       "My graduation project at the Islamic University of Gaza: a Laravel, Livewire and Filament platform that routes each student request to the right staff member.",
@@ -343,6 +382,10 @@ const en: CaseStudy[] = [
       { label: "Live demo", url: projectLinks.university.demo },
       { label: "Code", url: projectLinks.university.code },
     ],
+    cover: {
+      ...covers.university,
+      alt: "A sorting cabinet with a graduation cap on top, and one ticket entering the right slot",
+    },
     image: {
       src: "/images/university-platform.webp",
       alt: "Home page of the Unified University Platform in Arabic, with entry points for students and staff",
@@ -415,6 +458,10 @@ const ar: CaseStudy[] = [
       { label: "كود الـ Backend", url: links.healthyLifeBackend },
       { label: "كود لوحة التحكم", url: links.healthyLifeFrontend },
     ],
+    cover: {
+      ...covers.healthyLife,
+      alt: "صينية فطور مرتّبة كلوحة تحكم: الطبق داخل حلقة السعرات، وإلى جانبه ثلاثة مؤشرات للعناصر الغذائية وجرس تنبيه",
+    },
     image: {
       src: "/images/hl-dashboard.webp",
       alt: "لوحة العيادة في HealthyLife AI تعرض أعداد المرضى ومن توقفوا عن تسجيل وجباتهم",
@@ -506,6 +553,10 @@ const ar: CaseStudy[] = [
       { label: "كود الـ Backend", url: projectLinks.realEstate.backend },
       { label: "كود الواجهة", url: projectLinks.realEstate.frontend },
     ],
+    cover: {
+      ...covers.realEstate,
+      alt: "ثلاثة مبانٍ، كل مبنى داخل صندوق زجاجي مقفل خاص به، وكلها فوق قاعدة واحدة مشتركة",
+    },
     image: {
       src: "/images/real-estate-saas.webp",
       alt: "الصفحة الرئيسية لمنصة العقارات وفيها بحث حسب الموقع والسعر وعدد الغرف",
@@ -570,6 +621,10 @@ const ar: CaseStudy[] = [
       { label: "عرض حي", url: projectLinks.expense.demo },
       { label: "الكود", url: projectLinks.expense.code },
     ],
+    cover: {
+      ...covers.expense,
+      alt: "أكوام نقود فوق فاتورة بين قوسين معقوفين، وفوقها نجمة الذكاء الاصطناعي",
+    },
     image: {
       src: "/images/ai-expense-manager.webp",
       alt: "لوحة مدير المصاريف تعرض الدخل والمصروف الشهري ورسمًا للمصاريف حسب الفئة",
@@ -636,6 +691,10 @@ const ar: CaseStudy[] = [
       { label: "عرض حي", url: projectLinks.university.demo },
       { label: "الكود", url: projectLinks.university.code },
     ],
+    cover: {
+      ...covers.university,
+      alt: "خزانة فرز فوقها قبعة تخرّج، وتذكرة واحدة تدخل الخانة الصحيحة",
+    },
     image: {
       src: "/images/university-platform.webp",
       alt: "الصفحة الرئيسية للمنصة الجامعية الموحدة وفيها مداخل للطلبة والموظفين",

@@ -20,6 +20,9 @@ export const heroStack = [
   "Claude API", "OpenAI API", "Tailwind CSS", "Docker", "RabbitMQ", "PHPUnit", "REST APIs",
 ];
 
+/** Keeps the product's name on one line. */
+export const unbroken = (text: string) => text.replace("HealthyLife AI", "HealthyLife\u00a0AI");
+
 /** HealthyLife AI has its own domain, with a page per language. */
 export const healthyLifeUrl = (lang: Lang) => `https://healthylifecoach.app/${lang}`;
 
@@ -47,17 +50,16 @@ export const projectLinks = {
   microservices: "https://github.com/abd-alaziz-almufti/Expense-Management-SpringBoot",
 };
 
-/**
- * The words on the site, in both languages. The assistant reads all of it as well, so a few
- * facts here (project details, service scope) appear in its answers and not on the home page.
- */
+/** The words on the site, in both languages. The assistant answers from them as well. */
 const en = {
   name: "Abdalaziz Almufti",
   nav: {
     items: [
+      { name: "About", href: "#about" },
       { name: "Work", href: "#work" },
       { name: "Services", href: "#services" },
-      { name: "About", href: "#about" },
+      { name: "Experience", href: "#experience" },
+      { name: "Skills", href: "#skills" },
       { name: "Contact", href: "#contact" },
     ],
     cv: "Download CV",
@@ -65,25 +67,57 @@ const en = {
     skip: "Skip to content",
     menu: "Menu",
     closeMenu: "Close",
-    switchTo: { href: "/ar", label: "العربية", short: "ع", lang: "ar", title: "النسخة العربية" },
+    switchTo: { href: "/ar", label: "العربية", lang: "ar", title: "النسخة العربية" },
   },
   hero: {
-    lead: "Abdalaziz Almufti",
-    sub: "I build the backend behind your product.",
-    intro: "Laravel backend developer in Gaza. I design secure APIs and multi-tenant SaaS, and I founded HealthyLife AI. Open to remote roles and freelance work.",
-    seeWork: "See my work",
-    ctaPrimary: "Email me",
+    badge: "Available for backend roles and freelance backend builds",
+    title: "I build the backend behind your product.",
+    titleAccent: "backend",
+    introBefore: "I'm Abdalaziz Almufti, a Laravel backend developer in Gaza with hands-on front-end experience in Next.js. I design secure APIs, multi-tenant SaaS and AI features, and I founded and lead ",
+    introAfter: ", an Arabic-first platform for nutrition specialists that is live today.",
+    ctaPrimary: "Email me to scope your backend",
     ctaSubject: "Backend project",
-    photoAlt: "Abdalaziz Almufti",
+    seeWork: "See my work",
+    photoAlt: "Portrait of Abdalaziz Almufti",
+    liveChip: "Live in production",
+    stats: [
+      { value: "4", label: "Live products" },
+      { value: "1,500+", label: "Automated tests" },
+      { value: "3", label: "Anthropic certifications", href: "#certifications" },
+    ],
+  },
+  about: {
+    title: "About me",
+    text: "I care about building systems that are not only functional, but maintainable, scalable and reliable. In practice, that comes down to three habits.",
+    principles: [
+      { title: "Safe by default", text: "Each customer's data is isolated in one place, so a new feature can't leak it by accident." },
+      { title: "Designed to fail well", text: "I plan for the bad answer and the API outage, and test those paths, not only the happy one." },
+      { title: "Handed over, not hidden", text: "Tests, docs and a clean repository, so your team can own the code the day I leave." },
+    ],
+    facts: [
+      { label: "Now", value: "Founder & Tech Lead, HealthyLife AI" },
+      { label: "Degree", value: "B.Sc. in Software Development, Islamic University of Gaza" },
+      { label: "Open to", value: "Remote backend roles, full-time included, and freelance projects" },
+      { label: "Based in", value: "Gaza, Palestine", clock: true },
+    ],
   },
   work: {
-    title: "Work",
-    heading: "Work",
+    title: "Selected work",
+    note: "Products I built and shipped, starting with the one I run day to day.",
+    legend: "In every picture, the apricot piece is the backend at work behind it.",
+    roleLabel: "My role",
+    highlightLabel: "Key achievement",
+    techLabel: "Technologies",
+    readCase: "Read the case study",
     alsoOnGitHub: "Also on GitHub",
     shotAlt: (title: string) => `Screenshot of ${title}`,
   },
   healthyLife: {
-    summary: "The platform I founded for nutrition specialists and their patients, live today.",
+    visit: "Visit the platform",
+    problemLabel: "The problem",
+    builtLabel: "What I built",
+    outcomeLabel: "Outcome",
+    ownershipLabel: "My part",
     text: "An Arabic-first SaaS platform for clinical nutrition specialists. They manage patients, design meal plans from a library of local dishes, and get alerted between visits when a patient starts to slip.",
     problem: "Four practicing nutritionists I interviewed named the same two time sinks: designing plans by hand and following up every patient daily. HealthyLife AI was built around both.",
     built: [
@@ -165,7 +199,6 @@ const en = {
       problem: "Each company needs one place for properties, units, leases, payments, expenses and maintenance, and on a shared platform no company may ever see another's data.",
       built: "A Laravel + Filament backend with REST APIs for a Next.js frontend. A custom CompanyScope filters every query by company, Spatie Permission and Filament Shield cover five roles, and renters get a Next.js portal with Stripe checkout and queued notifications.",
       outcome: "A live demo, with PHPUnit tests for lease balances and unit availability.",
-      image: "/images/real-estate-saas.webp",
       role: "Backend developer",
       highlight: "Company isolation written once and applied to twelve models",
       tech: ["Laravel", "Filament", "Next.js", "MySQL"],
@@ -183,7 +216,6 @@ const en = {
       problem: "AI advice is easy to demo and hard to trust: answers can come back malformed, and the API can fail or hit its rate limits.",
       built: "An AiExpenseAdvisor service sends each user's totals to OpenAI and asks for strict JSON, then cleans and parses the answer before the app uses it. Rate limits and API errors end in a clear message, not a broken page. All financial data is scoped to the signed-in user.",
       outcome: "A live demo with a monthly analysis in Arabic and an AI budget plan you can compare with your own.",
-      image: "/images/ai-expense-manager.webp",
       role: "Backend developer",
       highlight: "AI answers requested as strict JSON and checked before use",
       tech: ["Laravel", "Livewire", "Filament", "OpenAI API"],
@@ -200,7 +232,6 @@ const en = {
       problem: "Student services and enquiries at the university needed one place, with every request routed to the right staff.",
       built: "A relational database, a Filament admin portal for users, roles, colleges, courses and tickets, and a Blade + Livewire 3 student interface. Tickets are routed with chat-style replies and notifications, and profile changes go through a maker–checker approval flow.",
       outcome: "A live demo on Render, with eager loading and caching for speed, and feature tests for authentication and access control.",
-      image: "/images/university-platform.webp",
       role: "Developer, graduation project",
       highlight: "Maker–checker approval flow and ticket routing between staff",
       tech: ["Laravel", "Livewire", "Filament", "PostgreSQL"],
@@ -223,8 +254,7 @@ const en = {
     },
   ],
   services: {
-    title: "Services",
-    heading: "Services",
+    title: "How I can help",
     note: "Backend-first, and I can ship the Next.js dashboard when it's part of the same system.",
     items: [
       {
@@ -271,28 +301,25 @@ const en = {
     timeline: "Typical timeline: a focused backend of 8 to 12 endpoints takes about 4 days. Larger builds get a quote once we've scoped them together.",
     cta: "Hire me on BrightGaza",
   },
-  about: {
-    title: "About",
-    heading: "About",
-    textBefore: "I'm a Laravel backend developer in Gaza with hands-on front-end experience in Next.js. I design secure APIs, multi-tenant SaaS and AI features, and I founded and lead ",
-    textAfter: ", an Arabic-first platform for nutrition specialists that is live today.",
-    numbers: [
-      { value: "4", label: "Live products" },
-      { value: "1,500+", label: "Automated tests" },
-      { value: "3", label: "Anthropic certifications", href: "#certifications" },
-    ],
-  },
   experience: {
     title: "Experience and education",
+    blurb: "A little over two years from trainee to running a product in production, with a software degree finished along the way.",
+    numbers: [
+      { value: "6", label: "Products and systems built" },
+      { value: "4", label: "Live demos you can open today" },
+      { value: "3", label: "Developers on the team I lead" },
+    ],
     items: [
       {
         period: "Jul 2026 – now",
+        current: true,
         role: "Founder & Tech Lead",
         org: "HealthyLife AI",
         text: "Founded the product and lead its team. Own the architecture, database, backend, web dashboard and production.",
       },
       {
         period: "Nov 2026 – now",
+        current: true,
         role: "Programming track, CodeMap Accelerator 2026",
         org: "Taqat",
         text: "Selected through a competitive interview to keep scaling HealthyLife AI inside Taqat's accelerator.",
@@ -319,6 +346,7 @@ const en = {
   },
   skills: {
     title: "Skills",
+    note: "What I work with every day",
     groups: [
       { group: "Backend", items: ["Laravel", "PHP", "REST APIs", "Livewire", "Filament", "Queues & events", "Java & Spring Boot"] },
       { group: "Architecture", items: ["Multi-tenant isolation", "Role-based access (RBAC)", "Maker–checker approvals", "API contracts", "Event-driven design"] },
@@ -332,10 +360,10 @@ const en = {
   },
   contact: {
     title: "Need a backend developer for your product?",
-    text: "Tell me what you're building. I'm open to remote backend roles, full-time included, and to freelance projects.",
+    text: "If you want a backend built for production from day one, with multi-tenant isolation, role-based permissions, automated tests and AI where it actually helps, I can own it end to end. I'm also open to full-time remote backend roles.",
     copy: "Copy email",
     copied: "Copied",
-    timeLabel: "Local time in Gaza",
+    top: "Back to top",
   },
   assistant: {
     open: "Ask my assistant",
@@ -374,9 +402,11 @@ const ar: Content = {
   name: "عبدالعزيز المفتي",
   nav: {
     items: [
+      { name: "عني", href: "#about" },
       { name: "الأعمال", href: "#work" },
       { name: "الخدمات", href: "#services" },
-      { name: "عني", href: "#about" },
+      { name: "الخبرة", href: "#experience" },
+      { name: "المهارات", href: "#skills" },
       { name: "تواصل", href: "#contact" },
     ],
     cv: "تحميل السيرة الذاتية",
@@ -384,25 +414,57 @@ const ar: Content = {
     skip: "انتقل إلى المحتوى",
     menu: "القائمة",
     closeMenu: "إغلاق",
-    switchTo: { href: "/", label: "English", short: "EN", lang: "en", title: "English version" },
+    switchTo: { href: "/", label: "English", lang: "en", title: "English version" },
   },
   hero: {
-    lead: "أبني الـ Backend الذي يقوم عليه منتجك.",
-    sub: "عبدالعزيز المفتي، مطوّر Backend من غزة",
-    intro: "أصمّم واجهات API آمنة وأنظمة SaaS متعددة المستأجرين بـ Laravel، وأسّست HealthyLife AI. متاح للعمل عن بُعد وللمشاريع المستقلة.",
-    seeWork: "شاهد أعمالي",
-    ctaPrimary: "راسلني",
+    badge: "متاح لوظائف Backend ولمشاريع Backend المستقلة",
+    title: "أبني الـ Backend الذي يقوم عليه منتجك.",
+    titleAccent: "Backend",
+    introBefore: "أنا عبدالعزيز المفتي، مطوّر Backend بـ Laravel من غزة ولديّ خبرة عملية في الواجهات الأمامية بـ Next.js. أصمّم واجهات API آمنة وأنظمة SaaS متعددة المستأجرين وميزات ذكاء اصطناعي، وأسّست وأقود ",
+    introAfter: "، منصة عربية لأخصائيي التغذية وهي تعمل اليوم لدى مستخدميها.",
+    ctaPrimary: "راسلني لنحدّد نطاق مشروعك",
     ctaSubject: "مشروع Backend",
-    photoAlt: "عبدالعزيز المفتي",
+    seeWork: "شاهد أعمالي",
+    photoAlt: "صورة شخصية لعبدالعزيز المفتي",
+    liveChip: "تعمل الآن",
+    stats: [
+      { value: "4", label: "منتجات تعمل الآن" },
+      { value: "1,500+", label: "اختبار آلي" },
+      { value: "3", label: "شهادات من Anthropic", href: "#certifications" },
+    ],
+  },
+  about: {
+    title: "نبذة عني",
+    text: "يهمّني أن أبني أنظمة لا تعمل فقط، بل يسهل صيانتها وتوسيعها ويُعتمد عليها. وعمليًا يتلخّص ذلك في ثلاث عادات.",
+    principles: [
+      { title: "آمن افتراضيًا", text: "بيانات كل عميل معزولة في مكان واحد، فلا تسرّبها ميزة جديدة بالخطأ." },
+      { title: "مصمَّم ليفشل بأمان", text: "أحسب حساب الإجابة الخاطئة وانقطاع الـ API، وأختبر هذه المسارات لا المسار السعيد وحده." },
+      { title: "تسليم لا احتكار", text: "اختبارات وتوثيق ومستودع نظيف، ليملك فريقك الكود يوم أغادر." },
+    ],
+    facts: [
+      { label: "حاليًا", value: "المؤسس والقائد التقني، HealthyLife AI" },
+      { label: "الشهادة", value: "بكالوريوس تطوير البرمجيات، الجامعة الإسلامية بغزة" },
+      { label: "متاح لـ", value: "وظائف Backend عن بُعد، ومنها الدوام الكامل، ومشاريع مستقلة" },
+      { label: "الموقع", value: "غزة، فلسطين", clock: true },
+    ],
   },
   work: {
-    title: "الأعمال",
-    heading: "الأعمـال",
+    title: "أعمال مختارة",
+    note: "منتجات بنيتها وأطلقتها، بدءًا بالمنتج الذي أديره يوميًا.",
+    legend: "في كل صورة، القطعة المشمشية هي الـ Backend الذي يعمل خلفها.",
+    roleLabel: "دوري",
+    highlightLabel: "أبرز إنجاز",
+    techLabel: "التقنيات",
+    readCase: "اقرأ دراسة الحالة",
     alsoOnGitHub: "وعلى GitHub أيضًا",
     shotAlt: (title: string) => `لقطة شاشة من ${title}`,
   },
   healthyLife: {
-    summary: "المنصة التي أسّستها لأخصائيي التغذية ومرضاهم، وهي تعمل اليوم.",
+    visit: "زيارة المنصة",
+    problemLabel: "المشكلة",
+    builtLabel: "ما بنيته",
+    outcomeLabel: "النتيجة",
+    ownershipLabel: "دوري",
     text: "منصة SaaS عربية لأخصائيي التغذية العلاجية. يديرون مرضاهم، ويصمّمون الخطط الغذائية من مكتبة أطباق محلية، وتصلهم تنبيهات بين الزيارات عندما يبدأ التزام المريض بالتراجع.",
     problem: "قابلت أربعة أخصائيي تغذية يمارسون المهنة، فذكروا جميعًا نفس مصدرَي إهدار الوقت: تصميم الخطط يدويًا، ومتابعة كل مريض يوميًا. بُنيت HealthyLife AI حول الأمرين.",
     built: [
@@ -484,7 +546,6 @@ const ar: Content = {
       problem: "تحتاج كل شركة مكانًا واحدًا للعقارات والوحدات والعقود والدفعات والمصاريف والصيانة، وعلى منصة مشتركة يجب ألا ترى أي شركة بيانات غيرها أبدًا.",
       built: "Backend بـ Laravel و Filament مع REST APIs لواجهة Next.js. يفلتر CompanyScope مخصص كل استعلام حسب الشركة، وتغطي Spatie Permission و Filament Shield خمسة أدوار، وللمستأجرين بوابة Next.js فيها دفع عبر Stripe وإشعارات تعمل في الخلفية.",
       outcome: "عرض حي، واختبارات PHPUnit لأرصدة العقود وتوفّر الوحدات.",
-      image: "/images/real-estate-saas.webp",
       role: "مطوّر Backend",
       highlight: "عزل بيانات الشركات مكتوب مرة واحدة ومطبّق على اثني عشر model",
       tech: ["Laravel", "Filament", "Next.js", "MySQL"],
@@ -502,7 +563,6 @@ const ar: Content = {
       problem: "نصائح الذكاء الاصطناعي سهلة العرض وصعبة الثقة: قد تصل الإجابة بصيغة خاطئة، وقد يفشل الـ API أو يصل إلى حد الطلبات.",
       built: "خدمة AiExpenseAdvisor ترسل مجاميع كل مستخدم إلى OpenAI وتطلب JSON صارمًا، ثم تنظّف الإجابة وتحلّلها قبل أن يستخدمها التطبيق. وتنتهي أخطاء الـ API وحد الطلبات برسالة واضحة لا بصفحة معطّلة. وكل البيانات المالية محصورة بالمستخدم المسجّل.",
       outcome: "عرض حي فيه تحليل شهري بالعربية وخطة ميزانية بالذكاء الاصطناعي تقارنها بميزانيتك.",
-      image: "/images/ai-expense-manager.webp",
       role: "مطوّر Backend",
       highlight: "إجابات الذكاء الاصطناعي تُطلب بصيغة JSON صارمة وتُفحص قبل استخدامها",
       tech: ["Laravel", "Livewire", "Filament", "OpenAI API"],
@@ -519,7 +579,6 @@ const ar: Content = {
       problem: "احتاجت خدمات الطلبة واستفساراتهم في الجامعة مكانًا واحدًا، مع توجيه كل طلب إلى الموظف المناسب.",
       built: "قاعدة بيانات علائقية، وبوابة إدارة بـ Filament للمستخدمين والأدوار والكليات والمساقات والتذاكر، وواجهة طلاب بـ Blade و Livewire 3. تُوجَّه التذاكر مع ردود بأسلوب المحادثة وإشعارات، وتمر تعديلات الملف الشخصي بمسار موافقة maker–checker.",
       outcome: "عرض حي على Render، مع eager loading و caching للسرعة، واختبارات feature للمصادقة والتحكم بالوصول.",
-      image: "/images/university-platform.webp",
       role: "مطوّر، مشروع التخرج",
       highlight: "مسار موافقة maker–checker وتوجيه التذاكر بين الموظفين",
       tech: ["Laravel", "Livewire", "Filament", "PostgreSQL"],
@@ -542,8 +601,7 @@ const ar: Content = {
     },
   ],
   services: {
-    title: "الخدمات",
-    heading: "الخدمـات",
+    title: "كيف أساعدك",
     note: "الـ Backend أولًا، ويمكنني تسليم لوحة Next.js حين تكون جزءًا من النظام نفسه.",
     items: [
       {
@@ -590,28 +648,25 @@ const ar: Content = {
     timeline: "المدة المعتادة: Backend مركّز من 8 إلى 12 endpoint يستغرق نحو 4 أيام، والمشاريع الأكبر أقدّم لها عرض سعر بعد أن نحدّد نطاقها معًا.",
     cta: "اطلب الخدمة عبر BrightGaza",
   },
-  about: {
-    title: "عني",
-    heading: "عنـي",
-    textBefore: "أنا مطوّر Backend بـ Laravel من غزة، ولديّ خبرة عملية في الواجهات الأمامية بـ Next.js. أصمّم واجهات API آمنة وأنظمة SaaS متعددة المستأجرين وميزات ذكاء اصطناعي، وأسّست وأقود ",
-    textAfter: "، منصة عربية لأخصائيي التغذية وهي تعمل اليوم لدى مستخدميها.",
-    numbers: [
-      { value: "4", label: "منتجات تعمل الآن" },
-      { value: "1,500+", label: "اختبار آلي" },
-      { value: "3", label: "شهادات من Anthropic", href: "#certifications" },
-    ],
-  },
   experience: {
     title: "الخبرات والتعليم",
+    blurb: "أكثر من سنتين بقليل، من متدرّب إلى إدارة منتج يعمل في بيئة الإنتاج، مع إنهاء شهادة البرمجيات في الطريق.",
+    numbers: [
+      { value: "6", label: "منتجات وأنظمة بنيتها" },
+      { value: "4", label: "عروض حيّة يمكنك فتحها اليوم" },
+      { value: "3", label: "مطورين في الفريق الذي أقوده" },
+    ],
     items: [
       {
         period: "يوليو 2026 – الآن",
+        current: true,
         role: "المؤسس والقائد التقني",
         org: "HealthyLife AI",
         text: "أسّست المنتج وأقود فريقه. مسؤول عن المعمارية وقاعدة البيانات والـ Backend ولوحة الويب وبيئة الإنتاج.",
       },
       {
         period: "نوفمبر 2026 – الآن",
+        current: true,
         role: "المسار البرمجي، مسرّعة CodeMap 2026",
         org: "طاقات",
         text: "اختِرت بعد مقابلة تنافسية لمواصلة تطوير HealthyLife AI داخل مسرّعة طاقات.",
@@ -638,6 +693,7 @@ const ar: Content = {
   },
   skills: {
     title: "المهارات",
+    note: "ما أعمل به كل يوم",
     groups: [
       { group: "الواجهة الخلفية", items: ["Laravel", "PHP", "REST APIs", "Livewire", "Filament", "Queues و Events", "Java & Spring Boot"] },
       { group: "المعمارية", items: ["عزل بيانات multi-tenant", "صلاحيات حسب الأدوار (RBAC)", "موافقات maker–checker", "عقود الـ API", "تصميم event-driven"] },
@@ -651,10 +707,10 @@ const ar: Content = {
   },
   contact: {
     title: "تحتاج مطوّر Backend لمنتجك؟",
-    text: "احكِ لي ماذا تبني. متاح لوظائف Backend عن بُعد، ومنها الدوام الكامل، وللمشاريع المستقلة.",
+    text: "إذا أردت Backend مبنيًا للإنتاج من اليوم الأول، بعزل بيانات بين العملاء وصلاحيات حسب الأدوار واختبارات آلية وذكاء اصطناعي حيث يفيد فعلًا، فأنا أتولاه من البداية إلى النهاية. ومتاح أيضًا لوظائف Backend بدوام كامل عن بُعد.",
     copy: "انسخ الإيميل",
     copied: "تم النسخ",
-    timeLabel: "الوقت الآن في غزة",
+    top: "إلى الأعلى",
   },
   assistant: {
     open: "اسأل مساعدي",

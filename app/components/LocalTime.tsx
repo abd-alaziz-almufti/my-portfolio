@@ -19,7 +19,7 @@ function read(locale: string) {
 }
 
 /** The time where I work, so a remote client knows when to expect an answer. */
-export default function LocalTime({ label, lang }: { label: string; lang: "en" | "ar" }) {
+export default function LocalTime({ lang }: { lang: "en" | "ar" }) {
   // Latin digits in Arabic too, to match the rest of the page.
   const locale = lang === "ar" ? "ar-u-nu-latn" : "en-US";
   // Empty on the server: the time only exists in the visitor's browser.
@@ -30,13 +30,9 @@ export default function LocalTime({ label, lang }: { label: string; lang: "en" |
   );
   const [time, offset] = value.split("|");
 
-  return (
-    <p className="min-h-6">
-      {time && (
-        <>
-          {label}: {time} <span dir="ltr">({offset})</span>
-        </>
-      )}
-    </p>
-  );
+  return time ? (
+    <span className="clock">
+      {time} <span dir="ltr">({offset})</span>
+    </span>
+  ) : null;
 }

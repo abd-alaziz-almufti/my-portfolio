@@ -1,25 +1,15 @@
 import localFont from "next/font/local";
 
 /**
- * Readex Pro draws Arabic and Latin as one family, so both languages speak in one voice.
- * One variable file per script. SIL Open Font License, see fonts/OFL.txt.
+ * Almufti Sans is Mona Sans cut down to what this site uses; Alexandria draws the Arabic.
+ * Each file answers for its own script, so both can stand in one line. See fonts/OFL.txt.
  */
-const arabic = localFont({
-  src: "./fonts/readex-pro-arabic.woff2",
-  weight: "160 700",
-  variable: "--font-arabic",
-  // no Arial fallback here: it would answer for the Latin letters too
-  adjustFontFallback: false,
-  declarations: [
-    { prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC" },
-  ],
-});
-
 const latin = localFont({
-  src: "./fonts/readex-pro-latin.woff2",
-  weight: "160 700",
+  src: "./fonts/almufti-sans-latin.woff2",
+  weight: "400 800",
   variable: "--font-latin",
   declarations: [
+    { prop: "font-stretch", value: "100% 115%" },
     {
       prop: "unicode-range",
       value:
@@ -28,4 +18,15 @@ const latin = localFont({
   ],
 });
 
-export const fontVariables = `${arabic.variable} ${latin.variable}`;
+const arabic = localFont({
+  src: "./fonts/alexandria-arabic.woff2",
+  weight: "300 700",
+  variable: "--font-arabic",
+  // no Arial fallback here: it would answer for the Latin letters too
+  adjustFontFallback: false,
+  declarations: [
+    { prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC" },
+  ],
+});
+
+export const fontVariables = `${latin.variable} ${arabic.variable}`;

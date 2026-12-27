@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MessageCircle, SendHorizontal, X } from "lucide-react";
 import type { Content, Lang } from "../content";
-import { Mark } from "./Lettering";
+import Logo from "./Logo";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -92,13 +92,13 @@ export default function AssistantWidget({ lang, t }: { lang: Lang; t: Content["a
           id="site-assistant"
           role="dialog"
           aria-label={t.title}
-          className="assistant-panel fixed bottom-24 end-4 z-50 flex w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden bg-shirt text-room shadow-2xl sm:end-6"
+          className="assistant-panel fixed bottom-24 end-4 z-50 flex w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl bg-mist shadow-2xl sm:end-6"
         >
-          <header className="flex items-center gap-4 bg-room px-5 py-4 text-shirt">
-            <Mark />
+          <div className="flex items-center gap-3.5 bg-deep px-5 py-4 text-on-deep">
+            <Logo />
             <div className="min-w-0">
-              <p className="font-medium leading-tight">{t.title}</p>
-              <p className="text-xs text-[#a9abb4]">{t.subtitle}</p>
+              <p className="strong leading-tight">{t.title}</p>
+              <p className="mt-0.5 text-[0.8125rem] leading-tight text-muted-deep">{t.subtitle}</p>
             </div>
             <button
               type="button"
@@ -107,11 +107,11 @@ export default function AssistantWidget({ lang, t }: { lang: Lang; t: Content["a
                 toggleRef.current?.focus();
               }}
               aria-label={t.close}
-              className="ms-auto grid h-10 w-10 cursor-pointer place-items-center text-[#d3d4da] transition-colors hover:text-shirt"
+              className="-me-1 ms-auto grid h-10 w-10 cursor-pointer place-items-center rounded-xl transition-colors hover:bg-raised"
             >
               <X aria-hidden="true" size={18} />
             </button>
-          </header>
+          </div>
 
           <div
             ref={listRef}
@@ -128,7 +128,7 @@ export default function AssistantWidget({ lang, t }: { lang: Lang; t: Content["a
                     key={s}
                     type="button"
                     onClick={() => ask(s)}
-                    className="cursor-pointer border border-line px-3 py-1.5 text-start text-[13px] transition-colors hover:border-room"
+                    className="cursor-pointer rounded-full bg-paper px-3.5 py-1.5 text-start text-sm ring-1 ring-line transition-colors hover:bg-card hover:ring-ink"
                   >
                     {s}
                   </button>
@@ -154,10 +154,10 @@ export default function AssistantWidget({ lang, t }: { lang: Lang; t: Content["a
               </p>
             )}
 
-            {notice && <p className="border-s-4 border-glint bg-white px-4 py-3 text-sm">{notice}</p>}
+            {notice && <p className="rounded-xl bg-apricot px-4 py-3 text-sm">{notice}</p>}
 
             {answered && !busy && (
-              <a href="#contact" onClick={() => setOpen(false)} className="inline-link self-start text-sm">
+              <a href="#contact" onClick={() => setOpen(false)} className="link self-start text-sm">
                 {t.contactCta}
               </a>
             )}
@@ -178,13 +178,13 @@ export default function AssistantWidget({ lang, t }: { lang: Lang; t: Content["a
               maxLength={600}
               dir="auto"
               aria-label={t.placeholder}
-              className="min-w-0 flex-1 border border-line bg-white px-4 py-2.5 text-base placeholder:text-muted focus:border-room focus:outline-none sm:text-sm"
+              className="min-w-0 flex-1 rounded-xl border border-line bg-card px-4 py-2.5 text-base placeholder:text-muted focus:border-ink focus:outline-none sm:text-[0.9375rem]"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
               aria-label={t.send}
-              className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center bg-room text-shirt transition-opacity disabled:cursor-default disabled:opacity-40"
+              className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl bg-ink text-on-deep transition-opacity disabled:cursor-default disabled:opacity-40"
             >
               <SendHorizontal aria-hidden="true" size={18} className="rtl:-scale-x-100" />
             </button>
@@ -200,12 +200,12 @@ export default function AssistantWidget({ lang, t }: { lang: Lang; t: Content["a
         aria-expanded={open}
         aria-controls="site-assistant"
         aria-label={open ? t.close : t.open}
-        className={`assistant-toggle fixed bottom-5 end-4 z-50 flex h-12 cursor-pointer items-center gap-2.5 bg-room px-4 text-shirt shadow-lg ring-1 ring-white/15 transition-[opacity,visibility,translate,background-color] duration-300 hover:bg-wall sm:end-6 ${
+        className={`assistant-toggle fixed bottom-5 end-4 z-50 flex h-12 cursor-pointer items-center gap-2.5 rounded-full bg-raised px-4 text-on-deep shadow-lg ring-1 ring-white/20 transition-[opacity,visibility,translate,background-color] duration-300 hover:bg-edge sm:end-6 ${
           open || pastHero ? "visible opacity-100" : "invisible translate-y-3 opacity-0"
         }`}
       >
         {open ? <X aria-hidden="true" size={19} /> : <MessageCircle aria-hidden="true" size={19} />}
-        <span className="hidden text-[0.9375rem] sm:inline">{open ? t.close : t.open}</span>
+        <span className="hidden text-[0.9375rem] font-semibold sm:inline">{open ? t.close : t.open}</span>
       </button>
     </>
   );

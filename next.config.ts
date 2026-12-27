@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { SITE_URL } from "./app/content";
 
 const nextConfig: NextConfig = {
+  // a project's cover travels from its card to the top of its page
+  experimental: { viewTransition: true },
   async redirects() {
     return [
       {
