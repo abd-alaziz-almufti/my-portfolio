@@ -1,15 +1,18 @@
 import { content, EMAIL, links, healthyLifeUrl, heroStack, type Lang } from "../content";
 import { caseStudies } from "../case-studies";
+import { services, servicesPage } from "../services";
 
 /**
- * Everything the site assistant is allowed to know comes from content.ts, so its answers
- * stay in sync with the page. This file runs on the server only (imported by the API route).
+ * Everything the site assistant is allowed to know comes from content.ts, case-studies.ts and
+ * services.ts, so its answers stay in sync with the pages. This file runs on the server only
+ * (imported by the API route).
  */
 
 // UI strings and asset paths that say nothing about Abdalaziz's work.
 const SKIP_KEYS = new Set([
-  "nav", "assistant", "casePage", "image", "href", "slug", "ctaSubject", "ctaPrimary", "seeWork",
-  "titleAccent", "liveChip", "legend", "readCase", "visit", "verify", "copy", "copied", "top",
+  "nav", "assistant", "casePage", "servicePage", "notFound", "image", "href", "slug", "ctaSubject", "ctaPrimary",
+  "seeWork", "details", "all", "profiles", "titleAccent", "liveChip", "legend", "readCase", "visit", "verify",
+  "copy", "copied", "top",
 ]);
 
 function flatten(value: unknown, path: string, out: string[]) {
@@ -49,6 +52,18 @@ export function knowledgeFor(lang: Lang): string {
       lines.push(`caseStudy.${study.shortTitle}.${section.heading}: ${text}`);
     }
   }
+  for (const service of services[lang]) {
+    const { facts, includes, extras = [], faq } = service;
+    const text = [
+      service.lead,
+      facts.map((fact) => `${fact.label}: ${fact.value}`).join(". "),
+      `${content[lang].servicePage.includes}: ${includes.join("; ")}`,
+      extras.length ? `${content[lang].servicePage.extras}: ${extras.join("; ")}` : "",
+      ...faq.map((item) => `${item.question} ${item.answer}`),
+    ];
+    lines.push(`service.${service.shortTitle}: ${text.filter(Boolean).join(" ")}`);
+  }
+  for (const item of servicesPage[lang].faq) lines.push(`faq.${item.question} ${item.answer}`);
   lines.push(`contact.email: ${EMAIL}`);
   lines.push(`links.linkedin: ${links.linkedin}`);
   lines.push(`links.github: ${links.github}`);
@@ -106,10 +121,7 @@ const FAQS: Faq[] = [
   },
   {
     keys: ["service", "offer", "help", "خدمات", "خدمه", "تقدم", "تساعد"],
-    answer: (lang) => {
-      const t = content[lang].services;
-      return [t.title, ...t.items.map((i) => `- ${i.title}: ${i.text}`)].join("\n");
-    },
+    answer: (lang) => services[lang].map((service) => `- ${service.shortTitle}: ${service.summary}`).join("\n"),
   },
   {
     keys: ["project", "work", "portfolio", "مشاريع", "مشروع", "اعمال", "أعمال"],

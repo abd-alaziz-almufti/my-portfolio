@@ -2,8 +2,12 @@ import type { NextConfig } from "next";
 import { SITE_URL } from "./app/content";
 
 const nextConfig: NextConfig = {
-  // a project's cover travels from its card to the top of its page
-  experimental: { viewTransition: true },
+  experimental: {
+    // a project's cover travels from its card to the top of its page
+    viewTransition: true,
+    // English and Arabic have a root layout each, so the 404 page needs a document of its own
+    globalNotFound: true,
+  },
   async redirects() {
     return [
       {

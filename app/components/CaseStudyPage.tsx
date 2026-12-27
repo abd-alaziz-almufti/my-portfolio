@@ -1,19 +1,19 @@
-import Link from "next/link";
 import { ViewTransition } from "react";
-import { ArrowRight } from "lucide-react";
 import Architecture from "./Architecture";
 import AssistantWidget from "./AssistantWidget";
-import CodeBlock from "./CodeBlock";
 import Contact, { Footer } from "./Contact";
 import Cover from "./Cover";
+import Crumbs from "./Crumbs";
 import External from "./External";
 import Motion from "./Motion";
 import Navbar from "./Navbar";
 import OnThisPage from "./OnThisPage";
 import ProductShowcase, { Screen } from "./ProductShowcase";
+import ProjectCards from "./ProjectCards";
+import Section from "./Section";
 import { casePath, caseStudies, type CaseStudy } from "../case-studies";
 import { content, unbroken, type Lang } from "../content";
-import { caseStructuredData } from "../lib/seo";
+import { caseStructuredData, jsonLd } from "../lib/seo";
 
 /** The page behind each featured project: what it is, how it was built and why that way. */
 export default function CaseStudyPage({ lang, study }: { lang: Lang; study: CaseStudy }) {
@@ -25,10 +25,7 @@ export default function CaseStudyPage({ lang, study }: { lang: Lang; study: Case
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStructuredData(lang, study)).replace(/</g, "\\u003c") }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(caseStructuredData(lang, study)) }} />
       <Motion />
       <Navbar
         name={t.name}
@@ -44,19 +41,14 @@ export default function CaseStudyPage({ lang, study }: { lang: Lang; study: Case
               <div className="wrap">
                 <div className="case-top">
                   <div>
-                    <nav aria-label={t.casePage.breadcrumb}>
-                      <ol className="crumbs">
-                        <li>
-                          <Link href={home}>{t.casePage.home}</Link>
-                        </li>
-                        <li aria-hidden="true">/</li>
-                        <li>
-                          <Link href={`${home}#work`}>{t.work.title}</Link>
-                        </li>
-                        <li aria-hidden="true">/</li>
-                        <li aria-current="page">{study.shortTitle}</li>
-                      </ol>
-                    </nav>
+                    <Crumbs
+                      label={t.casePage.breadcrumb}
+                      trail={[
+                        { name: t.casePage.home, href: home },
+                        { name: t.work.title, href: `${home}#work` },
+                      ]}
+                      here={study.shortTitle}
+                    />
                     <h1 className="case-title">{unbroken(study.title)}</h1>
                     <p className="lead muted mt-5 max-w-[36em]">{study.lead}</p>
                     <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -105,29 +97,9 @@ export default function CaseStudyPage({ lang, study }: { lang: Lang; study: Case
 
                 <div className="space-y-16 md:space-y-20">
                   {study.sections.map((section, i) => (
-                    <section key={section.id} aria-labelledby={section.id}>
-                      <h2 id={section.id} className="case-h2">
-                        {section.heading}
-                      </h2>
-                      <Paragraphs items={section.body} />
-                      {section.points && (
-                        <dl className="mt-7 grid max-w-[52rem] gap-3">
-                          {section.points.map((point) => (
-                            <div key={point.lead} className="point">
-                              <dt className="h4">{point.lead}</dt>
-                              <dd className="muted mt-1.5">{point.text}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                      )}
-                      {section.code && (
-                        <div className="mt-8 max-w-[52rem]">
-                          <CodeBlock {...section.code} />
-                        </div>
-                      )}
-                      <Paragraphs items={section.after} />
+                    <Section key={section.id} section={section}>
                       {isHealthyLife && i === 0 && <Architecture text={t.healthyLife.architecture} />}
-                    </section>
+                    </Section>
                   ))}
                 </div>
               </div>
@@ -139,29 +111,12 @@ export default function CaseStudyPage({ lang, study }: { lang: Lang; study: Case
               <h2 id="more-projects" className="case-h2 mb-8">
                 {t.casePage.more}
               </h2>
-              <ul className="cards cards-3" data-reveal>
-                {others.map((other) => {
-                  const path = casePath(lang, other.slug);
-                  return (
-                    <li key={other.slug}>
-                      <article className="card card-lift project h-full">
-                        <Cover
-                          study={other}
-                          href={path}
-                          travels={false}
-                          sizes="(min-width: 82rem) 26rem, (min-width: 56rem) 32vw, 94vw"
-                        />
-                        <div className="project-body !flex-row items-center justify-between gap-4 !py-5">
-                          <h3 className="h4">
-                            <Link href={path}>{other.shortTitle}</Link>
-                          </h3>
-                          <ArrowRight aria-hidden="true" size={20} strokeWidth={2.4} className="arrow-on" />
-                        </div>
-                      </article>
-                    </li>
-                  );
-                })}
-              </ul>
+              <ProjectCards
+                lang={lang}
+                studies={others}
+                className="cards-3"
+                sizes="(min-width: 82rem) 26rem, (min-width: 56rem) 32vw, 94vw"
+              />
             </div>
           </section>
 
@@ -172,12 +127,4 @@ export default function CaseStudyPage({ lang, study }: { lang: Lang; study: Case
       <AssistantWidget lang={lang} t={t.assistant} />
     </>
   );
-}
-
-function Paragraphs({ items }: { items?: string[] }) {
-  return items?.map((text) => (
-    <p key={text} className="mt-5 max-w-[40em] text-[1.125rem]">
-      {text}
-    </p>
-  ));
 }

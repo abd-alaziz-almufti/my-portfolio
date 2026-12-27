@@ -13,6 +13,7 @@ export type CaseSection = {
   points?: { lead: string; text: string }[];
   code?: { file: string; text: string };
   after?: string[];
+  link?: { label: string; url: string };
 };
 
 export type CaseStudy = {

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import External from "./External";
 import SectionHead from "./SectionHead";
-import { casePath } from "../case-studies";
+import ServiceLinks from "./ServiceLinks";
 import { content, links, EMAIL, type Lang } from "../content";
+import { servicePath, services } from "../services";
 
 const PICTURES = ["/images/services/api.webp", "/images/services/saas.webp", "/images/services/ai.webp"];
 
@@ -12,6 +13,7 @@ const PICTURES = ["/images/services/api.webp", "/images/services/saas.webp", "/i
 export default function Services({ lang }: { lang: Lang }) {
   const t = content[lang].services;
   const { ctaPrimary, ctaSubject } = content[lang].hero;
+  const more = services[lang].filter((service) => !t.items.some((item) => item.slug === service.slug));
 
   return (
     <section className="sheet sheet-mist" aria-labelledby="services">
@@ -20,7 +22,7 @@ export default function Services({ lang }: { lang: Lang }) {
         <ul className="cards cards-3" data-reveal>
           {t.items.map((item, i) => (
             <li key={item.title}>
-              <Link href={casePath(lang, item.slug)} className="card card-lift service h-full">
+              <Link href={servicePath(lang, item.slug)} className="card card-lift service h-full">
                 <Image src={PICTURES[i]} alt="" width={480} height={480} sizes="9rem" className="service-icon" />
                 <h3 className="h3">{item.title}</h3>
                 <p className="muted mt-3">{item.text}</p>
@@ -29,14 +31,18 @@ export default function Services({ lang }: { lang: Lang }) {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
-                <span className="more mt-auto border-t border-line pt-4">
-                  {item.proof}
+                <span className="muted small mt-auto mb-4">{item.proof}</span>
+                <span className="more border-t border-line pt-4">
+                  {t.details}
                   <ArrowRight aria-hidden="true" size={18} strokeWidth={2.4} className="arrow-on" />
                 </span>
               </Link>
             </li>
           ))}
         </ul>
+
+        <h3 className="h3 mt-[clamp(2.5rem,4.5vw,4rem)] mb-5">{t.moreTitle}</h3>
+        <ServiceLinks lang={lang} items={more} />
 
         <div className="card card-deep process">
           <h3 className="h3">{t.processTitle}</h3>
