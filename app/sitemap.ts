@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { casePath, caseStudies } from "./case-studies";
+import { casePath, casePictures, caseStudies } from "./case-studies";
 import { HOME_UPDATED, SITE_URL, type Lang } from "./content";
 import { LANGUAGE_PATHS } from "./lib/seo";
 import { servicePath, services, servicesPage } from "./services";
@@ -25,8 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services.en.flatMap(({ slug, updated }) =>
       page({ en: servicePath("en", slug), ar: servicePath("ar", slug) }, updated),
     ),
-    ...caseStudies.en.flatMap(({ slug, updated, cover, image }) =>
-      page({ en: casePath("en", slug), ar: casePath("ar", slug) }, updated, [cover.src, image.src]),
+    ...caseStudies.en.flatMap((study) =>
+      page({ en: casePath("en", study.slug), ar: casePath("ar", study.slug) }, study.updated, casePictures(study)),
     ),
   ];
 }

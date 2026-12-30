@@ -1,4 +1,5 @@
 import { projectLinks, healthyLifeUrl, links, type Lang } from "./content";
+import { pictures } from "./pictures";
 
 /**
  * One page per featured project: /work/<slug> and /ar/work/<slug>.
@@ -6,10 +7,15 @@ import { projectLinks, healthyLifeUrl, links, type Lang } from "./content";
  * so keep it that way when editing: describe what the code does today.
  */
 
+/** The colour and the tiny copy stand in while the picture loads. */
+export type Picture = { src: string; color: string; blur: string; alt: string };
+
 export type CaseSection = {
   id: string;
   heading: string;
   body?: string[];
+  /** Pictures under the opening words, each with a line that ties it to them. */
+  pictures?: (Picture & { caption: string })[];
   points?: { lead: string; text: string }[];
   code?: { file: string; text: string };
   after?: string[];
@@ -28,38 +34,16 @@ export type CaseStudy = {
   lead: string;
   facts: { label: string; value: string }[];
   links: { label: string; url: string }[];
-  /** The illustration that stands for the project. */
-  cover: { src: string; color: string; blur: string; alt: string };
-  /** A real screen of the product. */
-  image: { src: string; alt: string };
+  /** The picture that stands for the project. */
+  cover: Picture & { paper: string };
+  /** Real screens of the product, shown one at a time. */
+  screens: Screen[];
   sections: CaseSection[];
 };
 
-export const PUBLISHED = "2026-12-23";
+export type Screen = Picture & { id: string; tab: string; caption: string; focus: number };
 
-/** Pictures in /public/images/covers. The colour and the tiny copy stand in while one loads. */
-const covers = {
-  healthyLife: {
-    src: "/images/covers/healthylife-ai.webp",
-    color: "#83c397",
-    blur: "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoSAAwAPslSoksnpKMhsAgA8BkJbACdMoADYVhQdzjcSMgKGgAA/fy2m33G/DzsJU2R21k7qmkrKGNmw1Zv68M2clc5usi1AKrsIlsrUQy19mAdDxP3JnfnKdZPdeIlrC4vds+Gf/4WfA6rUtsQb74/jgAAAA==",
-  },
-  realEstate: {
-    src: "/images/covers/real-estate-saas.webp",
-    color: "#c25f41",
-    blur: "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoSAAwAPslUo0unpKMhsAgA8BkJagCdAA8Dpq7BmWgAAPuVE4MbN4zNqoN/HhcBhsWO9JHE8XY41xc3k9UevHdH6JyJvqB0E5kHKFBoKlGxb7EeKWLCXofOawYKcwAA",
-  },
-  expense: {
-    src: "/images/covers/ai-expense-manager.webp",
-    color: "#8b79cc",
-    blur: "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoSAAwAPslSoksnpKMhsAgA8BkJbACdMoR3AA+Rwj1lSwgAzcOs4TTvpsnVyl4K59hgJ9rNHnHQhY9nKJnlU1cpvVS+tL2JA7bkeN849F6LBJNhvz4But99Xjsjynj4I0M8GIrwAAA=",
-  },
-  university: {
-    src: "/images/covers/university-platform.webp",
-    color: "#6899cc",
-    blur: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBACdASoSAAwAPslSoksnpKMhsAgA8BkJbACdMoRwACaujwmpF2vPyQAA4fR9CEtub3r1fwuCq5lQaAyhRcjl5xKMo/zMs/A91chTAK/wAL5y7yT3QtuKzKgFFudrA9mf4EqSAJBxfXp6PWe9SEaugAA=",
-  },
-};
+export const PUBLISHED = "2026-12-23";
 
 /* ---------- Code excerpts, shared by both languages ---------- */
 
@@ -127,7 +111,7 @@ return collect($plan)
 const en: CaseStudy[] = [
   {
     slug: "healthylife-ai",
-    updated: "2026-12-26",
+    updated: "2026-12-30",
     metaTitle: "HealthyLife AI case study: a multi-tenant Laravel SaaS",
     metaDescription:
       "How I built HealthyLife AI, an Arabic platform for nutrition clinics: patient data isolation in Laravel, AI output checked by code, and tests on every change.",
@@ -146,13 +130,32 @@ const en: CaseStudy[] = [
       { label: "Dashboard code", url: links.healthyLifeFrontend },
     ],
     cover: {
-      ...covers.healthyLife,
-      alt: "A breakfast tray laid out like a dashboard: the plate sits inside its calorie ring, next to three nutrient gauges and an alert bell",
+      ...pictures.healthyLife.cover,
+      alt: "A sunlit breakfast table: a laptop open on a patient's meal plan, the same breakfast on a plate beside it, and an apricot note on the laptop that reads nutritionist_id",
     },
-    image: {
-      src: "/images/hl-dashboard.webp",
-      alt: "HealthyLife AI clinic dashboard in Arabic, showing patient counts and patients who stopped logging meals",
-    },
+    screens: [
+      {
+        id: "dashboard",
+        tab: "Clinic dashboard",
+        caption: "Each specialist starts the day with the patients who need attention and the alerts they haven't read.",
+        ...pictures.healthyLife.dashboard,
+        alt: "HealthyLife AI clinic dashboard in Arabic: the day's appointments, three requests from patients, and nine patients of whom four stopped logging meals",
+      },
+      {
+        id: "meal-plan",
+        tab: "Meal plan builder",
+        caption: "Plans are built meal by meal from local dishes, with alternatives, and the calories and macros update with every change.",
+        ...pictures.healthyLife.mealPlan,
+        alt: "HealthyLife AI meal plan builder in Arabic: breakfast items with an alternative for each, and a daily summary showing 1539 of 1827 calories",
+      },
+      {
+        id: "alerts",
+        tab: "Adherence alerts",
+        caption: "The system flags patients who stopped logging or went over their targets, and celebrates progress, before the next visit.",
+        ...pictures.healthyLife.alerts,
+        alt: "HealthyLife AI alerts page in Arabic: a new request from a patient, check-in answers that need attention, a patient who lost two kilograms and one who has not logged a meal for three days",
+      },
+    ],
     sections: [
       {
         id: "problem",
@@ -160,12 +163,26 @@ const en: CaseStudy[] = [
         body: [
           "Before writing code I interviewed four practicing nutritionists. All four lost time in the same two places: designing meal plans by hand, and following up with every patient every day. The product is built around those two jobs.",
         ],
+        pictures: [
+          {
+            ...pictures.healthyLife.phone,
+            caption: "The patient opens the plan on a phone, and it is made of food from their own kitchen.",
+            alt: "A phone with a patient's meal plan beside the breakfast it describes: eggs, hummus, labneh, bread and vegetables",
+          },
+        ],
       },
       {
         id: "data-isolation",
         heading: "Keeping each clinic's patients separate",
         body: [
           "Every nutritionist works in the same database, so one missing filter could show a patient's file to the wrong clinic. I put that rule in one place: a global scope on the model adds the nutritionist's id to every query, and new records get that id automatically.",
+        ],
+        pictures: [
+          {
+            ...pictures.healthyLife.note,
+            caption: "The rule behind every screen. Not your patient? The answer is 404.",
+            alt: "An apricot sticky note on a laptop, written by hand: nutritionist_id, not your patient, 404",
+          },
         ],
         code: { file: "app/Models/Scopes/NutritionistScope.php", text: nutritionistScope },
         after: [
@@ -224,7 +241,7 @@ const en: CaseStudy[] = [
   },
   {
     slug: "real-estate-saas",
-    updated: "2026-12-26",
+    updated: "2026-12-30",
     metaTitle: "Multi-tenant real estate SaaS in Laravel: case study",
     metaDescription:
       "How a partner and I built a real estate SaaS with Laravel, Filament and Next.js: company data isolation, a renter portal, Stripe checkout and SQL reports.",
@@ -242,13 +259,32 @@ const en: CaseStudy[] = [
       { label: "Frontend code", url: projectLinks.realEstate.frontend },
     ],
     cover: {
-      ...covers.realEstate,
-      alt: "Three buildings, each inside its own locked glass case, all standing on one shared base",
+      ...pictures.realEstate.cover,
+      alt: "A rental site open on a tablet that stands on an architect's floor plan, beside a white model of three buildings. The keys on the plan carry one tag per company, and an apricot tag that reads company_id",
     },
-    image: {
-      src: "/images/real-estate-saas.webp",
-      alt: "Home page of the real estate platform, with a search by location, price and bedrooms",
-    },
+    screens: [
+      {
+        id: "rental-site",
+        tab: "Rental site",
+        caption: "Renters browse the available units of every company, filter them, and apply for the one they want.",
+        ...pictures.realEstate.rentalSite,
+        alt: "Listing page of the rental site, with a photo, the monthly rent, the bedrooms and the area of each unit",
+      },
+      {
+        id: "report",
+        tab: "Financial report",
+        caption: "Revenue, expenses, profit and occupancy, added up in the database and ready to download as a PDF.",
+        ...pictures.realEstate.report,
+        alt: "Financial report in the admin panel: revenue, expenses, net profit, pending revenue, occupancy of 75%, and a chart by month",
+      },
+      {
+        id: "units",
+        tab: "Units",
+        caption: "A company's staff see that company's units and nobody else's.",
+        ...pictures.realEstate.units,
+        alt: "Table of a company's units in the admin panel, with the building, the rent and whether each unit is occupied",
+      },
+    ],
     sections: [
       {
         id: "problem",
@@ -262,6 +298,13 @@ const en: CaseStudy[] = [
         heading: "Isolation that nobody has to remember",
         body: [
           "I wrote a global scope and a small trait for it. Any model that uses the trait is filtered by the signed-in user's company, and new records get their company id automatically. Twelve models use it today, from properties and leases to expenses.",
+        ],
+        pictures: [
+          {
+            ...pictures.realEstate.keys,
+            caption: "Every company has its own key. In the database it is called company_id.",
+            alt: "Three keys on one ring over a floor plan, with a tag for each company and an apricot tag that reads company_id",
+          },
         ],
         code: { file: "app/Models/Scopes/CompanyScope.php (shortened)", text: companyScope },
         after: [
@@ -281,6 +324,13 @@ const en: CaseStudy[] = [
         body: [
           "The financial report shows revenue, expenses, profit and pending payments, filtered by property and date, next to occupancy. The totals come from SQL aggregates instead of loading every record into PHP, and the report exports to PDF.",
         ],
+        pictures: [
+          {
+            ...pictures.realEstate.office,
+            caption: "The same buildings from the company's desk: what came in, what went out, and what is still empty.",
+            alt: "The admin dashboard on a laptop, on top of the floor plan, next to the white model of the buildings",
+          },
+        ],
       },
       {
         id: "roles",
@@ -294,7 +344,7 @@ const en: CaseStudy[] = [
   },
   {
     slug: "ai-expense-manager",
-    updated: "2026-12-26",
+    updated: "2026-12-30",
     metaTitle: "AI expense manager with Laravel and OpenAI: case study",
     metaDescription:
       "How I connected a Laravel and Filament expense manager to the OpenAI API: a monthly analysis in Arabic, a budget plan returned as JSON, and errors handled safely.",
@@ -311,13 +361,32 @@ const en: CaseStudy[] = [
       { label: "Code", url: projectLinks.expense.code },
     ],
     cover: {
-      ...covers.expense,
-      alt: "Stacks of coins on a receipt, held between two curly braces, with an AI sparkle above them",
+      ...pictures.expense.cover,
+      alt: "A phone showing the month's spending by category, among crumpled receipts and a few coins. An apricot note beside it holds the budget as JSON, with a tick after every amount",
     },
-    image: {
-      src: "/images/ai-expense-manager.webp",
-      alt: "Expense manager dashboard with monthly income, spending and a chart of expenses by category",
-    },
+    screens: [
+      {
+        id: "categories",
+        tab: "Categories",
+        caption: "Every category with its budget, what was spent this month, and what is left.",
+        ...pictures.expense.categories,
+        alt: "Categories page of the expense manager: seven categories, each with its budget, this month's spending and what remains. Groceries are $34.50 over and eating out is $36 over",
+      },
+      {
+        id: "analysis",
+        tab: "Monthly analysis",
+        caption: "A short report on the month in Arabic, with three ways to save.",
+        ...pictures.expense.analysis,
+        alt: "The AI adviser window in Arabic: a summary of the month, the two categories that went over budget, and three tips",
+      },
+      {
+        id: "budget",
+        tab: "Budget plan",
+        caption: "The current budget beside the suggested one. Nothing changes until the user applies it.",
+        ...pictures.expense.budget,
+        alt: "The AI budget window: every category with its current amount, the suggested amount and the difference",
+      },
+    ],
     sections: [
       {
         id: "problem",
@@ -329,6 +398,18 @@ const en: CaseStudy[] = [
       {
         id: "two-answers",
         heading: "Two requests, two kinds of answer",
+        pictures: [
+          {
+            ...pictures.expense.advice,
+            caption: "The analysis is written for a person to read.",
+            alt: "A phone standing on a desk with the AI adviser's report in Arabic, behind three receipts",
+          },
+          {
+            ...pictures.expense.note,
+            caption: "The plan is only names and numbers, checked before the app uses it.",
+            alt: "An apricot note with a budget written by hand as JSON, and a red tick after each amount",
+          },
+        ],
         points: [
           {
             lead: "Monthly analysis, for a person to read",
@@ -367,7 +448,7 @@ const en: CaseStudy[] = [
   },
   {
     slug: "university-platform",
-    updated: "2026-12-26",
+    updated: "2026-12-30",
     metaTitle: "University ticketing platform in Laravel: case study",
     metaDescription:
       "My graduation project at the Islamic University of Gaza: a Laravel, Livewire and Filament platform that routes each student request to the right staff member.",
@@ -384,13 +465,32 @@ const en: CaseStudy[] = [
       { label: "Code", url: projectLinks.university.code },
     ],
     cover: {
-      ...covers.university,
-      alt: "A sorting cabinet with a graduation cap on top, and one ticket entering the right slot",
+      ...pictures.university.cover,
+      alt: "A student's desk: the university portal open on a laptop, lecture notes, a graduation cap on a stack of books, and an apricot request slip stamped as received",
     },
-    image: {
-      src: "/images/university-platform.webp",
-      alt: "Home page of the Unified University Platform in Arabic, with entry points for students and staff",
-    },
+    screens: [
+      {
+        id: "portal",
+        tab: "Student portal",
+        caption: "Everything a student can ask for starts from one page.",
+        ...pictures.university.portal,
+        alt: "Home page of the student portal in Arabic, with entries for academic services, enquiries, advising and contacting a department",
+      },
+      {
+        id: "requests",
+        tab: "Student requests",
+        caption: "Each request shows where it went and whether it is still open.",
+        ...pictures.university.requests,
+        alt: "A student's requests in Arabic, each with its number, the department it was sent to, its status and its dates",
+      },
+      {
+        id: "tickets",
+        tab: "Staff panel",
+        caption: "Staff see the tickets they are allowed to handle, with the priority, the category and who is on it.",
+        ...pictures.university.tickets,
+        alt: "Tickets table in the staff panel in Arabic, with status, priority, category, student and assignee",
+      },
+    ],
     sections: [
       {
         id: "problem",
@@ -405,6 +505,13 @@ const en: CaseStudy[] = [
         body: [
           "A ticket can be addressed to a course instructor, the dean, the admission office or an academic supervisor. The platform works out who holds that role, in the right department where it matters, and notifies them. Replies work like a chat, and the student is told when the ticket is resolved or closed.",
         ],
+        pictures: [
+          {
+            ...pictures.university.slip,
+            caption: "On paper, someone has to carry the request. Here the platform finds who should get it.",
+            alt: "An apricot request slip with the course instructor ticked and a stamp that says it reached them, beside a rubber stamp",
+          },
+        ],
       },
       {
         id: "approvals",
@@ -418,6 +525,13 @@ const en: CaseStudy[] = [
         heading: "Seven staff roles, one admin panel",
         body: [
           "Administrators, support agents, content managers, academic supervisors, deans, instructors and admission officers share one Filament panel, and policies decide what each of them can open. Students have their own interface, built with Livewire.",
+        ],
+        pictures: [
+          {
+            ...pictures.university.staff,
+            caption: "The other side of the desk: requests arrive in one list instead of a pile.",
+            alt: "The staff panel on a laptop, beside a pile of apricot request slips, a rubber stamp and an ink pad",
+          },
         ],
       },
       {
@@ -460,13 +574,32 @@ const ar: CaseStudy[] = [
       { label: "كود لوحة التحكم", url: links.healthyLifeFrontend },
     ],
     cover: {
-      ...covers.healthyLife,
-      alt: "صينية فطور مرتّبة كلوحة تحكم: الطبق داخل حلقة السعرات، وإلى جانبه ثلاثة مؤشرات للعناصر الغذائية وجرس تنبيه",
+      ...pictures.healthyLife.cover,
+      alt: "طاولة فطور مشمسة: حاسوب مفتوح على خطة غذائية لمريض، وبجانبه الفطور نفسه في طبق، وعلى الحاسوب ورقة مشمشية كُتب عليها nutritionist_id",
     },
-    image: {
-      src: "/images/hl-dashboard.webp",
-      alt: "لوحة العيادة في HealthyLife AI تعرض أعداد المرضى ومن توقفوا عن تسجيل وجباتهم",
-    },
+    screens: [
+      {
+        id: "dashboard",
+        tab: "لوحة العيادة",
+        caption: "يبدأ كل أخصائي يومه بالمرضى الذين يحتاجون متابعة والتنبيهات التي لم يقرأها بعد.",
+        ...pictures.healthyLife.dashboard,
+        alt: "لوحة العيادة في HealthyLife AI: مواعيد اليوم، وثلاثة طلبات من المرضى، وتسعة مرضى توقّف أربعة منهم عن تسجيل وجباتهم",
+      },
+      {
+        id: "meal-plan",
+        tab: "منشئ الخطط الغذائية",
+        caption: "تُبنى الخطط وجبةً وجبة من أطباق محلية مع بدائل، وتتحدّث السعرات والعناصر الغذائية مع كل تعديل.",
+        ...pictures.healthyLife.mealPlan,
+        alt: "منشئ الخطط الغذائية في HealthyLife AI: أصناف الفطور وبديل لكل صنف، وملخص يومي يظهر 1539 من 1827 سعرة",
+      },
+      {
+        id: "alerts",
+        tab: "تنبيهات الالتزام",
+        caption: "يرصد النظام المرضى الذين توقفوا عن التسجيل أو تجاوزوا أهدافهم، ويحتفي بالتقدّم، قبل الزيارة التالية.",
+        ...pictures.healthyLife.alerts,
+        alt: "صفحة التنبيهات في HealthyLife AI: طلب جديد من مريض، وإجابات استبيان تحتاج انتباهًا، ومريض خسر كيلوغرامين، ومريضة لم تسجّل وجبة منذ ثلاثة أيام",
+      },
+    ],
     sections: [
       {
         id: "problem",
@@ -474,12 +607,26 @@ const ar: CaseStudy[] = [
         body: [
           "قبل كتابة الكود قابلت أربعة أخصائيي تغذية يمارسون المهنة. كلهم يضيع وقتهم في المكانين نفسيهما: تصميم الخطط يدويًا، ومتابعة كل مريض يوميًا. بُني المنتج حول هاتين المهمتين.",
         ],
+        pictures: [
+          {
+            ...pictures.healthyLife.phone,
+            caption: "يفتح المريض خطته على هاتفه، فيجدها من أكل بيته.",
+            alt: "هاتف عليه خطة غذائية لمريض، وبجانبه الفطور المكتوب فيها: بيض وحمص ولبنة وخبز وخضار",
+          },
+        ],
       },
       {
         id: "data-isolation",
         heading: "مرضى كل عيادة معزولون عن غيرها",
         body: [
           "يعمل كل الأخصائيين على قاعدة بيانات واحدة، فنسيان فلتر واحد قد يُظهر ملف مريض لعيادة أخرى. لذلك وضعت القاعدة في مكان واحد: global scope على الـ model يضيف رقم الأخصائي إلى كل استعلام، وكل سجل جديد يأخذ هذا الرقم تلقائيًا.",
+        ],
+        pictures: [
+          {
+            ...pictures.healthyLife.note,
+            caption: "القاعدة خلف كل شاشة. ليس مريضك؟ الجواب 404.",
+            alt: "ورقة لاصقة مشمشية على حاسوب، مكتوب عليها بخط اليد: nutritionist_id، مريض مش إلك؟ 404",
+          },
         ],
         code: { file: "app/Models/Scopes/NutritionistScope.php", text: nutritionistScope },
         after: [
@@ -555,13 +702,32 @@ const ar: CaseStudy[] = [
       { label: "كود الواجهة", url: projectLinks.realEstate.frontend },
     ],
     cover: {
-      ...covers.realEstate,
-      alt: "ثلاثة مبانٍ، كل مبنى داخل صندوق زجاجي مقفل خاص به، وكلها فوق قاعدة واحدة مشتركة",
+      ...pictures.realEstate.cover,
+      alt: "موقع تأجير مفتوح على جهاز لوحي فوق مخطط معماري، وبجانبه مجسّم أبيض لثلاثة مبانٍ. على المفاتيح بطاقة لكل شركة، وبطاقة مشمشية كُتب عليها company_id",
     },
-    image: {
-      src: "/images/real-estate-saas.webp",
-      alt: "الصفحة الرئيسية لمنصة العقارات وفيها بحث حسب الموقع والسعر وعدد الغرف",
-    },
+    screens: [
+      {
+        id: "rental-site",
+        tab: "موقع التأجير",
+        caption: "يتصفّح المستأجر الوحدات الشاغرة لدى كل الشركات، ويصفّيها، ثم يقدّم طلبًا على ما يناسبه.",
+        ...pictures.realEstate.rentalSite,
+        alt: "صفحة الوحدات في موقع التأجير، ولكل وحدة صورتها وإيجارها الشهري وعدد غرفها ومساحتها",
+      },
+      {
+        id: "report",
+        tab: "التقرير المالي",
+        caption: "الإيرادات والمصاريف والربح ونسبة الإشغال، مجموعة في قاعدة البيانات وجاهزة للتنزيل كملف PDF.",
+        ...pictures.realEstate.report,
+        alt: "التقرير المالي في لوحة الإدارة: الإيرادات والمصاريف وصافي الربح والمبالغ المعلّقة، ونسبة إشغال 75%، ورسم شهري",
+      },
+      {
+        id: "units",
+        tab: "الوحدات",
+        caption: "يرى موظفو كل شركة وحدات شركتهم وحدها.",
+        ...pictures.realEstate.units,
+        alt: "جدول وحدات الشركة في لوحة الإدارة، وفيه المبنى والإيجار وحالة كل وحدة",
+      },
+    ],
     sections: [
       {
         id: "problem",
@@ -575,6 +741,13 @@ const ar: CaseStudy[] = [
         heading: "عزل لا يعتمد على ذاكرة المبرمج",
         body: [
           "كتبت لهذه المهمة global scope و trait صغيرًا. أي model يستخدم الـ trait تُفلتر بياناته حسب شركة المستخدم المسجّل، وكل سجل جديد يأخذ رقم الشركة تلقائيًا. يستخدمه اليوم اثنا عشر model، من العقارات والعقود إلى المصاريف.",
+        ],
+        pictures: [
+          {
+            ...pictures.realEstate.keys,
+            caption: "لكل شركة مفتاحها، واسمه في قاعدة البيانات company_id.",
+            alt: "ثلاثة مفاتيح في حلقة واحدة فوق مخطط شقق، ولكل شركة بطاقة، وبطاقة مشمشية كُتب عليها company_id",
+          },
         ],
         code: { file: "app/Models/Scopes/CompanyScope.php (مختصر)", text: companyScope },
         after: [
@@ -593,6 +766,13 @@ const ar: CaseStudy[] = [
         heading: "تقارير تُحسب داخل قاعدة البيانات",
         body: [
           "يعرض التقرير المالي الإيرادات والمصاريف والربح والدفعات المعلّقة، مع فلترة حسب العقار والتاريخ، وإلى جانبها نسبة الإشغال. تُحسب المجاميع بـ SQL بدل تحميل كل السجلات في PHP، ويمكن تصدير التقرير PDF.",
+        ],
+        pictures: [
+          {
+            ...pictures.realEstate.office,
+            caption: "المباني نفسها من مكتب الشركة: ما دخل، وما صُرف، وما بقي شاغرًا.",
+            alt: "لوحة الإدارة على حاسوب فوق مخطط الشقق، وبجانبه المجسّم الأبيض للمباني",
+          },
         ],
       },
       {
@@ -623,13 +803,32 @@ const ar: CaseStudy[] = [
       { label: "الكود", url: projectLinks.expense.code },
     ],
     cover: {
-      ...covers.expense,
-      alt: "أكوام نقود فوق فاتورة بين قوسين معقوفين، وفوقها نجمة الذكاء الاصطناعي",
+      ...pictures.expense.cover,
+      alt: "هاتف يعرض مصاريف الشهر حسب الفئة بين إيصالات مجعّدة وبعض النقود، وبجانبه ورقة مشمشية كُتبت عليها الميزانية بصيغة JSON مع علامة صح بعد كل مبلغ",
     },
-    image: {
-      src: "/images/ai-expense-manager.webp",
-      alt: "لوحة مدير المصاريف تعرض الدخل والمصروف الشهري ورسمًا للمصاريف حسب الفئة",
-    },
+    screens: [
+      {
+        id: "categories",
+        tab: "الفئات",
+        caption: "كل فئة مع ميزانيتها، وما صُرف منها هذا الشهر، وما بقي.",
+        ...pictures.expense.categories,
+        alt: "صفحة الفئات في مدير المصاريف: سبع فئات، ولكل فئة ميزانيتها ومصروف هذا الشهر والباقي. البقالة تجاوزت ميزانيتها بـ 34.50 دولارًا، والمطاعم بـ 36",
+      },
+      {
+        id: "analysis",
+        tab: "تحليل الشهر",
+        caption: "تقرير قصير عن الشهر بالعربية، وفيه ثلاث نصائح للتوفير.",
+        ...pictures.expense.analysis,
+        alt: "نافذة المستشار الذكي: ملخص الشهر، والفئتان اللتان تجاوزتا الميزانية، وثلاث نصائح",
+      },
+      {
+        id: "budget",
+        tab: "خطة الميزانية",
+        caption: "الميزانية الحالية بجانب المقترحة، ولا يتغيّر شيء حتى يطبّقها المستخدم.",
+        ...pictures.expense.budget,
+        alt: "نافذة الميزانية المقترحة: كل فئة ومبلغها الحالي والمبلغ المقترح والفرق بينهما",
+      },
+    ],
     sections: [
       {
         id: "problem",
@@ -641,6 +840,18 @@ const ar: CaseStudy[] = [
       {
         id: "two-answers",
         heading: "طلبان، ونوعان من الإجابة",
+        pictures: [
+          {
+            ...pictures.expense.advice,
+            caption: "التحليل مكتوب ليقرأه إنسان.",
+            alt: "هاتف واقف على مكتب وعليه تقرير المستشار الذكي بالعربية، وأمامه ثلاثة إيصالات",
+          },
+          {
+            ...pictures.expense.note,
+            caption: "أما الخطة فأسماء وأرقام فقط، تُفحص قبل أن يستخدمها التطبيق.",
+            alt: "ورقة مشمشية عليها ميزانية مكتوبة بخط اليد بصيغة JSON، وبعد كل مبلغ علامة صح حمراء",
+          },
+        ],
         points: [
           {
             lead: "تحليل شهري يقرأه إنسان",
@@ -693,13 +904,32 @@ const ar: CaseStudy[] = [
       { label: "الكود", url: projectLinks.university.code },
     ],
     cover: {
-      ...covers.university,
-      alt: "خزانة فرز فوقها قبعة تخرّج، وتذكرة واحدة تدخل الخانة الصحيحة",
+      ...pictures.university.cover,
+      alt: "مكتب طالب: المنصة الجامعية مفتوحة على حاسوب، ودفتر محاضرات، وقبعة تخرّج فوق كتب، وورقة طلب مشمشية عليها ختم الوصول",
     },
-    image: {
-      src: "/images/university-platform.webp",
-      alt: "الصفحة الرئيسية للمنصة الجامعية الموحدة وفيها مداخل للطلبة والموظفين",
-    },
+    screens: [
+      {
+        id: "portal",
+        tab: "بوابة الطالب",
+        caption: "كل ما قد يطلبه الطالب يبدأ من صفحة واحدة.",
+        ...pictures.university.portal,
+        alt: "الصفحة الرئيسية لبوابة الطالب، وفيها الخدمات الأكاديمية والاستفسارات ومركز الإرشاد والتواصل مع الدوائر",
+      },
+      {
+        id: "requests",
+        tab: "طلبات الطالب",
+        caption: "يظهر مع كل طلب إلى أين ذهب، وهل ما زال مفتوحًا.",
+        ...pictures.university.requests,
+        alt: "قائمة طلبات أحد الطلبة، ولكل طلب رقمه والجهة المرسل إليها وحالته وتواريخه",
+      },
+      {
+        id: "tickets",
+        tab: "لوحة الموظفين",
+        caption: "يرى الموظفون التذاكر ضمن صلاحياتهم، ومع كل تذكرة أولويتها وتصنيفها والموظف المسؤول.",
+        ...pictures.university.tickets,
+        alt: "جدول التذاكر في لوحة الموظفين، وفيه الحالة والأولوية والتصنيف واسم الطالب والموظف المعيّن",
+      },
+    ],
     sections: [
       {
         id: "problem",
@@ -711,6 +941,13 @@ const ar: CaseStudy[] = [
         heading: "توجيه التذكرة إلى الشخص المناسب",
         body: [
           "يمكن توجيه التذكرة إلى مدرّس المساق، أو العميد، أو مكتب القبول، أو المشرف الأكاديمي. تحدّد المنصة من يحمل هذا الدور، وفي القسم الصحيح حين يلزم ذلك، ثم ترسل له إشعارًا. الردود بأسلوب المحادثة، ويصل للطالب إشعار عندما تُحل التذكرة أو تُغلق.",
+        ],
+        pictures: [
+          {
+            ...pictures.university.slip,
+            caption: "على الورق يحتاج الطلب من يحمله. هنا تجد المنصة من يستلمه.",
+            alt: "ورقة طلب مشمشية مؤشَّر فيها على مدرّس المادة وعليها ختم الوصول، وبجانبها ختم خشبي",
+          },
         ],
       },
       {
@@ -725,6 +962,13 @@ const ar: CaseStudy[] = [
         heading: "سبعة أدوار للموظفين في لوحة واحدة",
         body: [
           "المدير وموظف الدعم ومدير المحتوى والمشرف الأكاديمي والعميد والمدرّس وموظف القبول يستخدمون لوحة Filament واحدة، وتحدّد الـ policies ما يفتحه كل منهم. وللطلبة واجهة خاصة مبنية بـ Livewire.",
+        ],
+        pictures: [
+          {
+            ...pictures.university.staff,
+            caption: "الجهة الأخرى من المكتب: تصل الطلبات في قائمة واحدة بدل كومة أوراق.",
+            alt: "لوحة الموظفين على حاسوب، وبجانبها كومة من أوراق الطلبات المشمشية وختم خشبي ومحبرة",
+          },
         ],
       },
       {
@@ -756,4 +1000,9 @@ export function getCaseStudy(lang: Lang, slug: string): CaseStudy | undefined {
 /** Path of a case study page, without the host. */
 export function casePath(lang: Lang, slug: string): string {
   return lang === "ar" ? `/ar/work/${slug}` : `/work/${slug}`;
+}
+
+/** Every picture on a case study page, the one that stands for the project first. */
+export function casePictures({ cover, screens, sections }: CaseStudy): string[] {
+  return [cover, ...screens, ...sections.flatMap((section) => section.pictures ?? [])].map(({ src }) => src);
 }

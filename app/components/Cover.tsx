@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ViewTransition } from "react";
+import { ViewTransition, type CSSProperties } from "react";
+import Picture from "./Picture";
 import type { CaseStudy } from "../case-studies";
 
 /**
@@ -22,26 +22,15 @@ export default function Cover({
   /** Leave the picture where it is when the page changes. */
   travels?: boolean;
 }) {
-  const { src, color, blur, alt } = study.cover;
-  const picture = (
-    <Image
-      src={src}
-      alt={href ? "" : alt}
-      width={1680}
-      height={1120}
-      sizes={sizes}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : "auto"}
-      placeholder="blur"
-      blurDataURL={blur}
-    />
-  );
+  const picture = <Picture picture={study.cover} sizes={sizes} silent={!!href} eager={eager} />;
+  // under the pointer the picture comes closer to the apricot paper
+  const style = { backgroundColor: study.cover.color, "--paper-at": study.cover.paper } as CSSProperties;
   const cover = href ? (
-    <Link href={href} className="cover" style={{ backgroundColor: color }} tabIndex={-1} aria-hidden="true">
+    <Link href={href} className="cover" style={style} tabIndex={-1} aria-hidden="true">
       {picture}
     </Link>
   ) : (
-    <div className="cover" style={{ backgroundColor: color }}>
+    <div className="cover" style={style}>
       {picture}
     </div>
   );

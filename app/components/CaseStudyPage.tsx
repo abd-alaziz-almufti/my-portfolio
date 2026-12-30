@@ -8,7 +8,7 @@ import External from "./External";
 import Motion from "./Motion";
 import Navbar from "./Navbar";
 import OnThisPage from "./OnThisPage";
-import ProductShowcase, { Screen } from "./ProductShowcase";
+import ProductShowcase from "./ProductShowcase";
 import ProjectCards from "./ProjectCards";
 import Section from "./Section";
 import { casePath, caseStudies, type CaseStudy } from "../case-studies";
@@ -80,11 +80,7 @@ export default function CaseStudyPage({ lang, study }: { lang: Lang; study: Case
 
             <div className="screen deep">
               <div className="wrap">
-                {isHealthyLife ? (
-                  <ProductShowcase text={t.healthyLife.showcase} />
-                ) : (
-                  <Screen src={study.image.src} alt={study.image.alt} />
-                )}
+                <ProductShowcase title={t.casePage.screens} screens={study.screens} />
               </div>
             </div>
 

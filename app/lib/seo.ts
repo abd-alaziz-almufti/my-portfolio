@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { content, links, heroStack, EMAIL, HEALTHYLIFE_URL, HOME_UPDATED, SITE_URL, type Lang } from "../content";
-import { casePath, PUBLISHED, type CaseStudy } from "../case-studies";
+import { casePath, casePictures, PUBLISHED, type CaseStudy } from "../case-studies";
 import { servicePath, services, servicesPage, type Service } from "../services";
 
 /**
@@ -280,7 +280,7 @@ export function caseStructuredData(lang: Lang, study: CaseStudy) {
       "@id": `${url}#article`,
       headline: study.title,
       description: study.metaDescription,
-      image: [shareImage(lang, study.slug), study.cover.src, study.image.src].map((src) => SITE_URL + src),
+      image: [shareImage(lang, study.slug), ...casePictures(study)].map((src) => SITE_URL + src),
       datePublished: PUBLISHED,
       dateModified: study.updated,
       inLanguage: lang,

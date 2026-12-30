@@ -1,88 +1,106 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import type { Content } from "../content";
+import { useRef, useState, useSyncExternalStore } from "react";
+import type { Screen } from "../case-studies";
 
-type Showcase = Content["healthyLife"]["showcase"];
+/** From this width the tabs stand in a column beside the window (.tour in globals.css). */
+const WIDE = "(min-width: 64rem)";
+const onWidth = (notify: () => void) => {
+  const wide = window.matchMedia(WIDE);
+  wide.addEventListener("change", notify);
+  return () => wide.removeEventListener("change", notify);
+};
 
-/** A real screen of a product, in a plain window. */
-export function Screen({ src, alt, lazy }: { src: string; alt: string; lazy?: boolean }) {
-  return (
-    <div className="window">
-      <Image
-        src={src}
-        alt={alt}
-        width={1350}
-        height={555}
-        sizes="(min-width: 82rem) 82rem, 92vw"
-        loading={lazy ? "lazy" : "eager"}
-      />
-    </div>
-  );
-}
-
-/** HealthyLife AI's screens, one at a time. */
-export default function ProductShowcase({ text }: { text: Showcase }) {
-  const views = text.views;
+/** The real screens of a product, one at a time in a plain window. */
+export default function ProductShowcase({ title, screens }: { title: string; screens: Screen[] }) {
   const [active, setActive] = useState(0);
+  // the other screens load once someone comes near the tabs
+  const [near, setNear] = useState(false);
+  const column = useSyncExternalStore(
+    onWidth,
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const select = (index: number) => {
-    const next = (index + views.length) % views.length;
+    const next = (index + screens.length) % screens.length;
     setActive(next);
     tabs.current[next]?.focus();
   };
 
   return (
-    <>
-      <div className="mb-7 flex flex-col gap-x-10 gap-y-5 lg:flex-row lg:items-center lg:justify-between">
+    <div className="tour" onPointerEnter={() => setNear(true)} onFocus={() => setNear(true)}>
+      <div>
+        <h2 id="screens" className="case-h2">
+          {title}
+        </h2>
         <div
           role="tablist"
-          aria-label={text.label}
+          aria-labelledby="screens"
+          aria-orientation={column ? "vertical" : "horizontal"}
           className="tabs"
           onKeyDown={(e) => {
-            const step = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
-            if (e.key === "ArrowRight") select(active + step);
-            if (e.key === "ArrowLeft") select(active - step);
+            const rtl = document.documentElement.dir === "rtl";
+            const [next, back] = column
+              ? ["ArrowDown", "ArrowUp"]
+              : rtl
+                ? ["ArrowLeft", "ArrowRight"]
+                : ["ArrowRight", "ArrowLeft"];
+            if (e.key !== next && e.key !== back) return;
+            e.preventDefault();
+            select(active + (e.key === next ? 1 : -1));
           }}
         >
-          {views.map((view, i) => (
+          {screens.map((screen, i) => (
             <button
-              key={view.id}
+              key={screen.id}
               ref={(el) => {
                 tabs.current[i] = el;
               }}
               type="button"
               role="tab"
-              id={`tab-${view.id}`}
+              id={`tab-${screen.id}`}
               aria-selected={active === i}
-              aria-controls={`panel-${view.id}`}
+              aria-controls={`panel-${screen.id}`}
               tabIndex={active === i ? 0 : -1}
               onClick={() => setActive(i)}
               className="tab"
             >
-              {view.tab}
+              {screen.tab}
             </button>
           ))}
         </div>
-        <p className="muted max-w-[36em]" aria-live="polite">
-          {views[active].caption}
+        <p className="muted" aria-live="polite">
+          {screens[active].caption}
         </p>
       </div>
 
-      {views.map((view, i) => (
-        <div
-          key={view.id}
-          role="tabpanel"
-          id={`panel-${view.id}`}
-          aria-labelledby={`tab-${view.id}`}
-          hidden={active !== i}
-          className="showcase-panel"
-        >
-          <Screen src={view.image} alt={view.alt} lazy={i > 0} />
-        </div>
-      ))}
-    </>
+      <div className="min-w-0">
+        {screens.map((screen, i) => (
+          <div
+            key={screen.id}
+            role="tabpanel"
+            id={`panel-${screen.id}`}
+            aria-labelledby={`tab-${screen.id}`}
+            hidden={active !== i}
+            className="showcase-panel window"
+          >
+            <Image
+              src={screen.src}
+              alt={screen.alt}
+              width={2160}
+              height={1350}
+              sizes="(min-width: 82rem) 61rem, (min-width: 64rem) 70vw, (min-width: 40rem) 92vw, 184vw"
+              style={{ objectPosition: `${screen.focus}% 0` }}
+              loading={i === 0 || near ? "eager" : "lazy"}
+              placeholder="blur"
+              blurDataURL={screen.blur}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -3,7 +3,7 @@ export type Lang = "en" | "ar";
 export const EMAIL = "abedalmufti@gmail.com";
 export const SITE_URL = "https://abdalaziz-almufti.is-a.dev";
 /** Date the home page's words last changed (YYYY-MM-DD). Feeds the sitemap and structured data. */
-export const HOME_UPDATED = "2026-12-27";
+export const HOME_UPDATED = "2026-12-30";
 export const CV_URL = "/Abdalaziz_Almufti_CV.pdf";
 
 export const links = {
@@ -108,7 +108,7 @@ const en = {
   work: {
     title: "Selected work",
     note: "Products I built and shipped, starting with the one I run day to day.",
-    legend: "In every picture, the apricot piece is the backend at work behind it.",
+    legend: "In every picture, the apricot paper is the backend: the rule at work behind the screen.",
     roleLabel: "My role",
     highlightLabel: "Key achievement",
     techLabel: "Technologies",
@@ -165,32 +165,6 @@ const en = {
         "One users table for every role, with a global scope that enforces each practice's isolation in one place.",
         "Patients propose, specialists approve: changes to goals, medications and allergies wait for the nutritionist.",
         "Kept the scope shippable: dropped the desktop app when the team shrank, and deferred AI suggestions with scientific citations until after launch.",
-      ],
-    },
-    showcase: {
-      label: "HealthyLife AI screens",
-      views: [
-        {
-          id: "dashboard",
-          tab: "Clinic dashboard",
-          caption: "Each specialist starts the day with the patients who need attention and the alerts they haven't read.",
-          image: "/images/hl-dashboard.webp",
-          alt: "HealthyLife AI clinic dashboard in Arabic, showing patient counts, patients who stopped logging meals, and a welcome banner for the nutritionist",
-        },
-        {
-          id: "meal-plan",
-          tab: "Meal plan builder",
-          caption: "Plans are built meal by meal from local dishes, with alternatives, and the calories and macros update with every change.",
-          image: "/images/hl-meal-plan.webp",
-          alt: "HealthyLife AI meal plan builder in Arabic, with breakfast items and their alternatives and a daily nutrition summary ring showing 2011 of 2349 calories",
-        },
-        {
-          id: "alerts",
-          tab: "Adherence alerts",
-          caption: "The system flags patients who stopped logging or went over their targets, and celebrates progress, before the next visit.",
-          image: "/images/hl-alerts.webp",
-          alt: "HealthyLife AI alerts page in Arabic, listing patients who have not logged meals for three days, one who exceeded calorie targets, and one weight-loss achievement",
-        },
       ],
     },
   },
@@ -396,6 +370,7 @@ const en = {
   casePage: {
     home: "Home",
     breadcrumb: "Breadcrumb",
+    screens: "Inside the product",
     onThisPage: "On this page",
     more: "More projects",
     ctaTitle: "Building something similar?",
@@ -477,7 +452,7 @@ const ar: Content = {
   work: {
     title: "أعمال مختارة",
     note: "منتجات بنيتها وأطلقتها، بدءًا بالمنتج الذي أديره يوميًا.",
-    legend: "في كل صورة، القطعة المشمشية هي الـ Backend الذي يعمل خلفها.",
+    legend: "في كل صورة، الورقة المشمشية هي الـ Backend: القاعدة التي تعمل خلف الشاشة.",
     roleLabel: "دوري",
     highlightLabel: "أبرز إنجاز",
     techLabel: "التقنيات",
@@ -534,32 +509,6 @@ const ar: Content = {
         "جدول مستخدمين واحد لكل الأدوار، مع global scope يفرض عزل بيانات كل عيادة في مكان واحد.",
         "المريض يقترح والأخصائي يعتمد: تنتظر تعديلات الأهداف والأدوية والحساسية موافقة الأخصائي.",
         "إبقاء النطاق قابلًا للإطلاق: أوقفت تطبيق سطح المكتب حين تقلّص الفريق، وأجّلت اقتراحات الذكاء الاصطناعي المدعومة بمراجع علمية إلى ما بعد الإطلاق.",
-      ],
-    },
-    showcase: {
-      label: "شاشات HealthyLife AI",
-      views: [
-        {
-          id: "dashboard",
-          tab: "لوحة العيادة",
-          caption: "يبدأ كل أخصائي يومه بالمرضى الذين يحتاجون متابعة والتنبيهات التي لم يقرأها بعد.",
-          image: "/images/hl-dashboard.webp",
-          alt: "لوحة العيادة في HealthyLife AI تعرض أعداد المرضى، والمرضى الذين توقفوا عن تسجيل وجباتهم، وترحيبًا بالأخصائي",
-        },
-        {
-          id: "meal-plan",
-          tab: "منشئ الخطط الغذائية",
-          caption: "تُبنى الخطط وجبةً وجبة من أطباق محلية مع بدائل، وتتحدّث السعرات والعناصر الغذائية مع كل تعديل.",
-          image: "/images/hl-meal-plan.webp",
-          alt: "منشئ الخطط الغذائية في HealthyLife AI يعرض أصناف الفطور وبدائلها وملخصًا يوميًا يظهر 2011 من 2349 سعرة",
-        },
-        {
-          id: "alerts",
-          tab: "تنبيهات الالتزام",
-          caption: "يرصد النظام المرضى الذين توقفوا عن التسجيل أو تجاوزوا أهدافهم، ويحتفي بالتقدّم، قبل الزيارة التالية.",
-          image: "/images/hl-alerts.webp",
-          alt: "صفحة التنبيهات في HealthyLife AI تعرض مرضى لم يسجلوا وجباتهم منذ ثلاثة أيام، ومريضًا تجاوز هدف السعرات، وإنجازًا في خسارة الوزن",
-        },
       ],
     },
   },
@@ -765,6 +714,7 @@ const ar: Content = {
   casePage: {
     home: "الرئيسية",
     breadcrumb: "مسار الصفحة",
+    screens: "من داخل المنتج",
     onThisPage: "في هذه الصفحة",
     more: "مشاريع أخرى",
     ctaTitle: "تبني شيئًا مشابهًا؟",
