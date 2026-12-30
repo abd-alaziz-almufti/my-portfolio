@@ -38,7 +38,7 @@ const certifications = [
 
 export const projectLinks = {
   realEstate: {
-    demo: "https://real-state-frontend-with-nextjs-meo.vercel.app/",
+    demo: "https://qawamix.com/",
     backend: "https://github.com/abd-alaziz-almufti/real-estate-system",
     frontend: "https://github.com/abd-alaziz-almufti/real_state_frontend_with_nextjs",
   },
