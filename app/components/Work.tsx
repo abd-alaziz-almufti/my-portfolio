@@ -95,9 +95,17 @@ export default function Work({ lang }: { lang: Lang }) {
                 <article className="card card-lift project h-full">
                   <Cover study={study} href={path} sizes="(min-width: 82rem) 26rem, (min-width: 56rem) 32vw, 94vw" />
                   <div className="project-body">
-                    <h3 className="h3">
-                      <Link href={path}>{study.shortTitle}</Link>
-                    </h3>
+                    <div className="flex flex-wrap items-center justify-between gap-x-4">
+                      <h3 className="h3">
+                        <Link href={path}>{study.shortTitle}</Link>
+                      </h3>
+                      {project.live && (
+                        <p className="period">
+                          <span className="live" aria-hidden="true" />
+                          {project.live}
+                        </p>
+                      )}
+                    </div>
                     <p className="muted mt-2">{project.summary}</p>
                     <dl className="mt-5 space-y-4">
                       <div className="behind">

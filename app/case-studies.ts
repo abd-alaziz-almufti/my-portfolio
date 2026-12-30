@@ -5,6 +5,8 @@ import { pictures } from "./pictures";
  * One page per featured project: /work/<slug> and /ar/work/<slug>.
  * Every statement here was checked against the project's public repository,
  * so keep it that way when editing: describe what the code does today.
+ * QAWAMIX is the exception: the public repository holds its first version, and what
+ * the live version adds is described the way its own site, qawamix.com, describes it.
  */
 
 /** The colour and the tiny copy stand in while the picture loads. */
@@ -242,47 +244,47 @@ const en: CaseStudy[] = [
   {
     slug: "real-estate-saas",
     updated: "2026-12-30",
-    metaTitle: "Multi-tenant real estate SaaS in Laravel: case study",
+    metaTitle: "QAWAMIX, a real estate SaaS in Laravel: case study",
     metaDescription:
-      "How a partner and I built a real estate SaaS with Laravel, Filament and Next.js: company data isolation, a renter portal, Stripe checkout and SQL reports.",
-    title: "A multi-tenant SaaS for real estate companies",
-    shortTitle: "Real estate SaaS",
-    lead: "Property companies run their units, leases, payments and maintenance on one shared platform, and their renters get a portal of their own. I built it with a partner.",
+      "How a partner and I built QAWAMIX, a real estate SaaS in Laravel and Filament: company data isolation, contracts checked before signing, and SQL reports.",
+    title: "QAWAMIX, one system for real estate companies",
+    shortTitle: "QAWAMIX",
+    lead: "Real estate companies run their projects, units, sales, contracts and payments on one shared platform, in Arabic and English. I built it with a partner.",
     facts: [
       { label: "Role", value: "Backend developer, with a partner" },
-      { label: "Status", value: "Live demo" },
+      { label: "Status", value: "Live at qawamix.com" },
       { label: "Stack", value: "Laravel 12, Filament 3, Next.js 16, MySQL, Stripe" },
     ],
     links: [
-      { label: "Live demo", url: projectLinks.realEstate.demo },
+      { label: "Visit the site", url: projectLinks.realEstate.site },
       { label: "Backend code", url: projectLinks.realEstate.backend },
       { label: "Frontend code", url: projectLinks.realEstate.frontend },
     ],
     cover: {
       ...pictures.realEstate.cover,
-      alt: "A rental site open on a tablet that stands on an architect's floor plan, beside a white model of three buildings. The keys on the plan carry one tag per company, and an apricot tag that reads company_id",
+      alt: "The QAWAMIX sales board on a tablet that stands on an architect's floor plan, beside a white model of three buildings. The keys on the plan carry one tag per company, and an apricot tag that reads company_id",
     },
     screens: [
       {
-        id: "rental-site",
-        tab: "Rental site",
-        caption: "Renters browse the available units of every company, filter them, and apply for the one they want.",
-        ...pictures.realEstate.rentalSite,
-        alt: "Listing page of the rental site, with a photo, the monthly rent, the bedrooms and the area of each unit",
+        id: "sales",
+        tab: "Sales",
+        caption: "Every deal is a card. The team drags it from stage to stage until it is won.",
+        ...pictures.realEstate.salesEn,
+        alt: "Sales board with five stages, from new to won. Two deals wait on cards with their price, one of them already won",
+      },
+      {
+        id: "contracts",
+        tab: "Contracts",
+        caption: "Sale and lease contracts with their status, and a warning while a contract type has no legal text.",
+        ...pictures.realEstate.contractsEn,
+        alt: "Contracts page: a warning that off-plan sales have no legal template yet, above a table of sale and lease contracts marked active, under review or draft",
       },
       {
         id: "report",
-        tab: "Financial report",
-        caption: "Revenue, expenses, profit and occupancy, added up in the database and ready to download as a PDF.",
-        ...pictures.realEstate.report,
-        alt: "Financial report in the admin panel: revenue, expenses, net profit, pending revenue, occupancy of 75%, and a chart by month",
-      },
-      {
-        id: "units",
-        tab: "Units",
-        caption: "A company's staff see that company's units and nobody else's.",
-        ...pictures.realEstate.units,
-        alt: "Table of a company's units in the admin panel, with the building, the rent and whether each unit is occupied",
+        tab: "Reports",
+        caption: "Approved budgets and actual costs, next to how many units are rented, vacant or under repair.",
+        ...pictures.realEstate.reportEn,
+        alt: "Financial report: one approved budget, 10,000 riyals of actual costs, 54.5% occupancy, six rented units, one vacant and one under maintenance",
       },
     ],
     sections: [
@@ -290,14 +292,14 @@ const en: CaseStudy[] = [
         id: "problem",
         heading: "The problem",
         body: [
-          "Each company needs one place for properties, units, leases, payments, expenses and maintenance. They all share one database, and no company may ever see another's data.",
+          "Each company needs one place for projects, units, sales, contracts, payments, expenses and maintenance. They all share one database, and no company may ever see another's data.",
         ],
       },
       {
         id: "data-isolation",
         heading: "Isolation that nobody has to remember",
         body: [
-          "I wrote a global scope and a small trait for it. Any model that uses the trait is filtered by the signed-in user's company, and new records get their company id automatically. Twelve models use it today, from properties and leases to expenses.",
+          "I wrote a global scope and a small trait for it. Any model that uses the trait is filtered by the signed-in user's company, and new records get their company id automatically. In the code on GitHub twelve models use it, from properties and leases to expenses.",
         ],
         pictures: [
           {
@@ -312,23 +314,32 @@ const en: CaseStudy[] = [
         ],
       },
       {
+        id: "contracts",
+        heading: "Mistakes stop before the signature",
+        body: [
+          "A lead moves through the sales stages as a card, and a won deal turns into a sale or lease contract. The contract prints the company's own legal text in Arabic and carries its payment schedule.",
+          "Two rules are checked before anyone signs: a unit with an active sale contract cannot be sold again, and the payments have to add up to the agreed price. The system says what is wrong and how to fix it.",
+        ],
+      },
+      {
         id: "renter-portal",
         heading: "A portal for renters",
         body: [
-          "The renter side is a Next.js app on a Laravel API with Sanctum tokens. Renters see their leases, payments and notifications, and send maintenance requests. They can also apply for a unit: the app opens a Stripe checkout, and once the payment is confirmed the rental request is created.",
+          "The first version also has a renter side, a Next.js app on a Laravel API with Sanctum tokens. Renters see their leases, payments and notifications, and send maintenance requests. They can also apply for a unit: the app opens a Stripe checkout, and once the payment is confirmed the rental request is created.",
         ],
       },
       {
         id: "reports",
         heading: "Reports calculated in the database",
         body: [
-          "The financial report shows revenue, expenses, profit and pending payments, filtered by property and date, next to occupancy. The totals come from SQL aggregates instead of loading every record into PHP, and the report exports to PDF.",
+          "The financial report of the first version shows revenue, expenses, profit and pending payments, filtered by property and date. Its totals come from SQL aggregates instead of loading every record into PHP, and it exports to PDF.",
+          "The live version also measures every project against its approved budget, and its reports work in six currencies.",
         ],
         pictures: [
           {
             ...pictures.realEstate.office,
-            caption: "The same buildings from the company's desk: what came in, what went out, and what is still empty.",
-            alt: "The admin dashboard on a laptop, on top of the floor plan, next to the white model of the buildings",
+            caption: "The same buildings from the company's desk: what was approved, what it cost, and what is still empty.",
+            alt: "The QAWAMIX financial report on a laptop, on top of the floor plan, next to the white model of the buildings",
           },
         ],
       },
@@ -336,8 +347,9 @@ const en: CaseStudy[] = [
         id: "roles",
         heading: "Who built what",
         body: [
-          "My part: the company isolation, the renter API and portal, the lease checkout, the financial report and the agency directory. My partner's part includes the plan subscriptions, the payment schedules and the AI-written unit descriptions.",
+          "The code on GitHub is the first version. My part of it: the company isolation, the renter API and portal, the lease checkout, the financial report and the agency directory. My partner's part includes the plan subscriptions, the payment schedules and the AI-written unit descriptions.",
           "PHPUnit tests cover lease balances, unit availability and the AI descriptions. The AI provider is faked, so they run without a key or a connection.",
+          "The two of us have kept building since, and QAWAMIX now runs on its own domain.",
         ],
       },
     ],
@@ -685,47 +697,47 @@ const ar: CaseStudy[] = [
   },
   {
     ...en[1],
-    metaTitle: "نظام عقارات SaaS متعدد المستأجرين بـ Laravel",
+    metaTitle: "قواميكس، نظام SaaS لشركات العقارات بـ Laravel",
     metaDescription:
-      "كيف بنيت مع شريكي نظام SaaS لشركات العقارات بـ Laravel و Filament و Next.js: عزل بيانات الشركات، وبوابة للمستأجرين، ودفع عبر Stripe، وتقارير مالية بـ SQL.",
-    title: "نظام SaaS متعدد المستأجرين لشركات العقارات",
-    shortTitle: "نظام إدارة العقارات",
-    lead: "تدير شركات العقارات وحداتها وعقودها ودفعاتها وصيانتها على منصة مشتركة، وللمستأجرين بوابة خاصة بهم. بنيته مع شريك.",
+      "كيف بنيت مع شريكي قواميكس، نظام SaaS لشركات العقارات بـ Laravel و Filament: عزل بيانات الشركات، وعقود تُفحص قبل توقيعها، وتقارير مالية بـ SQL.",
+    title: "قواميكس، نظام واحد لشركات العقارات",
+    shortTitle: "قواميكس",
+    lead: "تدير شركات العقارات مشاريعها ووحداتها ومبيعاتها وعقودها ودفعاتها على منصة مشتركة، بالعربية والإنجليزية. بنيته مع شريك.",
     facts: [
       { label: "الدور", value: "مطوّر Backend، مع شريك" },
-      { label: "الحالة", value: "عرض حي" },
+      { label: "الحالة", value: "يعمل الآن على qawamix.com" },
       { label: "التقنيات", value: "Laravel 12, Filament 3, Next.js 16, MySQL, Stripe" },
     ],
     links: [
-      { label: "عرض حي", url: projectLinks.realEstate.demo },
+      { label: "زيارة الموقع", url: projectLinks.realEstate.site },
       { label: "كود الـ Backend", url: projectLinks.realEstate.backend },
       { label: "كود الواجهة", url: projectLinks.realEstate.frontend },
     ],
     cover: {
       ...pictures.realEstate.cover,
-      alt: "موقع تأجير مفتوح على جهاز لوحي فوق مخطط معماري، وبجانبه مجسّم أبيض لثلاثة مبانٍ. على المفاتيح بطاقة لكل شركة، وبطاقة مشمشية كُتب عليها company_id",
+      alt: "لوحة المبيعات في قواميكس على جهاز لوحي فوق مخطط معماري، وبجانبه مجسّم أبيض لثلاثة مبانٍ. على المفاتيح بطاقة لكل شركة، وبطاقة مشمشية كُتب عليها company_id",
     },
     screens: [
       {
-        id: "rental-site",
-        tab: "موقع التأجير",
-        caption: "يتصفّح المستأجر الوحدات الشاغرة لدى كل الشركات، ويصفّيها، ثم يقدّم طلبًا على ما يناسبه.",
-        ...pictures.realEstate.rentalSite,
-        alt: "صفحة الوحدات في موقع التأجير، ولكل وحدة صورتها وإيجارها الشهري وعدد غرفها ومساحتها",
+        id: "sales",
+        tab: "المبيعات",
+        caption: "كل صفقة بطاقة يسحبها الفريق من مرحلة إلى أخرى حتى تنجح.",
+        ...pictures.realEstate.salesAr,
+        alt: "لوحة المبيعات بخمس مراحل، من جديد إلى صفقة ناجحة. فيها صفقتان على بطاقتين مع السعر، إحداهما نجحت",
+      },
+      {
+        id: "contracts",
+        tab: "العقود",
+        caption: "عقود البيع والإيجار وحالة كل منها، وتنبيه ما دام نوع من العقود بلا نص قانوني.",
+        ...pictures.realEstate.contractsAr,
+        alt: "صفحة العقود: تنبيه بأن البيع على المخطط لا قالب قانوني له بعد، وتحته جدول عقود بيع وإيجار حالاتها نشط وقيد المراجعة ومسودة",
       },
       {
         id: "report",
-        tab: "التقرير المالي",
-        caption: "الإيرادات والمصاريف والربح ونسبة الإشغال، مجموعة في قاعدة البيانات وجاهزة للتنزيل كملف PDF.",
-        ...pictures.realEstate.report,
-        alt: "التقرير المالي في لوحة الإدارة: الإيرادات والمصاريف وصافي الربح والمبالغ المعلّقة، ونسبة إشغال 75%، ورسم شهري",
-      },
-      {
-        id: "units",
-        tab: "الوحدات",
-        caption: "يرى موظفو كل شركة وحدات شركتهم وحدها.",
-        ...pictures.realEstate.units,
-        alt: "جدول وحدات الشركة في لوحة الإدارة، وفيه المبنى والإيجار وحالة كل وحدة",
+        tab: "التقارير",
+        caption: "الميزانيات المعتمدة والتكاليف الفعلية، وإلى جانبها عدد الوحدات المؤجرة والشاغرة وقيد الصيانة.",
+        ...pictures.realEstate.reportAr,
+        alt: "التقرير المالي: ميزانية معتمدة واحدة، وتكاليف فعلية بقيمة 10,000 ريال، ونسبة إشغال 54.5%، وست وحدات مؤجرة وواحدة شاغرة وواحدة قيد الصيانة",
       },
     ],
     sections: [
@@ -733,14 +745,14 @@ const ar: CaseStudy[] = [
         id: "problem",
         heading: "المشكلة",
         body: [
-          "تحتاج كل شركة مكانًا واحدًا للعقارات والوحدات والعقود والدفعات والمصاريف والصيانة. وكل الشركات في قاعدة بيانات واحدة، ولا يجوز أن ترى شركة بيانات غيرها أبدًا.",
+          "تحتاج كل شركة مكانًا واحدًا للمشاريع والوحدات والمبيعات والعقود والدفعات والمصاريف والصيانة. وكل الشركات في قاعدة بيانات واحدة، ولا يجوز أن ترى شركة بيانات غيرها أبدًا.",
         ],
       },
       {
         id: "data-isolation",
         heading: "عزل لا يعتمد على ذاكرة المبرمج",
         body: [
-          "كتبت لهذه المهمة global scope و trait صغيرًا. أي model يستخدم الـ trait تُفلتر بياناته حسب شركة المستخدم المسجّل، وكل سجل جديد يأخذ رقم الشركة تلقائيًا. يستخدمه اليوم اثنا عشر model، من العقارات والعقود إلى المصاريف.",
+          "كتبت لهذه المهمة global scope و trait صغيرًا. أي model يستخدم الـ trait تُفلتر بياناته حسب شركة المستخدم المسجّل، وكل سجل جديد يأخذ رقم الشركة تلقائيًا. يستخدمه في الكود المنشور على GitHub اثنا عشر model، من العقارات والعقود إلى المصاريف.",
         ],
         pictures: [
           {
@@ -755,23 +767,32 @@ const ar: CaseStudy[] = [
         ],
       },
       {
+        id: "contracts",
+        heading: "الخطأ يتوقف قبل التوقيع",
+        body: [
+          "ينتقل العميل المحتمل بين مراحل البيع على شكل بطاقة، وتتحول الصفقة الناجحة إلى عقد بيع أو إيجار. يُطبع العقد بالعربية بالنص القانوني الخاص بالشركة، ومعه جدول دفعاته.",
+          "قاعدتان تُفحصان قبل التوقيع: الوحدة التي لها عقد بيع نشط لا تُباع مرة أخرى، ومجموع الدفعات يجب أن يساوي المبلغ المتفق عليه. ويوضّح النظام المشكلة وطريقة إصلاحها.",
+        ],
+      },
+      {
         id: "renter-portal",
         heading: "بوابة للمستأجرين",
         body: [
-          "واجهة المستأجر تطبيق Next.js فوق Laravel API بمصادقة Sanctum. يرى فيها عقوده ودفعاته وإشعاراته، ويرسل طلبات الصيانة. ويمكنه التقديم على وحدة: يفتح التطبيق صفحة دفع Stripe، وبعد تأكيد الدفع يُنشأ طلب الإيجار.",
+          "في النسخة الأولى واجهة للمستأجر أيضًا، وهي تطبيق Next.js فوق Laravel API بمصادقة Sanctum. يرى فيها عقوده ودفعاته وإشعاراته، ويرسل طلبات الصيانة. ويمكنه التقديم على وحدة: يفتح التطبيق صفحة دفع Stripe، وبعد تأكيد الدفع يُنشأ طلب الإيجار.",
         ],
       },
       {
         id: "reports",
         heading: "تقارير تُحسب داخل قاعدة البيانات",
         body: [
-          "يعرض التقرير المالي الإيرادات والمصاريف والربح والدفعات المعلّقة، مع فلترة حسب العقار والتاريخ، وإلى جانبها نسبة الإشغال. تُحسب المجاميع بـ SQL بدل تحميل كل السجلات في PHP، ويمكن تصدير التقرير PDF.",
+          "يعرض التقرير المالي في النسخة الأولى الإيرادات والمصاريف والربح والدفعات المعلّقة، مع فلترة حسب العقار والتاريخ. تُحسب مجاميعه بـ SQL بدل تحميل كل السجلات في PHP، ويمكن تصديره PDF.",
+          "وتقيس النسخة الحالية كل مشروع بميزانيته المعتمدة، وتعمل تقاريرها بست عملات.",
         ],
         pictures: [
           {
             ...pictures.realEstate.office,
-            caption: "المباني نفسها من مكتب الشركة: ما دخل، وما صُرف، وما بقي شاغرًا.",
-            alt: "لوحة الإدارة على حاسوب فوق مخطط الشقق، وبجانبه المجسّم الأبيض للمباني",
+            caption: "المباني نفسها من مكتب الشركة: ما اعتُمد، وما صُرف، وما بقي شاغرًا.",
+            alt: "التقرير المالي في قواميكس على حاسوب فوق مخطط الشقق، وبجانبه المجسّم الأبيض للمباني",
           },
         ],
       },
@@ -779,8 +800,9 @@ const ar: CaseStudy[] = [
         id: "roles",
         heading: "من بنى ماذا",
         body: [
-          "عملي: عزل بيانات الشركات، والـ API وبوابة المستأجرين، ودفع العقد عبر Stripe، والتقرير المالي، ودليل الشركات العقارية. ومن عمل شريكي: اشتراكات الباقات، وجدولة الدفعات، ووصف الوحدات بالذكاء الاصطناعي.",
+          "الكود المنشور على GitHub هو النسخة الأولى. عملي فيها: عزل بيانات الشركات، والـ API وبوابة المستأجرين، ودفع العقد عبر Stripe، والتقرير المالي، ودليل الشركات العقارية. ومن عمل شريكي: اشتراكات الباقات، وجدولة الدفعات، ووصف الوحدات بالذكاء الاصطناعي.",
           "تغطي اختبارات PHPUnit أرصدة العقود، وتوفّر الوحدات، ووصف الذكاء الاصطناعي، مع مزوّد وهمي حتى تعمل دون مفتاح أو اتصال.",
+          "وواصلنا العمل عليه معًا بعدها، ويعمل قواميكس اليوم على نطاقه الخاص.",
         ],
       },
     ],

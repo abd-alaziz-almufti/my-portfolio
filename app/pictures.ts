@@ -41,8 +41,8 @@ export const pictures = {
   realEstate: {
     cover: {
       src: "/images/work/real-estate-saas/cover.webp",
-      color: "#cdae9a",
-      blur: "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoSAAwAPu1iqU2ppaOiMAgBMB2JYgCdMoGv/gNuw5m1HliYkUAAAN5FNVAYhhZlkvzOsDWRcHXK9ws6ZsWVTTYzS+DS202VPLcS8hKDVLfHn/Niop9dKL8W0BTMJRMuEk12SOVY5xlL4/wrGr9O9IvLwAA=",
+      color: "#b59584",
+      blur: "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAwBACdASoSAAwAPu1iqU2ppaOiMAgBMB2JYgCdMoGv/gN62VesO9IyYmAA3kU768SsN1dMP+E9ueHD4iD7vhZ1A0bDZxzhVI+6/IWdS4XoEHh3F8OaQAw8Yb16MBhyKMm2rfyycZMWaYwSHD/iribMy7l3oE5vYbL03lk3CAA=",
       paper: "75% 85%",
     },
     keys: {
@@ -52,26 +52,44 @@ export const pictures = {
     },
     office: {
       src: "/images/work/real-estate-saas/office.webp",
-      color: "#cdaf9b",
-      blur: "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABQBACdASoSAAwAPu1iqU2ppaOiMAgBMB2JZgCdMoBOABrfPsSZpo3owRMgAM2YsJdICm+tuER5hwrw5/cS5EpjOX2/WZgEWRv+2Q8p930dtAGdLgwLAhRGhLI/F8drEr1+C5OAfuVXoA1QEIFCgbVfInKXOV4wAAA=",
+      color: "#ae8d79",
+      blur: "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoSAAwAPu1iqU2ppaOiMAgBMB2JZgCdMoABwjm5GO/VJxTgAPEoKldsG+ot3J9KFeHaamXThKuAL+UVzc+g6LjsDymdNy8/I4ojPR2PIVKJHg8WFRl+AWS0oNsWTyUEzmaUBINCS7FPvj+OAAA=",
     },
-    rentalSite: {
-      src: "/images/work/real-estate-saas/rental-site.webp",
-      color: "#dedee4",
-      blur: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoSAAsAPu1iqU2ppaQiMAgBMB2JZAAAUo4Ak7Pi4HZiqAD+7/yLXuzZU3TcnbNmaavLJEVmU4OZyd71hpBX2oF597cpE7e4hiNBlOCcf6R4AA==",
-      focus: 14,
+    salesEn: {
+      src: "/images/work/real-estate-saas/sales-en.webp",
+      color: "#1b1a22",
+      blur: "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoSAAsAPu1iqU2ppaOiMAgBMB2JZQAu/8BtIHx4vktt9JJgAP7xO8nt4M7xknrS2kkCorm59Ug/N5/u2cW1qCgAAAA=",
+      focus: 46,
     },
-    report: {
-      src: "/images/work/real-estate-saas/report.webp",
-      color: "#f4f7f6",
-      blur: "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAwCdASoSAAsAPu1kqU2ppaOiMAgBMB2JZQAAXBttEAnKkMAA/vHaBemJoIWr8v0oqU+Cz1FECbBv8mQoAA==",
-      focus: 47,
+    contractsEn: {
+      src: "/images/work/real-estate-saas/contracts-en.webp",
+      color: "#1b1b1d",
+      blur: "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoSAAsAPu1iqk2ppaQiMAgBMB2JaQAAUp+67EokMQAA/vE7ye4IljlsJSn2N89kdI7DAsAAAAA=",
+      focus: 46,
     },
-    units: {
-      src: "/images/work/real-estate-saas/units.webp",
-      color: "#f9f8f8",
-      blur: "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAgCdASoSAAsAPu1kqU2ppaOiMAgBMB2JaQAAetDDQAD+8KuWJHTbWWNkUS8AAAA=",
-      focus: 47,
+    reportEn: {
+      src: "/images/work/real-estate-saas/report-en.webp",
+      color: "#19191b",
+      blur: "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoSAAsAPu1iqk2ppaQiMAgBMB2JaWHgADc4JmB4aEAA/vAAVUf9+cPmHdPgUYYgk/W3txQA",
+      focus: 46,
+    },
+    salesAr: {
+      src: "/images/work/real-estate-saas/sales-ar.webp",
+      color: "#1a1a22",
+      blur: "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAwCdASoSAAsAPu1iqU2ppaOiMAgBMB2JZwCsACHGmTyQAP7wzJFoN3rsKxqjeB8DGGPqdtXUAce0W27K93wA",
+      focus: 54,
+    },
+    contractsAr: {
+      src: "/images/work/real-estate-saas/contracts-ar.webp",
+      color: "#1a1a1c",
+      blur: "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAACQAwCdASoSAAsAPu1iqU2ppaOiMAgBMB2JaQAAXBvbb534pxMAAP7vJKxCRu7Sb20FAAAA",
+      focus: 54,
+    },
+    reportAr: {
+      src: "/images/work/real-estate-saas/report-ar.webp",
+      color: "#18181a",
+      blur: "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAwCdASoSAAsAPu1iqU2ppaOiMAgBMB2JaWDrADdBPg4AAP7wHa/Tn3MuHlWk5OAyHs4I2woAAA==",
+      focus: 54,
     },
   },
   expense: {
