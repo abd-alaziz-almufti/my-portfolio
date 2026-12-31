@@ -160,7 +160,7 @@ const en: Service[] = [
         id: "isolation",
         heading: "Many customers, one system, no leaks",
         body: [
-          "A SaaS usually keeps all its customers in one database. In the real estate platform I built with a partner, the rule that separates companies is written once and applied to twelve models, from leases to expenses, and every new record gets its company automatically. Nobody has to remember it when they add a feature.",
+          "A SaaS usually keeps all its customers in one database. In QAWAMIX, the real estate platform I built with a partner, the rule that separates companies was written once and applied to twelve models, from leases to expenses, and every new record got its company automatically. Nobody has to remember it when they add a feature.",
         ],
       },
       {
@@ -187,7 +187,7 @@ const en: Service[] = [
       },
       {
         question: "Can customers pay inside the product?",
-        answer: "Yes, payments can be part of the scope. In the real estate platform renters pay through Stripe, and their request is created only after the payment is confirmed.",
+        answer: "Yes, payments can be part of the scope. In the first version of QAWAMIX, a real estate platform, renters paid through Stripe, and their request was created only after the payment was confirmed.",
       },
     ],
     proof: ["healthylife-ai", "real-estate-saas"],
@@ -739,7 +739,7 @@ const ar: Service[] = [
         id: "isolation",
         heading: "عملاء كثيرون ونظام واحد ولا تسرّب",
         body: [
-          "تضع منصات SaaS عادةً كل عملائها في قاعدة بيانات واحدة. في نظام العقارات الذي بنيته مع شريك، كُتبت القاعدة التي تفصل الشركات مرة واحدة وطُبّقت على اثني عشر model، من العقود إلى المصاريف، وكل سجل جديد يأخذ رقم شركته تلقائيًا. فلا يحتاج أحد إلى تذكّرها عند إضافة ميزة.",
+          "تضع منصات SaaS عادةً كل عملائها في قاعدة بيانات واحدة. في قواميكس، نظام العقارات الذي بنيته مع شريك، كُتبت القاعدة التي تفصل الشركات مرة واحدة وطُبّقت على اثني عشر model، من العقود إلى المصاريف، وصار كل سجل جديد يأخذ رقم شركته تلقائيًا. فلا يحتاج أحد إلى تذكّرها عند إضافة ميزة.",
         ],
       },
       {
@@ -766,7 +766,7 @@ const ar: Service[] = [
       },
       {
         question: "هل يستطيع العملاء الدفع داخل المنصة؟",
-        answer: "نعم، يمكن أن يدخل الدفع ضمن النطاق. في نظام العقارات يدفع المستأجر عبر Stripe، ولا يُنشأ طلبه إلا بعد تأكيد الدفع.",
+        answer: "نعم، يمكن أن يدخل الدفع ضمن النطاق. في النسخة الأولى من قواميكس، وهو نظام عقارات، كان المستأجر يدفع عبر Stripe، ولا يُنشأ طلبه إلا بعد تأكيد الدفع.",
       },
     ],
     order: brightGaza(1069, VIA_BRIGHTGAZA),

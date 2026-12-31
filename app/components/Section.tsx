@@ -1,16 +1,39 @@
 import type { ReactNode } from "react";
 import CodeBlock from "./CodeBlock";
 import External from "./External";
+import Picture from "./Picture";
 import type { CaseSection } from "../case-studies";
 
-/** One section of a project or service page: words, then points, then a piece of code. */
+/** One section of a project or service page: words, pictures, points, then a piece of code. */
 export default function Section({ section, children }: { section: CaseSection; children?: ReactNode }) {
+  const pictures = section.pictures ?? [];
+  const sideBySide = pictures.length > 1;
+
   return (
     <section aria-labelledby={section.id}>
       <h2 id={section.id} className="case-h2">
         {section.heading}
       </h2>
       <Paragraphs items={section.body} />
+      {pictures.length > 0 && (
+        <div className="figures">
+          {pictures.map((picture) => (
+            <figure key={picture.src}>
+              <div className="figure-picture" style={{ backgroundColor: picture.color }}>
+                <Picture
+                  picture={picture}
+                  sizes={
+                    sideBySide
+                      ? "(min-width: 64rem) 26rem, (min-width: 40rem) 46vw, 94vw"
+                      : "(min-width: 72rem) 52rem, (min-width: 64rem) 64vw, 94vw"
+                  }
+                />
+              </div>
+              <figcaption>{picture.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
       {section.points && (
         <dl className="mt-7 grid max-w-[52rem] gap-3">
           {section.points.map((point) => (

@@ -3,7 +3,7 @@ export type Lang = "en" | "ar";
 export const EMAIL = "abedalmufti@gmail.com";
 export const SITE_URL = "https://abdalaziz-almufti.is-a.dev";
 /** Date the home page's words last changed (YYYY-MM-DD). Feeds the sitemap and structured data. */
-export const HOME_UPDATED = "2026-12-27";
+export const HOME_UPDATED = "2026-12-30";
 export const CV_URL = "/Abdalaziz_Almufti_CV.pdf";
 
 export const links = {
@@ -38,7 +38,7 @@ const certifications = [
 
 export const projectLinks = {
   realEstate: {
-    demo: "https://real-state-frontend-with-nextjs-meo.vercel.app/",
+    site: "https://qawamix.com/",
     backend: "https://github.com/abd-alaziz-almufti/real-estate-system",
     frontend: "https://github.com/abd-alaziz-almufti/real_state_frontend_with_nextjs",
   },
@@ -108,7 +108,7 @@ const en = {
   work: {
     title: "Selected work",
     note: "Products I built and shipped, starting with the one I run day to day.",
-    legend: "In every picture, the apricot piece is the backend at work behind it.",
+    legend: "In every picture, the apricot paper is the backend: the rule at work behind the screen.",
     roleLabel: "My role",
     highlightLabel: "Key achievement",
     techLabel: "Technologies",
@@ -167,47 +167,22 @@ const en = {
         "Kept the scope shippable: dropped the desktop app when the team shrank, and deferred AI suggestions with scientific citations until after launch.",
       ],
     },
-    showcase: {
-      label: "HealthyLife AI screens",
-      views: [
-        {
-          id: "dashboard",
-          tab: "Clinic dashboard",
-          caption: "Each specialist starts the day with the patients who need attention and the alerts they haven't read.",
-          image: "/images/hl-dashboard.webp",
-          alt: "HealthyLife AI clinic dashboard in Arabic, showing patient counts, patients who stopped logging meals, and a welcome banner for the nutritionist",
-        },
-        {
-          id: "meal-plan",
-          tab: "Meal plan builder",
-          caption: "Plans are built meal by meal from local dishes, with alternatives, and the calories and macros update with every change.",
-          image: "/images/hl-meal-plan.webp",
-          alt: "HealthyLife AI meal plan builder in Arabic, with breakfast items and their alternatives and a daily nutrition summary ring showing 2011 of 2349 calories",
-        },
-        {
-          id: "alerts",
-          tab: "Adherence alerts",
-          caption: "The system flags patients who stopped logging or went over their targets, and celebrates progress, before the next visit.",
-          image: "/images/hl-alerts.webp",
-          alt: "HealthyLife AI alerts page in Arabic, listing patients who have not logged meals for three days, one who exceeded calorie targets, and one weight-loss achievement",
-        },
-      ],
-    },
   },
   projects: [
     {
       id: "project-real-estate",
       slug: "real-estate-saas",
-      title: "Real estate management, multi-tenant SaaS",
-      summary: "A multi-tenant SaaS for real estate companies, built with a partner.",
-      problem: "Each company needs one place for properties, units, leases, payments, expenses and maintenance, and on a shared platform no company may ever see another's data.",
-      built: "A Laravel + Filament backend with REST APIs for a Next.js frontend. A custom CompanyScope filters every query by company, Spatie Permission and Filament Shield cover five roles, and renters get a Next.js portal with Stripe checkout and queued notifications.",
-      outcome: "A live demo, with PHPUnit tests for lease balances and unit availability.",
-      role: "Backend developer",
+      title: "QAWAMIX, a multi-tenant SaaS for real estate companies",
+      live: "Live now",
+      summary: "One system for real estate companies, from the first lead to the signed contract.",
+      problem: "Each company needs one place for projects, units, sales, contracts, payments, expenses and maintenance, and on a shared platform no company may ever see another's data.",
+      built: "A Laravel + Filament platform in Arabic and English. The first version, public on GitHub, has a custom CompanyScope that filters every query by company, Spatie Permission and Filament Shield for five roles, and a Next.js portal where renters pay through Stripe. The live version adds a sales pipeline, contracts on legal templates and project budgets.",
+      outcome: "Live on its own domain, qawamix.com. The public code has PHPUnit tests for lease balances and unit availability.",
+      role: "Backend developer, with a partner",
       highlight: "Company isolation written once and applied to twelve models",
       tech: ["Laravel", "Filament", "Next.js", "MySQL"],
       links: [
-        { label: "Live demo", url: projectLinks.realEstate.demo },
+        { label: "Visit the site", url: projectLinks.realEstate.site },
         { label: "Backend code", url: projectLinks.realEstate.backend },
         { label: "Frontend code", url: projectLinks.realEstate.frontend },
       ],
@@ -272,7 +247,7 @@ const en = {
         title: "A SaaS foundation, done right",
         text: "Serve many customers from one platform while keeping each one's data private, with the admin dashboard to run it.",
         tech: "Multi-tenancy · role-based access · Next.js or Filament dashboard",
-        proof: "As in the real estate SaaS",
+        proof: "As in QAWAMIX, the real estate SaaS",
         slug: "saas-mvp",
       },
       {
@@ -396,6 +371,7 @@ const en = {
   casePage: {
     home: "Home",
     breadcrumb: "Breadcrumb",
+    screens: "Inside the product",
     onThisPage: "On this page",
     more: "More projects",
     ctaTitle: "Building something similar?",
@@ -477,7 +453,7 @@ const ar: Content = {
   work: {
     title: "أعمال مختارة",
     note: "منتجات بنيتها وأطلقتها، بدءًا بالمنتج الذي أديره يوميًا.",
-    legend: "في كل صورة، القطعة المشمشية هي الـ Backend الذي يعمل خلفها.",
+    legend: "في كل صورة، الورقة المشمشية هي الـ Backend: القاعدة التي تعمل خلف الشاشة.",
     roleLabel: "دوري",
     highlightLabel: "أبرز إنجاز",
     techLabel: "التقنيات",
@@ -536,47 +512,22 @@ const ar: Content = {
         "إبقاء النطاق قابلًا للإطلاق: أوقفت تطبيق سطح المكتب حين تقلّص الفريق، وأجّلت اقتراحات الذكاء الاصطناعي المدعومة بمراجع علمية إلى ما بعد الإطلاق.",
       ],
     },
-    showcase: {
-      label: "شاشات HealthyLife AI",
-      views: [
-        {
-          id: "dashboard",
-          tab: "لوحة العيادة",
-          caption: "يبدأ كل أخصائي يومه بالمرضى الذين يحتاجون متابعة والتنبيهات التي لم يقرأها بعد.",
-          image: "/images/hl-dashboard.webp",
-          alt: "لوحة العيادة في HealthyLife AI تعرض أعداد المرضى، والمرضى الذين توقفوا عن تسجيل وجباتهم، وترحيبًا بالأخصائي",
-        },
-        {
-          id: "meal-plan",
-          tab: "منشئ الخطط الغذائية",
-          caption: "تُبنى الخطط وجبةً وجبة من أطباق محلية مع بدائل، وتتحدّث السعرات والعناصر الغذائية مع كل تعديل.",
-          image: "/images/hl-meal-plan.webp",
-          alt: "منشئ الخطط الغذائية في HealthyLife AI يعرض أصناف الفطور وبدائلها وملخصًا يوميًا يظهر 2011 من 2349 سعرة",
-        },
-        {
-          id: "alerts",
-          tab: "تنبيهات الالتزام",
-          caption: "يرصد النظام المرضى الذين توقفوا عن التسجيل أو تجاوزوا أهدافهم، ويحتفي بالتقدّم، قبل الزيارة التالية.",
-          image: "/images/hl-alerts.webp",
-          alt: "صفحة التنبيهات في HealthyLife AI تعرض مرضى لم يسجلوا وجباتهم منذ ثلاثة أيام، ومريضًا تجاوز هدف السعرات، وإنجازًا في خسارة الوزن",
-        },
-      ],
-    },
   },
   projects: [
     {
       id: "project-real-estate",
       slug: "real-estate-saas",
-      title: "إدارة العقارات، نظام SaaS متعدد المستأجرين",
-      summary: "نظام SaaS متعدد المستأجرين لشركات العقارات، بنيته مع شريك.",
-      problem: "تحتاج كل شركة مكانًا واحدًا للعقارات والوحدات والعقود والدفعات والمصاريف والصيانة، وعلى منصة مشتركة يجب ألا ترى أي شركة بيانات غيرها أبدًا.",
-      built: "Backend بـ Laravel و Filament مع REST APIs لواجهة Next.js. يفلتر CompanyScope مخصص كل استعلام حسب الشركة، وتغطي Spatie Permission و Filament Shield خمسة أدوار، وللمستأجرين بوابة Next.js فيها دفع عبر Stripe وإشعارات تعمل في الخلفية.",
-      outcome: "عرض حي، واختبارات PHPUnit لأرصدة العقود وتوفّر الوحدات.",
-      role: "مطوّر Backend",
+      title: "قواميكس، نظام SaaS متعدد المستأجرين لشركات العقارات",
+      live: "يعمل الآن",
+      summary: "نظام واحد لشركات العقارات، من أول عميل محتمل حتى العقد الموقّع.",
+      problem: "تحتاج كل شركة مكانًا واحدًا للمشاريع والوحدات والمبيعات والعقود والدفعات والمصاريف والصيانة، وعلى منصة مشتركة يجب ألا ترى أي شركة بيانات غيرها أبدًا.",
+      built: "منصة بـ Laravel و Filament بالعربية والإنجليزية. في النسخة الأولى، وكودها منشور على GitHub، يفلتر CompanyScope مخصص كل استعلام حسب الشركة، وتغطي Spatie Permission و Filament Shield خمسة أدوار، ويدفع المستأجر عبر Stripe من بوابة Next.js. وأضافت النسخة الحالية مسارًا للمبيعات، وعقودًا بقوالب قانونية، وميزانيات للمشاريع.",
+      outcome: "يعمل الآن على نطاقه الخاص qawamix.com. وفي الكود المنشور اختبارات PHPUnit لأرصدة العقود وتوفّر الوحدات.",
+      role: "مطوّر Backend، مع شريك",
       highlight: "عزل بيانات الشركات مكتوب مرة واحدة ومطبّق على اثني عشر model",
       tech: ["Laravel", "Filament", "Next.js", "MySQL"],
       links: [
-        { label: "عرض حي", url: projectLinks.realEstate.demo },
+        { label: "زيارة الموقع", url: projectLinks.realEstate.site },
         { label: "كود الـ Backend", url: projectLinks.realEstate.backend },
         { label: "كود الواجهة", url: projectLinks.realEstate.frontend },
       ],
@@ -641,7 +592,7 @@ const ar: Content = {
         title: "أساس SaaS مبني بشكل صحيح",
         text: "خدمة عملاء كثيرين من منصة واحدة مع إبقاء بيانات كل عميل خاصة به، ومعها لوحة التحكم التي تدير منها كل شيء.",
         tech: "Multi-tenancy · صلاحيات حسب الأدوار · لوحة Next.js أو Filament",
-        proof: "كما في نظام العقارات",
+        proof: "كما في قواميكس، نظام العقارات",
         slug: "saas-mvp",
       },
       {
@@ -765,6 +716,7 @@ const ar: Content = {
   casePage: {
     home: "الرئيسية",
     breadcrumb: "مسار الصفحة",
+    screens: "من داخل المنتج",
     onThisPage: "في هذه الصفحة",
     more: "مشاريع أخرى",
     ctaTitle: "تبني شيئًا مشابهًا؟",

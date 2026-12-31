@@ -8,10 +8,11 @@ It presents HealthyLife AI, a production SaaS platform for nutrition specialists
 ## Features
 
 - Bilingual: English (`/`) and Arabic (`/ar`)
-- One visual idea: the layer behind. The page is a set of light sheets over one dark layer, and the apricot piece is always the backend: in the logo, behind the headline and in every project cover
-- An illustrated cover for each project (`public/images/covers`) that shows what the project does; real screens are on its case study page
+- One visual idea: the layer behind. The page is a set of light sheets over one dark layer, and apricot is always the backend: in the logo, behind the headline and as a handwritten note in every project picture
+- Project pictures (`public/images/work`) that show each product on the desk of the person who uses it. They are 3D scenes made in Blender, and every device in them shows a real screen of the product with demo data
+- Crisp screens of the real product on every case study page, one at a time in a plain window
 - Motion that starts after the page is usable, and stays off for visitors who prefer reduced motion. Project covers glide from the card to their page where the browser supports view transitions
-- A case study page per featured project (`/work/<slug>` and `/ar/work/<slug>`), with real screenshots and code excerpts
+- A case study page per featured project (`/work/<slug>` and `/ar/work/<slug>`), with pictures and code excerpts
 - A page per service (`/services/<slug>` and `/ar/services/<slug>`): what the client gets, how long it takes, how it goes, and answers to common questions
 - SEO: sitemap with language alternates, a share image per page, structured data, and a redirect from the site's first address
 - A plain-text summary for AI assistants at `/llms.txt`, built from the same words as the pages
@@ -33,6 +34,7 @@ app/
   content.ts       Home page copy, links, and project data (English and Arabic)
   case-studies.ts  Copy of the project pages (English and Arabic)
   services.ts      Copy of the service pages (English and Arabic)
+  pictures.ts      Where the project pictures are, and what stands in for them while they load
   globals.css      Colours, type and layout; the colours are at the top
   lib/motion.ts    Scroll and pointer effects
   lib/seo.ts       Titles, descriptions, share previews and structured data
